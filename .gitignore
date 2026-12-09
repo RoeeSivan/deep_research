@@ -22,7 +22,7 @@ dist/
 htmlcov/
 
 # per-run tool-call logs; documented demo logs stay tracked
-logs/run_2*.jsonl
+logs/
 
 # gradio runtime
 .gradio/
