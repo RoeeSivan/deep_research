@@ -31,6 +31,7 @@ class Limits:
     manager_max_turns_per_segment: int = 15  # manager turns between two pauses
     max_manager_turns_total: int = 40  # manager turns for the whole research
     inner_agent_max_turns: int = 3  # planner / writer turns per tool call
+    max_inner_agent_runs: int = 10  # planner + writer runs for the whole research
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,7 @@ def load_settings() -> Settings:
         ),
         max_manager_turns_total=_int("MAX_MANAGER_TURNS_TOTAL", Limits.max_manager_turns_total),
         inner_agent_max_turns=_int("INNER_AGENT_MAX_TURNS", Limits.inner_agent_max_turns),
+        max_inner_agent_runs=_int("MAX_INNER_AGENT_RUNS", Limits.max_inner_agent_runs),
     )
     return Settings(
         manager_model=os.getenv("MANAGER_MODEL", "anthropic/claude-opus-5-5"),

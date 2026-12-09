@@ -19,10 +19,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from deep_research.config import LOGS_DIR, load_settings  # noqa: E402
-from deep_research.conversation import AnswerError, allowed_actions, format_pending, submit_answer  # noqa: E402
-from deep_research.manager import build_manager, build_services, run_segment  # noqa: E402
-from deep_research.state import ResearchSession  # noqa: E402
-from deep_research.tools import ManagerContext  # noqa: E402
+from deep_research.conversation import AnswerError, allowed_actions, format_pending  # noqa: E402
+from deep_research.manager import build_services  # noqa: E402
+from deep_research.service import ResearchService  # noqa: E402
 from deep_research.web_search import MockSearchBackend  # noqa: E402
 
 
@@ -43,34 +42,30 @@ async def main() -> None:
 
     settings = load_settings()
     services = build_services(settings, search_backend=MockSearchBackend() if args.mock else None)
-    session = ResearchSession(args.request)
-    ctx = ManagerContext(session=session, services=services)
-    manager = build_manager(settings)
+    service = ResearchService(settings, services=services)
+    session = service.create(args.request)
+    events = service.context(session.research_id).events
     answers = list(args.answer)
 
-    message = args.request
+    seen = 0
+    await service.start(session.research_id)
     while True:
-        seen = len(ctx.events)
-        await run_segment(manager, ctx, message)
-        for line in ctx.events[seen:]:
+        for line in events[seen:]:
             print("  ·", line)
+        seen = len(events)
         if session.status != "waiting":
             break
         print("\n=== WAITING  " + format_pending(session))
         print("actions: " + ", ".join("free text" if a == "answer" else "/" + a for a in allowed_actions(session)))
-        while True:
-            raw = answers.pop(0) if answers else input("\nYour answer> ")
-            print(f"ANSWER: {raw}")
-            action, text = parse(raw)
-            try:
-                message = submit_answer(session, session.pending.question_id, action, text, services.logbook)
-                break
-            except AnswerError as e:
-                print(f"  refused ({e.code}): {e}")
-        if message is None:  # cancelled
-            break
+        raw = answers.pop(0) if answers else input("\nYour answer> ")
+        print(f"ANSWER: {raw}")
+        action, text = parse(raw)
+        try:
+            await service.answer(session.research_id, session.pending.question_id, action, text)
+        except AnswerError as e:
+            print(f"  refused ({e.code}): {e}")
 
-    print(f"\n=== {session.status.upper()}")
+    print(f"\n=== {session.status.upper()}\n{session.end_note}")
     print("Decisions:")
     for d in session.decisions:
         print(f"  - {d.action}: {d.reason}")

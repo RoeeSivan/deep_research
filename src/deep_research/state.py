@@ -2,7 +2,8 @@
 
 Part 1 keeps what the tools need: plans, findings, the source registry, the pending question, the report,
 the decision log and the counters. Part 2 adds the plan approval (per version) and the answer's action.
-Part 3 adds the conversation store, locking and the status lifecycle.
+Part 3 adds the cancel request and the explained end (what was done, what is missing); the store and the lock
+are in service.py.
 """
 
 from __future__ import annotations
@@ -79,6 +80,10 @@ class ResearchSession:
     decisions: list[Decision] = field(default_factory=list)
     counters: Counters = field(default_factory=Counters)
     history: list[Any] = field(default_factory=list)  # manager input list (SDK items)
+    final_message: str = ""  # the manager's closing message
+    end_note: str = ""  # why the research ended and what is done / missing (set for done, cancelled, failed)
+    cancel_requested: bool = False  # set by the UI while working; the run stops at the next step
+    created_at: str = field(default_factory=now_iso)
 
     def __post_init__(self) -> None:
         if not self.updated_request:
@@ -118,3 +123,38 @@ class ResearchSession:
 
     def log_decision(self, action: str, reason: str) -> None:
         self.decisions.append(Decision(action=action, reason=reason))
+
+    @property
+    def finished(self) -> bool:
+        return self.status in ("done", "cancelled", "failed")
+
+    def progress_summary(self) -> str:
+        """What was completed and what is missing, from the state (brief §3: an explained end)."""
+        c = self.counters
+        ok = sum(r.status == "ok" for r in self.query_results)
+        plan = self.current_plan
+        done = [
+            f"plan: v{plan.version}" + (" (approved)" if self.plan_approved else " (not approved)") if plan else "plan: none",
+            f"searches: {c.search_queries} run, {ok} with results, {len(self.sources)} sources",
+            f"clarification rounds: {c.clarify_rounds}",
+            f"manager turns: {c.manager_turns}, inner agent runs: {c.agent_runs}",
+            "report: " + (f"v{len(self.reports)} written" if self.report else "not written"),
+        ]
+        missing = []
+        if plan is None:
+            missing.append("no research plan")
+        elif not self.plan_approved:
+            missing.append(f"plan v{plan.version} was never approved, so nothing could be searched for it")
+        if plan is not None and self.plan_approved:
+            covered = {r.query for r in self.query_results if r.status == "ok"}
+            if not covered:
+                missing.append("no successful search")
+        failed = [r.query for r in self.query_results if r.status != "ok"]
+        if failed:
+            missing.append("searches without results: " + "; ".join(failed))
+        if self.report is None:
+            missing.append("the final report")
+        if self.pending is not None:
+            missing.append(f"an answer to {self.pending.question_id}")
+        return ("Completed: " + " · ".join(done)
+                + ("\nMissing: " + " · ".join(missing) if missing else ""))

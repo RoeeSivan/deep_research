@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from agents import Agent, ModelSettings, RunContextWrapper, RunHooks, Runner, set_tracing_disabled
+from agents import Agent, MaxTurnsExceeded, ModelSettings, RunContextWrapper, RunHooks, Runner, set_tracing_disabled
 from agents.items import ModelResponse
 from agents.result import RunResult
 
@@ -12,7 +12,7 @@ from .config import Settings, load_settings, read_prompt
 from .lab_agents import build_planner, build_writer, litellm
 from .logbook import Logbook
 from .state import ResearchSession
-from .tools import MANAGER_TOOLS, ManagerContext, Services, pause_on_pending_question
+from .tools import MANAGER_TOOLS, PAUSE_TOOL, ManagerContext, Services, pause_on_pending_question
 from .web_search import SearchBackend, make_backend
 
 # Traces would be exported to OpenAI, which needs an OpenAI key; our JSONL logbook replaces them.
@@ -48,39 +48,97 @@ def build_services(
     )
 
 
+class ResearchStopped(Exception):
+    """Raised from the hooks to end a run between two steps: the user cancelled, or the turn limit is used."""
+
+    def __init__(self, status: str, reason: str):
+        super().__init__(reason)
+        self.status = status
+        self.reason = reason
+
+
 class ManagerHooks(RunHooks[ManagerContext]):
-    """Counts manager turns and logs which tool the manager chose in each turn."""
+    """Runs around every manager step: counts turns, enforces the total turn limit and a cancel request,
+    logs the chosen tools, and arms the same-turn guard before the tools of a response execute."""
 
     async def on_llm_start(self, context: RunContextWrapper[ManagerContext], agent, system_prompt, input_items):
-        if agent.name == MANAGER_NAME:
-            context.context.session.counters.manager_turns += 1
+        if agent.name != MANAGER_NAME:
+            return
+        session = context.context.session
+        limit = context.context.services.settings.limits.max_manager_turns_total
+        if session.cancel_requested:
+            raise ResearchStopped("cancelled", "Cancelled by the user while the research was working.")
+        if session.counters.manager_turns >= limit:
+            raise ResearchStopped("failed", f"The manager turn limit ({limit} for the whole research) was reached.")
+        session.counters.manager_turns += 1
 
     async def on_llm_end(self, context: RunContextWrapper[ManagerContext], agent, response: ModelResponse):
         if agent.name != MANAGER_NAME:
             return
         calls = [getattr(item, "name", None) for item in response.output if getattr(item, "type", "") == "function_call"]
         ctx = context.context
-        ctx.services.logbook.write(ctx.session, "manager_turn", chose=calls or ["(final message)"])
+        # on_llm_end runs before the response's tools execute: if ask_user is among several calls, the
+        # others are refused (tools._waiting_error), whatever order the SDK runs them in.
+        ctx.question_in_turn = PAUSE_TOOL in calls and len(calls) > 1
+        ctx.services.logbook.write(ctx.session, "manager_turn", chose=calls or ["(final message)"],
+                                   same_turn_guard=ctx.question_in_turn)
+
+    async def on_tool_start(self, context: RunContextWrapper[ManagerContext], agent, tool):
+        if context.context.session.cancel_requested:
+            raise ResearchStopped("cancelled", "Cancelled by the user while the research was working.")
+
+
+def _end(ctx: ManagerContext, status: str, reason: str) -> None:
+    session = ctx.session
+    session.status = status
+    session.pending = None if status != "waiting" else session.pending
+    session.end_note = f"{reason}\n{session.progress_summary()}"
+    ctx.services.logbook.write(session, "research_end", output=session.end_note)
+    ctx.events.append(f"Research {status}: {reason}")
 
 
 async def run_segment(
     manager: Agent[ManagerContext], ctx: ManagerContext, new_input: str
-) -> RunResult:
+) -> RunResult | None:
     """Run the manager from its saved history plus one new user message, until it pauses or finishes.
 
     The history is the same manager conversation every time (brief §3: continue the same manager, do not
-    restart the sequence). Part 3 adds locking, status transitions and the total-turn limit around this.
+    restart the sequence). The counters live in the session and only grow. A limit, a cancel or an error
+    ends the research with an explanation of what was done and what is missing; None is returned then.
+    The lock and the status checks around this are in service.py.
     """
     session = ctx.session
+    if session.finished:
+        raise ValueError(f"Research {session.research_id} is {session.status}; it cannot run again.")
     items = list(session.history) + [{"role": "user", "content": new_input}]
     session.status = "working"
+    ctx.question_in_turn = False
     ctx.services.logbook.write(session, "segment_start", input=new_input)
-    result = await Runner.run(
-        manager, items, context=ctx, hooks=ManagerHooks(),
-        max_turns=ctx.services.settings.limits.manager_max_turns_per_segment,
-    )
+    try:
+        result = await Runner.run(
+            manager, items, context=ctx, hooks=ManagerHooks(),
+            max_turns=ctx.services.settings.limits.manager_max_turns_per_segment,
+        )
+    except ResearchStopped as stop:
+        _end(ctx, stop.status, stop.reason)
+        return None
+    except MaxTurnsExceeded:
+        limit = ctx.services.settings.limits.manager_max_turns_per_segment
+        _end(ctx, "failed", f"The manager used {limit} turns without reaching a pause or an end.")
+        return None
+    except Exception as exc:  # model/API failure: end explained instead of crashing the UI
+        _end(ctx, "failed", f"The run failed: {type(exc).__name__}: {str(exc)[:300]}")
+        return None
+    finally:
+        ctx.question_in_turn = False
+
     session.history = result.to_input_list()
-    if session.status != "waiting":  # ask_user sets waiting; otherwise the manager finished
-        session.status = "done" if session.report else "failed"
     ctx.services.logbook.write(session, "segment_end", output=str(result.final_output))
+    if session.status == "waiting":  # ask_user opened a question
+        return result
+    session.final_message = str(result.final_output or "")
+    if session.report:
+        _end(ctx, "done", "The report is ready.")
+    else:
+        _end(ctx, "failed", "The manager ended without a report. Its last message: " + session.final_message[:500])
     return result

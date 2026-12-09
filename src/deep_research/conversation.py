@@ -118,7 +118,7 @@ def format_pending(session: ResearchSession) -> str:
         lines += ["", f"Research question: {plan.research_question}", f"Scope: {plan.scope_note}"]
         for topic in plan.topics:
             lines.append(f"Topic: {topic}")
-            lines += [f"    - {s.query}  ({s.reason})" for s in plan.searches if s.topic == topic]
+            lines += [f"  - {s.query}  ({s.reason})" for s in plan.searches if s.topic == topic]
         if plan.assumptions:
             lines.append("Assumptions: " + "; ".join(plan.assumptions))
     lines.append("")

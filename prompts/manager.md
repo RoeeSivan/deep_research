@@ -62,8 +62,8 @@ your decision record. Do not put your private reasoning there, only the operatio
 - `ask_user` must be the only tool call in its turn: when you ask, stop and wait. Never search or write in the
   same turn as a question.
 - One tool call per turn. Read each result before deciding the next step.
-- Tools may return an `error` (limit reached, plan not approved, topic outside the approved plan, wrong
-  checkpoint, invalid input). Adapt: re-plan, ask for approval, use the right checkpoint, or write with what
+- Tools may return an `error` (search / clarification / planner-writer limit reached, plan not approved, topic
+  outside the approved plan, wrong checkpoint, a call sent in the same response as a question, invalid input). Adapt: re-plan, ask for approval, use the right checkpoint, or write with what
   you have. When a limit is reached, write the report from the existing findings
   and say what is missing. Never retry the same failing call unchanged.
 - Questions, plan text and the closing message are in the language of the user's request.

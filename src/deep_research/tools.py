@@ -18,6 +18,9 @@ Rules the code enforces whatever the manager decides (brief §2):
 - ask_user checks that the checkpoint fits the stage: A before any plan, B on an unapproved plan,
   C after findings. A refused ask_user returns an error and does not pause.
 - While a question is pending, search_web and write_report refuse to run.
+- Same-turn guard (brief §3): when the manager's response holds ask_user together with other tool calls,
+  the other calls are refused, so a search created with a question cannot bypass the wait.
+- Limits (brief §3): searches, clarification rounds and inner agent runs; a refused call explains what to do.
 """
 
 from __future__ import annotations
@@ -49,6 +52,9 @@ from .state import Clarification, ResearchSession
 from .web_search import SearchBackend, run_query
 
 
+PAUSE_TOOL = "ask_user"  # the tool that opens a question and pauses the research
+
+
 @dataclass
 class Services:
     settings: Settings
@@ -65,6 +71,7 @@ class ManagerContext:
     session: ResearchSession
     services: Services
     events: list[str] = field(default_factory=list)  # progress lines for the UI
+    question_in_turn: bool = False  # set by ManagerHooks.on_llm_end: this response also calls ask_user
 
 
 def _out(model: BaseModel) -> str:
@@ -78,11 +85,23 @@ def _error(ctx: ManagerContext, tool: str, error: str, detail: str) -> str:
 
 
 def _waiting_error(ctx: ManagerContext, tool: str) -> str | None:
+    if ctx.question_in_turn and tool != PAUSE_TOOL:
+        return _error(ctx, tool, "same_turn_as_question",
+                      "This call came in the same response as ask_user. Nothing else runs until the user answers.")
     pending = ctx.session.pending
     if pending is None:
         return None
     return _error(ctx, tool, "waiting_for_user",
                   f"Question {pending.question_id} is waiting for the user's answer. Nothing runs until they answer.")
+
+
+def _agent_run_error(ctx: ManagerContext, tool: str) -> str | None:
+    limit = ctx.services.settings.limits.max_inner_agent_runs
+    if ctx.session.counters.agent_runs < limit:
+        return None
+    return _error(ctx, tool, "agent_run_limit_reached",
+                  f"All {limit} planner/writer runs are used. End with a short message saying what was done and "
+                  "what is missing.")
 
 
 def _norm(topic: str) -> str:
@@ -104,6 +123,8 @@ async def plan_research_impl(
     change_request: str,
 ) -> str:
     session, services = ctx.session, ctx.services
+    if (refused := _waiting_error(ctx, "plan_research") or _agent_run_error(ctx, "plan_research")) is not None:
+        return refused
     session.updated_request = request.strip() or session.updated_request
     previous = session.current_plan
     parts = [f"Research request: {session.updated_request}"]
@@ -274,8 +295,8 @@ def build_report(session: ResearchSession, question: str, draft: ReportDraft) ->
 
 async def write_report_impl(ctx: ManagerContext, rationale: str, research_question: str, guidance: str) -> str:
     session, services = ctx.session, ctx.services
-    if (waiting := _waiting_error(ctx, "write_report")) is not None:
-        return waiting
+    if (refused := _waiting_error(ctx, "write_report") or _agent_run_error(ctx, "write_report")) is not None:
+        return refused
     if not any(r.status == "ok" for r in session.query_results):
         return _error(ctx, "write_report", "no_findings",
                       "No successful search results yet. Search first, or explain to the user why nothing was found.")
@@ -324,6 +345,12 @@ async def ask_user_impl(ctx: ManagerContext, rationale: str, request: Clarificat
     stage_error = _checkpoint_error(session, request.checkpoint)
     if stage_error is not None:
         return _error(ctx, "ask_user", "wrong_checkpoint", stage_error)
+    limit = ctx.services.settings.limits.max_clarify_rounds
+    if session.counters.clarify_rounds >= limit:
+        nxt = ("Continue with explicit assumptions and state them in the report." if session.plan_approved else
+               "The plan approval is mandatory and is not skipped because of the limit: nothing can be searched. "
+               "End with a short message saying what was done and what is missing.")
+        return _error(ctx, "ask_user", "clarify_limit_reached", f"All {limit} clarification rounds are used. {nxt}")
     question_id = f"Q{len(session.clarifications) + 1}"
     pending = PendingQuestion(
         question_id=question_id, research_id=session.research_id, checkpoint=request.checkpoint,
@@ -405,7 +432,6 @@ async def ask_user(ctx: RunContextWrapper[ManagerContext], rationale: str, reque
 
 
 MANAGER_TOOLS = [plan_research, search_web, write_report, ask_user]
-PAUSE_TOOL = "ask_user"
 
 
 def pause_on_pending_question(
