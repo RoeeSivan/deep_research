@@ -21,6 +21,10 @@ Rules the code enforces whatever the manager decides (brief §2):
 - Same-turn guard (brief §3): when the manager's response holds ask_user together with other tool calls,
   the other calls are refused, so a search created with a question cannot bypass the wait.
 - Limits (brief §3): searches, clarification rounds and inner agent runs; a refused call explains what to do.
+- Sources and report (brief §4): sources come only from search results (web_search.py). build_report renders
+  the source list from the registry, drops links and [S#] ids that the research did not receive, and adds
+  assumptions, limitations and gaps from the state, so they are in the report whatever the writer wrote.
+- Language: the planner and the writer are told the research language (detected from the request).
 """
 
 from __future__ import annotations
@@ -29,6 +33,7 @@ import asyncio
 import json
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from agents import Agent, FunctionToolResult, RunContextWrapper, Runner, function_tool
 from agents.agent import ToolsToFinalOutputResult
@@ -48,7 +53,7 @@ from .schemas import (
     WebSearchPlan,
     WriteResult,
 )
-from .state import Clarification, ResearchSession
+from .state import LANGUAGE_NAMES, Clarification, ResearchSession
 from .web_search import SearchBackend, run_query
 
 
@@ -62,6 +67,7 @@ class Services:
     writer: Agent
     search_backend: SearchBackend
     logbook: Logbook
+    runs_dir: Path | None = None  # research records (records.py); None in tests
 
 
 @dataclass
@@ -72,6 +78,8 @@ class ManagerContext:
     services: Services
     events: list[str] = field(default_factory=list)  # progress lines for the UI
     question_in_turn: bool = False  # set by ManagerHooks.on_llm_end: this response also calls ask_user
+    stage: str = ""  # what runs now, for the UI: thinking / planning / searching / writing
+    stage_count: int = 0  # e.g. the number of queries being searched
 
 
 def _out(model: BaseModel) -> str:
@@ -140,12 +148,18 @@ async def plan_research_impl(
         parts.append(f"Previous plan (v{previous.version}):\n{previous.plan.model_dump_json(indent=1)}")
     if change_request:
         parts.append(f"Requested change: {change_request}")
+    parts.append(f"Write the plan in {LANGUAGE_NAMES[session.language]}. Search queries may be in English when "
+                 "that finds better sources.")
 
     ctx.events.append("Planning the research...")
+    ctx.stage = "planning"
     session.counters.agent_runs += 1
-    result = await Runner.run(
-        services.planner, "\n\n".join(parts), max_turns=services.settings.limits.inner_agent_max_turns
-    )
+    try:
+        result = await Runner.run(
+            services.planner, "\n\n".join(parts), max_turns=services.settings.limits.inner_agent_max_turns
+        )
+    finally:
+        ctx.stage = "thinking"
     plan: WebSearchPlan = result.final_output
     limit = services.settings.limits.max_queries_per_batch
     note = (f"Plan created. It must be approved by the user (ask_user, checkpoint B) before any search."
@@ -209,7 +223,11 @@ async def search_web_impl(ctx: ManagerContext, rationale: str, queries: list[Sea
 
     session.counters.search_queries += len(queries)
     ctx.events.append(f"Searching {len(queries)} queries...")
-    results = await asyncio.gather(*(run_query(session, services.search_backend, q, limits) for q in queries))
+    ctx.stage, ctx.stage_count = "searching", len(queries)
+    try:
+        results = await asyncio.gather(*(run_query(session, services.search_backend, q, limits) for q in queries))
+    finally:
+        ctx.stage = "thinking"
     before = {s for r in session.query_results for s in r.source_ids}
     session.query_results.extend(results)
     new_ids = [s for r in results for s in r.source_ids if s not in before]
@@ -229,19 +247,44 @@ async def search_web_impl(ctx: ManagerContext, rationale: str, queries: list[Sea
 # ------------------------------------------------------------------ write_report
 
 SOURCE_MARKER = re.compile(r"\[(S\d+)\]")
-HEBREW = re.compile(r"[֐-׿]")
+MD_LINK = re.compile(r"\[([^\]]*)\]\((https?://[^)\s]+)\)")
+BARE_URL = re.compile(r"https?://[^\s)\]>]+")
 HEADINGS = {
     "en": ("Summary", "Findings", "Conclusions", "Limitations", "Assumptions", "Information gaps", "Sources",
            "Follow-up questions"),
     "he": ("תקציר", "ממצאים", "מסקנות", "מגבלות", "הנחות", "פערי מידע", "מקורות", "שאלות להמשך"),
 }
+# Lines the code adds to the report from the state (brief §4: assumptions, limitations and gaps always shown).
+RECORD_TEXT = {
+    "en": {
+        "query": "query",
+        "mock": "The search ran in MOCK mode: the sources are labelled placeholders, not real web pages.",
+        "no_result": "No usable result for the search: \"{q}\" ({status}).",
+        "dropped_ids": "Source ids cited by the writer but not received in this research were removed: {ids}.",
+        "dropped_urls": "{n} link(s) not returned by any search were removed from the text.",
+        "assumed": "At {qid} (checkpoint {cp}) you chose to continue with explicit assumptions.",
+        "plan": "Plan v{v} approved by you: {topics}.",
+        "none": "None.",
+    },
+    "he": {
+        "query": "שאילתה",
+        "mock": "החיפוש רץ במצב MOCK: המקורות הם מצייני מקום מסומנים ולא דפי אינטרנט אמיתיים.",
+        "no_result": "לא התקבלה תוצאה שמישה לחיפוש: \"{q}\" ({status}).",
+        "dropped_ids": "מזהי מקור שהכותב ציטט אך לא התקבלו במחקר הוסרו: {ids}.",
+        "dropped_urls": "{n} קישורים שלא הוחזרו מאף חיפוש הוסרו מהטקסט.",
+        "assumed": "ב-{qid} (נקודה {cp}) בחרת להמשיך לפי הנחות מפורשות.",
+        "plan": "תוכנית v{v} אושרה על ידך: {topics}.",
+        "none": "אין.",
+    },
+}
 
 
 def _writer_input(session: ResearchSession, question: str, guidance: str) -> str:
-    lines = [f"Research question: {question}", f"Guidance from the user's answers: {guidance or '(none)'}"]
+    lines = [f"Research question: {question}", f"Guidance from the user's answers: {guidance or '(none)'}",
+             f"Write the whole report in {LANGUAGE_NAMES[session.language]}."]
     answered = [c for c in session.clarifications if c.answer]
     if answered:
-        lines.append("User clarifications:\n" + "\n".join(f"- {c.answer}" for c in answered))
+        lines.append("User clarifications:\n" + "\n".join(f"- {c.question_id}: {c.answer}" for c in answered))
     lines.append("\nFindings (one block per search query):")
     for r in session.query_results:
         if r.status == "ok":
@@ -251,45 +294,121 @@ def _writer_input(session: ResearchSession, question: str, guidance: str) -> str
     if gaps:
         lines.append("\nSearches without results (mention in limitations):")
         lines += [f"- {r.query}: {r.status}{' - ' + r.error if r.error else ''}" for r in gaps]
-    lines.append("\nAvailable sources (cite only these ids):")
+    lines.append("\nAvailable sources (cite only these ids; do not write URLs, the source list is added by code):")
     lines += [f"- [{s.source_id}] {s.title}{' (MOCK)' if s.mock else ''}" for s in session.sources.values()]
     return "\n".join(lines)
 
 
+class _Sanitizer:
+    """Removes from the writer's text every link and [S#] id that this research did not receive (brief §4)."""
+
+    def __init__(self, session: ResearchSession):
+        self.sources = session.sources
+        self.urls = {s.url for s in session.sources.values()}
+        self.dropped_ids: list[str] = []
+        self.dropped_urls: list[str] = []
+
+    def __call__(self, text: str) -> str:
+        kept: list[str] = []  # valid links, set aside so the bare-URL pass does not touch them
+
+        def link(m: re.Match) -> str:
+            if m.group(2) in self.urls:
+                kept.append(m.group(0))
+                return f"\x00{len(kept) - 1}\x00"
+            self.dropped_urls.append(m.group(2))
+            return m.group(1)
+
+        def bare(m: re.Match) -> str:
+            if m.group(0) in self.urls or m.group(0).rstrip(".,;") in self.urls:
+                return m.group(0)
+            self.dropped_urls.append(m.group(0))
+            return ""
+
+        def marker(m: re.Match) -> str:
+            if m.group(1) in self.sources:
+                return m.group(0)
+            self.dropped_ids.append(m.group(1))
+            return ""
+
+        text = BARE_URL.sub(bare, MD_LINK.sub(link, text))
+        text = re.sub(r"\x00(\d+)\x00", lambda m: kept[int(m.group(1))], text)
+        return SOURCE_MARKER.sub(marker, text)
+
+    def items(self, values: list[str]) -> list[str]:
+        return [v for v in (self(x).strip() for x in values) if v]
+
+
+def _dedupe(items: list[str]) -> list[str]:
+    seen, out = set(), []
+    for item in items:
+        key = " ".join(item.casefold().split())
+        if key and key not in seen:
+            seen.add(key)
+            out.append(item)
+    return out
+
+
 def build_report(session: ResearchSession, question: str, draft: ReportDraft) -> ReportData:
-    """Turn the writer's draft into ReportData. The source list is rendered from the registry only."""
+    """Turn the writer's draft into ReportData. Code, not the writer, decides what is a source:
+    the source list is rendered from the registry, foreign links and ids are removed, and the state's
+    assumptions, limitations and gaps are added."""
+    t = RECORD_TEXT[session.language]
+    h = HEADINGS[session.language]
+    clean = _Sanitizer(session)
+    summary = clean(draft.short_summary)
+    findings, conclusions, limitations = clean(draft.findings_md), clean(draft.conclusions_md), clean(draft.limitations_md)
+    follow_ups = clean.items(draft.follow_up_questions)
+
     used = list(dict.fromkeys(
-        draft.cited_source_ids + SOURCE_MARKER.findall(draft.findings_md + draft.conclusions_md)
+        draft.cited_source_ids + SOURCE_MARKER.findall(summary + findings + conclusions + limitations)
     ))
-    known = [s for s in used if s in session.sources]
-    unknown = [s for s in used if s not in session.sources]
-    h = HEADINGS["he" if HEBREW.search(question) else "en"]
+    known = sorted((s for s in used if s in session.sources), key=lambda s: int(s[1:]))
+    unknown = sorted(set(clean.dropped_ids) | {s for s in used if s not in session.sources})
+
+    # assumptions: the approved plan's, the "continue with assumptions" choices, then the writer's
+    plan = next((p for p in session.plans if p.version == session.approved_plan_version), None)
+    assumptions = ([t["plan"].format(v=plan.version, topics=", ".join(plan.plan.topics))] if plan else [])
+    assumptions += list(plan.plan.assumptions) if plan else []
+    assumptions += [t["assumed"].format(qid=c.question_id, cp=c.checkpoint)
+                    for c in session.clarifications if c.action == "assume"]
+    assumptions = _dedupe(assumptions + clean.items(draft.assumptions))
+
+    gaps = _dedupe(clean.items(draft.information_gaps) + [
+        t["no_result"].format(q=r.query, status=r.status) for r in session.query_results if r.status != "ok"
+    ])
+    record = []
+    if any(s.mock for s in session.sources.values()):
+        record.append(t["mock"])
+    if unknown:
+        record.append(t["dropped_ids"].format(ids=", ".join(unknown)))
+    if clean.dropped_urls:
+        record.append(t["dropped_urls"].format(n=len(clean.dropped_urls)))
+    limitations_md = "\n\n".join(part for part in (limitations, "\n".join(f"- {r}" for r in record)) if part)
 
     def bullets(items: list[str]) -> str:
-        return "\n".join(f"- {i}" for i in items) if items else "-"
+        return "\n".join(f"- {i}" for i in items) if items else f"- {t['none']}"
 
     src_lines = []
-    for sid in sorted(known, key=lambda s: int(s[1:])):
+    for sid in known:
         s = session.sources[sid]
-        src_lines.append(f"- **[{sid}]** [{s.title}]({s.url}){' — MOCK' if s.mock else ''} — query: \"{s.query}\"")
-    if unknown:
-        src_lines.append(f"- Unverified ids cited by the writer (not from this research): {', '.join(unknown)}")
+        mock = " — MOCK" if s.mock else ""
+        src_lines.append(f"- **[{sid}]** [{s.title}]({s.url}){mock} — {t['query']}: \"{s.query}\"")
     md = "\n\n".join([
         f"# {question}",
-        f"## {h[0]}\n{draft.short_summary}",
-        f"## {h[1]}\n{draft.findings_md}",
-        f"## {h[2]}\n{draft.conclusions_md}",
-        f"## {h[3]}\n{draft.limitations_md}",
-        f"## {h[4]}\n{bullets(draft.assumptions)}",
-        f"## {h[5]}\n{bullets(draft.information_gaps)}",
-        f"## {h[6]}\n" + ("\n".join(src_lines) or "-"),
-        f"## {h[7]}\n{bullets(draft.follow_up_questions)}",
+        f"## {h[0]}\n{summary}",
+        f"## {h[1]}\n{findings}",
+        f"## {h[2]}\n{conclusions}",
+        f"## {h[3]}\n{limitations_md or '- ' + t['none']}",
+        f"## {h[4]}\n{bullets(assumptions)}",
+        f"## {h[5]}\n{bullets(gaps)}",
+        f"## {h[6]}\n" + ("\n".join(src_lines) or f"- {t['none']}"),
+        f"## {h[7]}\n{bullets(follow_ups)}",
     ])
     return ReportData(
-        short_summary=draft.short_summary, markdown_report=md, follow_up_questions=draft.follow_up_questions,
-        findings_md=draft.findings_md, conclusions_md=draft.conclusions_md, limitations_md=draft.limitations_md,
-        assumptions=draft.assumptions, information_gaps=draft.information_gaps, cited_source_ids=known,
-        unknown_source_ids=unknown,
+        short_summary=summary, markdown_report=md, follow_up_questions=follow_ups,
+        findings_md=findings, conclusions_md=conclusions, limitations_md=limitations_md,
+        assumptions=assumptions, information_gaps=gaps, cited_source_ids=known,
+        unknown_source_ids=unknown, removed_urls=clean.dropped_urls, language=session.language,
     )
 
 
@@ -301,11 +420,15 @@ async def write_report_impl(ctx: ManagerContext, rationale: str, research_questi
         return _error(ctx, "write_report", "no_findings",
                       "No successful search results yet. Search first, or explain to the user why nothing was found.")
     ctx.events.append("Writing the report...")
+    ctx.stage = "writing"
     session.counters.agent_runs += 1
-    result = await Runner.run(
-        services.writer, _writer_input(session, research_question, guidance),
-        max_turns=services.settings.limits.inner_agent_max_turns,
-    )
+    try:
+        result = await Runner.run(
+            services.writer, _writer_input(session, research_question, guidance),
+            max_turns=services.settings.limits.inner_agent_max_turns,
+        )
+    finally:
+        ctx.stage = "thinking"
     report = build_report(session, research_question, result.final_output)
     session.reports.append(report)
     out = _out(WriteResult(

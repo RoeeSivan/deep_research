@@ -3,19 +3,34 @@
 Part 1 keeps what the tools need: plans, findings, the source registry, the pending question, the report,
 the decision log and the counters. Part 2 adds the plan approval (per version) and the answer's action.
 Part 3 adds the cancel request and the explained end (what was done, what is missing); the store and the lock
-are in service.py.
+are in service.py. Part 4 adds the research language and `snapshot()`, the full record exported per research.
 """
 
 from __future__ import annotations
 
+import re
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Literal
 
 from .schemas import PendingQuestion, QueryResult, ReportData, SourceRef, WebSearchPlan
 
 Status = Literal["working", "waiting", "done", "cancelled", "failed"]
+Language = Literal["en", "he"]
+LANGUAGE_NAMES = {"en": "English", "he": "Hebrew"}
+
+_HEBREW = re.compile(r"[\u05d0-\u05ea]")
+_LATIN = re.compile(r"[A-Za-z]")
+
+
+def detect_language(text: str, default: Language = "en") -> Language:
+    """The language the user wrote in: Hebrew when Hebrew letters outnumber Latin ones. Text with no letters
+    (e.g. only numbers) keeps the default, which is the language picked in the UI."""
+    hebrew, latin = len(_HEBREW.findall(text or "")), len(_LATIN.findall(text or ""))
+    if hebrew == latin == 0:
+        return default
+    return "he" if hebrew > latin else "en"
 
 
 def now_iso() -> str:
@@ -83,6 +98,8 @@ class ResearchSession:
     final_message: str = ""  # the manager's closing message
     end_note: str = ""  # why the research ended and what is done / missing (set for done, cancelled, failed)
     cancel_requested: bool = False  # set by the UI while working; the run stops at the next step
+    language: Language = "en"  # questions, plan and report are written in it (detected from the request)
+    end_code: str = ""  # report_ready / no_report / turn_limit / segment_limit / error / cancelled (for the UI)
     created_at: str = field(default_factory=now_iso)
 
     def __post_init__(self) -> None:
@@ -158,3 +175,29 @@ class ResearchSession:
             missing.append(f"an answer to {self.pending.question_id}")
         return ("Completed: " + " · ".join(done)
                 + ("\nMissing: " + " · ".join(missing) if missing else ""))
+
+    def snapshot(self) -> dict[str, Any]:
+        """The whole research record as plain JSON data (brief §3 state + §4 sources), without the SDK history."""
+        return {
+            "research_id": self.research_id,
+            "conversation_id": self.conversation_id,
+            "status": self.status,
+            "end_code": self.end_code,
+            "end_note": self.end_note,
+            "language": self.language,
+            "created_at": self.created_at,
+            "original_request": self.original_request,
+            "updated_request": self.updated_request,
+            "clarifications": [asdict(c) for c in self.clarifications],
+            "plans": [{"version": p.version, "created_at": p.created_at,
+                       "approved": p.version == self.approved_plan_version, **p.plan.model_dump()}
+                      for p in self.plans],
+            "approved_plan_version": self.approved_plan_version,
+            "query_results": [r.model_dump() for r in self.query_results],
+            "sources": [s.model_dump() for s in self.sources.values()],
+            "pending": self.pending.model_dump() if self.pending else None,
+            "reports": [r.model_dump() for r in self.reports],
+            "decisions": [asdict(d) for d in self.decisions],
+            "counters": asdict(self.counters),
+            "final_message": self.final_message,
+        }

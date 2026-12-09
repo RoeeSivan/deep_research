@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
 LOGS_DIR = PROJECT_ROOT / "logs"
+RUNS_DIR = PROJECT_ROOT / "runs"  # one folder per research: state.json, report.md, log.jsonl
 
 load_dotenv(PROJECT_ROOT / ".env", override=True)
 
@@ -39,7 +40,7 @@ class Settings:
     manager_model: str  # LiteLLM name, e.g. "anthropic/claude-opus-5-5"
     worker_model: str  # LiteLLM name for planner and writer
     search_model: str  # bare Anthropic id for the web-search call
-    search_backend: str  # "anthropic" (real) or "mock" (labelled fake results)
+    search_backend: str  # "anthropic" (real) or "mock"; app.py and run_cli.py choose explicitly (--mock)
     limits: Limits
 
 

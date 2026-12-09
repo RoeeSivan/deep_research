@@ -37,3 +37,6 @@ flagged/
 # os
 .DS_Store
 Thumbs.db
+
+# research records (records.py); chosen runs are copied to results/ for the submission
+runs/

@@ -93,7 +93,10 @@ class ClarifyQuestion(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     text: str = Field(description="One short, focused question.")
-    options: list[str] = Field(description="2-4 suggested answers the user can pick; empty for a free-text question.")
+    options: list[str] = Field(description="2-4 short suggested answers the user can pick; empty for a free-text "
+                               "question. At checkpoint B never offer approval as an option: the UI has an Approve "
+                               "button, so options there are concrete changes only.")
+    multi_select: bool = Field(default=False, description="True when the user may pick several options.")
 
 
 class ClarificationRequest(BaseModel):
@@ -147,7 +150,9 @@ class ReportData(BaseModel):
     assumptions: list[str]
     information_gaps: list[str]
     cited_source_ids: list[str]
-    unknown_source_ids: list[str] = Field(default_factory=list, description="Cited ids not in the registry (flagged).")
+    unknown_source_ids: list[str] = Field(default_factory=list, description="Cited ids not in the registry (removed).")
+    removed_urls: list[str] = Field(default_factory=list, description="Links in the draft that no search returned (removed).")
+    language: str = "en"
 
 
 class WriteResult(BaseModel):

@@ -1,6 +1,7 @@
 """The research service (brief §3): several researches in one server run, each paused and resumed on its own.
 
-The UI and the CLI only talk to this class. It keeps every research in memory by research_id (no recovery
+The UI and the CLI only talk to this class. After every pause and at every end the research record is exported
+(records.py: runs/<research_id>/state.json, report.md, log.jsonl). It keeps every research in memory by research_id (no recovery
 after a server crash, as the brief allows), finds an answer by research_id + question_id, and holds one lock
 per research so a second click cannot start a second run of the same research.
 
@@ -16,13 +17,15 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from agents import Agent
 
 from .config import Settings, load_settings
 from .conversation import AnswerAction, AnswerError, submit_answer
 from .manager import build_manager, build_services, run_segment
-from .state import ResearchSession, new_id
+from .records import export_research
+from .state import Language, ResearchSession, detect_language, new_id
 from .tools import ManagerContext, Services
 
 
@@ -67,11 +70,14 @@ class ResearchService:
 
     # ---------------------------------------------------------------- actions
 
-    def create(self, request: str, conversation_id: str | None = None) -> ResearchSession:
+    def create(self, request: str, conversation_id: str | None = None, language: Language = "en") -> ResearchSession:
+        """`language` is the one picked in the UI; the request's own language wins when it has letters, so an
+        English request gets an English research and a Hebrew one a Hebrew research."""
         request = (request or "").strip()
         if not request:
             raise AnswerError("empty_request", "Type a research request first.")
-        session = ResearchSession(request, conversation_id=conversation_id or new_id("conv"))
+        session = ResearchSession(request, conversation_id=conversation_id or new_id("conv"),
+                                  language=detect_language(request, default=language))
         self._entries[session.research_id] = _Entry(ManagerContext(session=session, services=self.services))
         self.services.logbook.write(session, "research_created", input=request)
         return session
@@ -122,12 +128,27 @@ class ResearchService:
         session = entry.ctx.session
         if session.cancel_requested and session.status == "waiting":  # cancel arrived as the run paused
             submit_answer(session, session.pending.question_id, "cancel", "", self.services.logbook)
-            self._cancelled(entry)
+            return self._cancelled(entry)
+        self.export(session.research_id)
         return session
 
     def _cancelled(self, entry: _Entry) -> ResearchSession:
         session = entry.ctx.session
         session.end_note = "Cancelled by the user.\n" + session.progress_summary()
+        session.end_code = "cancelled"
         self.services.logbook.write(session, "research_end", output=session.end_note)
         entry.ctx.events.append("Research cancelled by the user.")
+        self.export(session.research_id)
         return session
+
+    # ---------------------------------------------------------------- record
+
+    def record_dir(self, research_id: str) -> Path | None:
+        runs = self.services.runs_dir
+        return runs / research_id if runs is not None else None
+
+    def export(self, research_id: str) -> Path | None:
+        """Write the research record (state.json, report.md, log.jsonl). None when records are off (tests)."""
+        if self.services.runs_dir is None:
+            return None
+        return export_research(self.get(research_id), self.services.logbook, self.services.runs_dir)

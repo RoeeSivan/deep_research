@@ -1,4 +1,4 @@
-"""Run one research from the terminal (the Gradio UI comes in Part 3).
+"""Run one research from the terminal (the UI is app.py).
 
     uv run python scripts/run_cli.py "your request" [--answer "first answer" --answer "/approve" ...] [--mock]
 
@@ -18,11 +18,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from deep_research.config import LOGS_DIR, load_settings  # noqa: E402
+from deep_research.config import load_settings  # noqa: E402
 from deep_research.conversation import AnswerError, allowed_actions, format_pending  # noqa: E402
 from deep_research.manager import build_services  # noqa: E402
 from deep_research.service import ResearchService  # noqa: E402
-from deep_research.web_search import MockSearchBackend  # noqa: E402
+from deep_research.web_search import AnthropicSearchBackend, MockSearchBackend  # noqa: E402
 
 
 def parse(raw: str) -> tuple[str, str]:
@@ -41,7 +41,10 @@ async def main() -> None:
     args = ap.parse_args()
 
     settings = load_settings()
-    services = build_services(settings, search_backend=MockSearchBackend() if args.mock else None)
+    # real search unless --mock is given (an environment variable cannot switch it to mock by accident)
+    backend = MockSearchBackend() if args.mock else AnthropicSearchBackend(settings.search_model)
+    services = build_services(settings, search_backend=backend)
+    print(f"Search: {'MOCK (fake results)' if args.mock else 'real web search'}")
     service = ResearchService(settings, services=services)
     session = service.create(args.request)
     events = service.context(session.research_id).events
@@ -71,11 +74,9 @@ async def main() -> None:
         print(f"  - {d.action}: {d.reason}")
     print("Counters:", json.dumps(session.counters.__dict__))
     if session.report:
-        out = LOGS_DIR / f"report_{session.research_id}.md"
-        out.write_text(session.report.markdown_report, encoding="utf-8")
-        print(f"Report: {out}  ({len(session.report.cited_source_ids)} sources cited, "
-              f"unknown ids: {session.report.unknown_source_ids})")
-    print(f"Log: {services.logbook.path_for(session)}")
+        print(f"Report: {len(session.report.cited_source_ids)} sources cited, removed ids: "
+              f"{session.report.unknown_source_ids}, removed links: {len(session.report.removed_urls)}")
+    print(f"Research record: {service.record_dir(session.research_id)}  (state.json, report.md, log.jsonl)")
 
 
 if __name__ == "__main__":

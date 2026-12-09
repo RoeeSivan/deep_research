@@ -35,6 +35,7 @@ class RawSearchOutcome:
 
     text_blocks: list[tuple[str, list[str]]] = field(default_factory=list)  # (text, cited urls)
     results: list[tuple[str, str]] = field(default_factory=list)  # (title, url) returned by search
+    cited_titles: dict[str, str] = field(default_factory=dict)  # url -> title, from the API's citations
     error: str | None = None
     mock: bool = False
 
@@ -84,9 +85,9 @@ class AnthropicSearchBackend:
                 else:  # an error object, e.g. max_uses_exceeded / unavailable
                     outcome.error = f"web_search error: {getattr(block.content, 'error_code', 'unknown')}"
             elif block.type == "text" and block.text.strip():
-                cited = [
-                    c.url for c in (block.citations or []) if getattr(c, "type", "") == "web_search_result_location"
-                ]
+                cites = [c for c in (block.citations or []) if getattr(c, "type", "") == "web_search_result_location"]
+                cited = [c.url for c in cites]
+                outcome.cited_titles.update({c.url: c.title for c in cites if getattr(c, "title", None)})
                 outcome.text_blocks.append((block.text, cited))
         if outcome.results and outcome.error and outcome.error.startswith("web_search error"):
             outcome.error = None  # one of several searches failed but others returned results
@@ -152,7 +153,8 @@ async def run_query(
             query=request.query, status="empty", summary="", source_ids=[], attempts=attempts, mock=outcome.mock
         )
 
-    titles = dict((url, title) for title, url in outcome.results)
+    # Every URL below came from the API (search results or citations), never from the model's text.
+    titles = {**outcome.cited_titles, **{url: title for title, url in outcome.results if title}}
     source_ids: list[str] = []
 
     def sid(url: str) -> str:

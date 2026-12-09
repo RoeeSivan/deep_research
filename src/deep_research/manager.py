@@ -8,10 +8,10 @@ from agents import Agent, MaxTurnsExceeded, ModelSettings, RunContextWrapper, Ru
 from agents.items import ModelResponse
 from agents.result import RunResult
 
-from .config import Settings, load_settings, read_prompt
+from .config import RUNS_DIR, Settings, load_settings, read_prompt
 from .lab_agents import build_planner, build_writer, litellm
 from .logbook import Logbook
-from .state import ResearchSession
+from .state import LANGUAGE_NAMES, ResearchSession
 from .tools import MANAGER_TOOLS, PAUSE_TOOL, ManagerContext, Services, pause_on_pending_question
 from .web_search import SearchBackend, make_backend
 
@@ -21,11 +21,18 @@ set_tracing_disabled(True)
 MANAGER_NAME = "Research Manager"
 
 
+def manager_instructions(ctx: RunContextWrapper[ManagerContext], agent: Agent) -> str:
+    """The manager prompt plus the research language, which the code knows (detected from the request)."""
+    name = LANGUAGE_NAMES[ctx.context.session.language]
+    return (read_prompt("manager.md") + f"\n\n## Research language\n{name}. Write every question, option, context "
+            f"and your closing message in {name}. The user's answers may come in any language.")
+
+
 def build_manager(settings: Settings, model: Any = None) -> Agent[ManagerContext]:
     """`model` can be a scripted fake model in tests; by default Claude through LiteLLM."""
     return Agent[ManagerContext](
         name=MANAGER_NAME,
-        instructions=read_prompt("manager.md"),
+        instructions=manager_instructions,
         model=model or litellm(settings.manager_model),
         tools=MANAGER_TOOLS,
         # An open ask_user question ends the run: control returns to the UI / CLI until the user answers.
@@ -45,15 +52,17 @@ def build_services(
         writer=writer or build_writer(settings),
         search_backend=search_backend or make_backend(settings.search_backend, settings.search_model),
         logbook=logbook or Logbook(),
+        runs_dir=RUNS_DIR,
     )
 
 
 class ResearchStopped(Exception):
     """Raised from the hooks to end a run between two steps: the user cancelled, or the turn limit is used."""
 
-    def __init__(self, status: str, reason: str):
+    def __init__(self, status: str, code: str, reason: str):
         super().__init__(reason)
         self.status = status
+        self.code = code
         self.reason = reason
 
 
@@ -67,9 +76,9 @@ class ManagerHooks(RunHooks[ManagerContext]):
         session = context.context.session
         limit = context.context.services.settings.limits.max_manager_turns_total
         if session.cancel_requested:
-            raise ResearchStopped("cancelled", "Cancelled by the user while the research was working.")
+            raise ResearchStopped("cancelled", "cancelled", "Cancelled by the user while the research was working.")
         if session.counters.manager_turns >= limit:
-            raise ResearchStopped("failed", f"The manager turn limit ({limit} for the whole research) was reached.")
+            raise ResearchStopped("failed", "turn_limit", f"The manager turn limit ({limit} for the whole research) was reached.")
         session.counters.manager_turns += 1
 
     async def on_llm_end(self, context: RunContextWrapper[ManagerContext], agent, response: ModelResponse):
@@ -85,12 +94,13 @@ class ManagerHooks(RunHooks[ManagerContext]):
 
     async def on_tool_start(self, context: RunContextWrapper[ManagerContext], agent, tool):
         if context.context.session.cancel_requested:
-            raise ResearchStopped("cancelled", "Cancelled by the user while the research was working.")
+            raise ResearchStopped("cancelled", "cancelled", "Cancelled by the user while the research was working.")
 
 
-def _end(ctx: ManagerContext, status: str, reason: str) -> None:
+def _end(ctx: ManagerContext, status: str, code: str, reason: str) -> None:
     session = ctx.session
     session.status = status
+    session.end_code = code
     session.pending = None if status != "waiting" else session.pending
     session.end_note = f"{reason}\n{session.progress_summary()}"
     ctx.services.logbook.write(session, "research_end", output=session.end_note)
@@ -120,14 +130,14 @@ async def run_segment(
             max_turns=ctx.services.settings.limits.manager_max_turns_per_segment,
         )
     except ResearchStopped as stop:
-        _end(ctx, stop.status, stop.reason)
+        _end(ctx, stop.status, stop.code, stop.reason)
         return None
     except MaxTurnsExceeded:
         limit = ctx.services.settings.limits.manager_max_turns_per_segment
-        _end(ctx, "failed", f"The manager used {limit} turns without reaching a pause or an end.")
+        _end(ctx, "failed", "segment_limit", f"The manager used {limit} turns without reaching a pause or an end.")
         return None
     except Exception as exc:  # model/API failure: end explained instead of crashing the UI
-        _end(ctx, "failed", f"The run failed: {type(exc).__name__}: {str(exc)[:300]}")
+        _end(ctx, "failed", "error", f"The run failed: {type(exc).__name__}: {str(exc)[:300]}")
         return None
     finally:
         ctx.question_in_turn = False
@@ -138,7 +148,7 @@ async def run_segment(
         return result
     session.final_message = str(result.final_output or "")
     if session.report:
-        _end(ctx, "done", "The report is ready.")
+        _end(ctx, "done", "report_ready", "The report is ready.")
     else:
-        _end(ctx, "failed", "The manager ended without a report. Its last message: " + session.final_message[:500])
+        _end(ctx, "failed", "no_report", "The manager ended without a report. Its last message: " + session.final_message[:500])
     return result

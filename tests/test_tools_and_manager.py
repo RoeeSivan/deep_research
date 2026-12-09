@@ -96,14 +96,16 @@ async def test_report_cites_only_registry_sources_and_flags_unknown_ids():
     report = ctx.session.report
     assert out.unknown_source_ids == ["S99"] and report.cited_source_ids == ["S1", "S2"]
     assert "https://mock.invalid/query-1/1" in report.markdown_report and "MOCK" in report.markdown_report
-    assert "Unverified ids" in report.markdown_report and "## Findings" in report.markdown_report
+    assert "S99" not in report.findings_md and "were removed: S99" in report.limitations_md
+    assert "## Findings" in report.markdown_report
 
 
-async def test_hebrew_question_gets_hebrew_headings():
-    ctx = make_context(approved(ResearchSession("r")), writer_steps=[message(sample_draft(["S1"]).model_dump_json())])
+async def test_a_hebrew_research_gets_hebrew_headings():
+    session = approved(ResearchSession("r", language="he"))
+    ctx = make_context(session, writer_steps=[message(sample_draft(["S1"]).model_dump_json())])
     await search_web_impl(ctx, "r", qs(1))
     await write_report_impl(ctx, "write", "סוכני AI בהשכלה גבוהה", "")
-    assert "## ממצאים" in ctx.session.report.markdown_report
+    assert "## ממצאים" in ctx.session.report.markdown_report and ctx.session.report.language == "he"
 
 
 # ---------------------------------------------------------------- ask_user
