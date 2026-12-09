@@ -1,0 +1,31 @@
+[project]
+name = "hw2-deep-research"
+version = "0.1.0"
+description = "Deep research with a manager agent, specialist tools and clarification checkpoints (Agentic AI Systems, HW2)"
+requires-python = ">=3.12"
+dependencies = [
+    "openai-agents[litellm]>=0.15.1",
+    "anthropic>=0.107.1",
+    "gradio>=6.14.0",
+    "pydantic>=2.13.3",
+    "python-dotenv>=1.2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "pytest-asyncio>=1.0.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "deep_research"
+module-root = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"

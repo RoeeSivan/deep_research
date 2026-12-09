@@ -1,0 +1,39 @@
+# secrets: never commit real keys (.env.example is the template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# python / uv
+# .venv is a symlink to .venv.nosync (kept out of iCloud sync), so both forms are listed
+.venv
+.venv/
+.venv.nosync/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# per-run tool-call logs; documented demo logs stay tracked
+logs/run_2*.jsonl
+
+# gradio runtime
+.gradio/
+flagged/
+
+# editors / agents
+.vscode/
+.idea/
+.claude/
+.playwright-mcp/
+
+# os
+.DS_Store
+Thumbs.db
