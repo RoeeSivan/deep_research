@@ -1,0 +1,41 @@
+{
+  "status": "done",
+  "path": [
+    "plan_research",
+    "ask_user(B)",
+    "approve_plan",
+    "search_web",
+    "search_web",
+    "write_report"
+  ],
+  "query_statuses": [
+    "failed x3",
+    "empty x1",
+    "ok x1",
+    "ok x1",
+    "ok x1",
+    "ok x1",
+    "ok x1",
+    "ok x1"
+  ],
+  "retries": 2,
+  "retry_limit_per_query": 2,
+  "gaps_listed_in_report": [
+    "Current Notion free plan limits and whether the student/education plan is still offered, and on what terms.",
+    "Current Obsidian Sync and Publish prices and whether any student or education discount exists.",
+    "What OneNote and OneDrive storage a Microsoft 365 Education licence includes in 2025-2026.",
+    "The current state of Notion's offline mode compared with OneNote and Obsidian.",
+    "How real-time collaboration actually compares across the three apps for student group projects.",
+    "Any 2025 independent reviews ranking these apps for university students.",
+    "No usable result for the search: \"Notion pricing 2025 free plan education plan students university email\" (failed).",
+    "No usable result for the search: \"Obsidian Sync Publish price 2025 student education discount commercial license\" (empty)."
+  ],
+  "report_marks_mock": true,
+  "counters": {
+    "search_queries": 8,
+    "retries": 2,
+    "clarify_rounds": 1,
+    "manager_turns": 6,
+    "agent_runs": 2
+  }
+}

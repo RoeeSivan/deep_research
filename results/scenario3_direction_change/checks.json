@@ -1,0 +1,28 @@
+{
+  "status": "done",
+  "path": [
+    "plan_research",
+    "ask_user(B)",
+    "approve_plan",
+    "search_web",
+    "ask_user(C)",
+    "search_web",
+    "write_report"
+  ],
+  "asked_at_C": true,
+  "searches_run_when_C_was_asked": 6,
+  "tool_calls_after_the_C_answer": [
+    "search_web",
+    "write_report"
+  ],
+  "plan_versions": 1,
+  "searches_run": 11,
+  "sources": 71,
+  "counters": {
+    "search_queries": 11,
+    "retries": 0,
+    "clarify_rounds": 2,
+    "manager_turns": 7,
+    "agent_runs": 2
+  }
+}

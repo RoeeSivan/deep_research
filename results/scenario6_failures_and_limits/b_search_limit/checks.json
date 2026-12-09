@@ -1,0 +1,24 @@
+{
+  "status": "done",
+  "path": [
+    "plan_research",
+    "ask_user(B)",
+    "approve_plan",
+    "search_web",
+    "write_report"
+  ],
+  "search_limit": 3,
+  "planned_queries": 6,
+  "searches_run": 3,
+  "tool_errors": [],
+  "limit_note_in_decisions": [
+    "Plan v1 approved, running its 6 queries. Only 3 searches left; ran the first 3."
+  ],
+  "counters": {
+    "search_queries": 3,
+    "retries": 0,
+    "clarify_rounds": 1,
+    "manager_turns": 5,
+    "agent_runs": 2
+  }
+}

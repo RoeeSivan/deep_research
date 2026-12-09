@@ -40,3 +40,6 @@ Thumbs.db
 
 # research records (records.py); chosen runs are copied to results/ for the submission
 runs/
+
+# demo video (submitted separately, too large for the repo)
+video/

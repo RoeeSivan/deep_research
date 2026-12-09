@@ -1,0 +1,724 @@
+{
+  "research_id": "res_786c74f3",
+  "conversation_id": "conv_2c4f634f",
+  "status": "done",
+  "end_code": "report_ready",
+  "end_note": "The report is ready.\nCompleted: plan: v1 (approved) · searches: 10 run, 10 with results, 53 sources · clarification rounds: 1 · manager turns: 6, inner agent runs: 2 · report: v1 written",
+  "language": "he",
+  "created_at": "2026-12-09T10:41:56+00:00",
+  "original_request": "סקור ראיות מדידות מהשנים 2023 עד 2026 להשפעה של עוזרי הוראה מבוססי בינה מלאכותית יוצרת בקורסי מבוא לתכנות באוניברסיטאות בארצות הברית ובאירופה. שלושה מדדים: הישגים וציונים, התמדה ונשירה, ועומס על צוות ההוראה. קהל היעד: ראש תוכנית לימודים במדעי המחשב שמחליט אם להפעיל פיילוט. להעדיף מחקרים ודוחות של מוסדות על פני חומרי שיווק של ספקים.",
+  "updated_request": "סקירת ראיות מדידות (2023–2026) להשפעת עוזרי הוראה מבוססי בינה מלאכותית יוצרת (למשל CS50 Duck, CodeHelp, צ'טבוטים ייעודיים לקורס) בקורסי מבוא לתכנות (CS1) באוניברסיטאות בארה\"ב ובאירופה, על שלושה מדדים: (1) הישגים וציונים, (2) התמדה ונשירה, (3) עומס על צוות ההוראה (שעות קבלה, פניות בפורומים, זמן מתרגלים). קהל היעד: ראש תוכנית לימודים במדעי המחשב שמחליט אם להפעיל פיילוט – כולל איכות הראיות, מגבלות ולקחים ליישום.",
+  "clarifications": [
+    {
+      "question_id": "Q1",
+      "checkpoint": "B",
+      "questions": [
+        "האם לשנות משהו בהיקף או בהנחות של התוכנית?"
+      ],
+      "answer": "(approve)",
+      "action": "approve",
+      "answered_at": "2026-12-09T10:42:26+00:00"
+    }
+  ],
+  "plans": [
+    {
+      "version": 1,
+      "created_at": "2026-12-09T10:42:23+00:00",
+      "approved": true,
+      "research_question": "מהן הראיות המדידות (2023–2026) להשפעת עוזרי הוראה מבוססי בינה מלאכותית יוצרת (כגון CS50 Duck, CodeHelp וצ'טבוטים ייעודיים לקורס) בקורסי מבוא לתכנות (CS1/CS2) באוניברסיטאות בארה\"ב ובאירופה על הישגים וציונים, על התמדה ונשירה ועל עומס צוות ההוראה? ומה איכות הראיות, מגבלותיהן והלקחים ליישום עבור ראש תוכנית לימודים השוקל פיילוט?",
+      "topics": [
+        "השפעה על הישגים וציונים",
+        "השפעה על התמדה ונשירה",
+        "השפעה על עומס צוות ההוראה",
+        "איכות הראיות, מגבלות ולקחי יישום"
+      ],
+      "searches": [
+        {
+          "reason": "איתור מחקרים שפיטים, כולל ניסויים מבוקרים והשוואות בין סמסטרים, שמדדו ציונים ותוצאות למידה ב-CS1 עם עוזרי AI ייעודיים כמו CodeHelp ו-CS50 Duck.",
+          "query": "LLM teaching assistant CS1 controlled study exam grades learning outcomes 2024 SIGCSE ITiCSE",
+          "topic": "השפעה על הישגים וציונים"
+        },
+        {
+          "reason": "בדיקה אם קיימים נתונים כמותיים על שיעורי השלמת הקורס, נשירה והתמדה בקורסי מבוא לתכנות שבהם הופעל עוזר AI יוצר.",
+          "query": "generative AI tutor introductory programming course retention dropout completion rates study 2023 2025",
+          "topic": "השפעה על התמדה ונשירה"
+        },
+        {
+          "reason": "איתור נתונים מדווחים, כגון אלה של CS50 Duck, CodeHelp ומקרים אירופיים, על שינוי בכמות הפניות לשעות קבלה ולפורומים ועל זמן המתרגלים.",
+          "query": "CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data",
+          "topic": "השפעה על עומס צוות ההוראה"
+        },
+        {
+          "reason": "מחקרים אירופיים שפיטים מהשנים 2023–2026 על צ'טבוטים ייעודיים לקורס, למשל מפינלנד, גרמניה, הולנד ובריטניה, לשם כיסוי האזור האירופי.",
+          "query": "course-specific chatbot programming course university Europe evaluation empirical Koli Calling 2024 2025",
+          "topic": "השפעה על הישגים וציונים"
+        },
+        {
+          "reason": "סקירות שיטתיות ומטא-אנליזות שמעריכות את איכות הראיות, את ההטיות ואת מגבלות התכנון, כגון היעדר קבוצת ביקורת, בחירה עצמית ומדדי שימוש.",
+          "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+          "topic": "איכות הראיות, מגבלות ולקחי יישום"
+        },
+        {
+          "reason": "לקחי יישום מדוחות מוסדיים: הגדרת guardrails, מניעת מסירת פתרונות, עלויות, הדרכת מתרגלים ומדידה בפיילוט.",
+          "query": "deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot",
+          "topic": "איכות הראיות, מגבלות ולקחי יישום"
+        }
+      ],
+      "assumptions": [
+        "\"ראיות מדידות\" כוללות גם ניתוחי לוגים וסקרים כמותיים בהיקף גדול, ולא רק ניסויים מבוקרים אקראיים. בכל ממצא יצוין סוג הראיה.",
+        "מחקרים על כלים כלליים כמו ChatGPT ייכללו רק כאשר הם נבדקו בהקשר מובנה של קורס CS1/CS2. הדגש יהיה על כלים ייעודיים לקורס.",
+        "\"אירופה\" כוללת גם את בריטניה ואת המדינות הנורדיות.",
+        "פרסומים מכנסים שפיטים כמו SIGCSE, ITiCSE, ICER ו-Koli Calling נחשבים מקורות שפיטים."
+      ],
+      "scope_note": "בתחום הסקירה: ראיות כמותיות מהשנים 2023–2026 על עוזרי AI יוצר בקורסי CS1/CS2 באוניברסיטאות בארה\"ב ובאירופה, לגבי ציונים, התמדה ועומס צוות, כולל הערכת איכות הראיות ולקחי יישום. מחוץ לתחום: בתי ספר תיכוניים, קורסים מתקדמים, אזורים אחרים, דיונים עקרוניים ללא נתונים וחומרי שיווק של ספקים."
+    }
+  ],
+  "approved_plan_version": 1,
+  "query_results": [
+    {
+      "query": "LLM teaching assistant CS1 controlled study exam grades learning outcomes 2024 SIGCSE ITiCSE",
+      "status": "ok",
+      "summary": "The search results don't include a randomized controlled study showing that LLM teaching assistants change CS1 exam grades or learning outcomes. Most of the evidence comes from deployment reports and cohort comparisons.\n\nThe closest result is the 61A Bot report (Berkeley, arXiv 2406.05600). Homework completion times went down, andfor students in the 50th–80th percentile, reductions can exceed 30 minutes per assignment, up to 50% less time than students at the same percentile rank in prior semesters. [S19] However, the authors say theydid not carefully examine (and don't make claims about) student learning outcomes [S19]. They explain that exam performance varies too much from term to term to report on, though Spring 2024 students did not seem to do much worse than earlier cohorts. In a SIGCSE Virtual 2024 paper, Ma, Krone Martins and Lopes comparedgrade distributions of the cohorts from the Winter 2023 (without AI tutors) and Winter 2024 (with AI tutors) offerings of the class by the same instructor [S20]. That is a before-and-after comparison, not a randomized trial, and the excerpt doesn't show what they found.\n\nOther related work: a SIGCSE 2024 paperinvestigate[d] the feasibility of employing GPT-3.5 from OpenAI, as an LLM teaching assistant (TA) [S21]. Other papers cited in the results include Harvard's \"Teaching CS50 with AI\" (SIGCSE 2024) and \"CS1-LLM: Integrating LLMs into CS1 Instruction\" (ITiCSE 2024), but the results don't report their outcome data. A SIGCSE 2026 paper studied grading rather than learning.In a CS1 course of 166 students supported by four teaching assistants (TAs), LLM-assisted grading reduced overall grading time by 40% compared to Gradescope [S22], with only minor accuracy trade-offs.",
+      "source_ids": [
+        "S19",
+        "S20",
+        "S21",
+        "S22"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "generative AI tutor introductory programming course retention dropout completion rates study 2023 2025",
+      "status": "ok",
+      "summary": "The search turned up only a few studies that measure retention or dropout directly when a generative AI tutor is used, and their findings are mixed. Sources describe baseline attrition differently. A 2025 systematic review saysdropout rates in introductory programming courses can reach 30 to 50 percent [S23]. An AJET 2025 paper saysaround one third of students globally fail, leading to high dropout rates [S24]. Older work by Watson & Li foundthe mean pass rate of CS1 courses is 67.7% and that pass rates have not improved over time [S25].\n\nOn the effect of AI, the review cites Kazemitabaar et al. (2023), whereOpenAI Codex resulted in 1.8 times higher scores and improved completion rates for novices [S23]. A controlled study that used GPT-4 as a virtual tutor in a blended intro course foundno significant difference in dropout rates between groups (χ²(1) = 0.00, p = 1.000) [S26]. In a 16-week professional training course using ChatGPT, learners with no prior coding experience started out scoring lower than their peers, butfollowing the completion of the accelerated Python instruction module, these group differences were no longer statistically significant [S27].\n\nThere is also evidence pointing the other way. At Nuremberg Tech, failure in the course \"Procedural Programming\" had stayed atabout 25% [S28] for a decade, butthe last cohort (in winter 2023) showed a drastic increase in exam failure rates to 28%–57% across all study programs [S28]. Among novices with no prior programming knowledge who used GenAI to get feedback or completed code,23 of the 53 asked for feedback or completion (3) – only 5 of them passed, 4 barely [S28]. A Canadian study analyzed198 independent student–chatbot logs [S29] to look at how persistently students used the chatbot, but the search snippet didn't include its results.",
+      "source_ids": [
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data",
+      "status": "ok",
+      "summary": "The search found no numbers on how much the CS50 Duck or CodeHelp cut TA workload, office-hours attendance or forum posts. No source mentioned CodeHelp. What turned up are mostly the course's stated goals, staff comments and student anecdotes.\n\nCS50 launched the Duck in spring 2023. It's described as an AI tutor thatis designed to behave more like a good tutor, leading students toward answers rather than spoiling them outright [S7]. Its goal is\"office hours\" 24/7, approximating a 1:1 student-to-teacher (well, student-to-duck) ratio [S7]. A Yale staff member said the toolsallow our TAs to focus their time on in-person support for students who need and stand to benefit from it the most [S8]. In a September 2026 Harvard Gazette interview, the Duck was calleda net positive for us teachers, too [S9]. The same interview said that at timesoffice hours had become unmanageable [S9]. It also noted that although the Duck was told not to reply with blocks of code,it still does up to a quarter of the time [S9].\n\nStudent comments point the same way but aren't measurements. In spring 2026 feedback, one student wrote that CS50 AIpractically eliminated the need to go to office hours [S10]. Others still foundoffice hours are hit-or-miss [S10]. A Harvard student described crowded office hours whereyou only end up getting maybe ten minutes of help [S11]. For staff size, Yale's CS50 hadabout 40 undergraduate course assistants (CAs) who hold office hours [S12]. The Gazette says CS50 has published papers on the Duck's rollout and training, so those papers are probably where actual workload data would be.",
+      "source_ids": [
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "course-specific chatbot programming course university Europe evaluation empirical Koli Calling 2024 2025",
+      "status": "ok",
+      "summary": "The search didn't turn up a Koli Calling 2024–2025 paper that empirically evaluates a course-specific chatbot in a European university programming course. Most hits were reference-list entries, not the studies themselves. The Koli paper cited most often is CodeHelp, byMark Liffiton, Brad E Sheese, Jaromir Savelka, and Paul Denny [S1]. It is aboutusing Large Language Models with Guardrails for Scalable Support in Programming Classes [S2] and appeared atthe 23rd Koli Calling conference (Koli Calling '23), published February 2024 [S2]. That makes it a Koli '23 paper, not a 2024 one. Koli Calling '24 also included a European perceptions study, but it's a survey rather than a chatbot evaluation: Keuning, Alpizar-Chacon, Lykourentzou, Köppe, Sosnovsky and others studiedStudents' Perceptions and Use of Generative AI Tools for Programming Across Different Computing Courses [S3].\n\nThe search found a few related European studies from other venues:\n- **Finland (Mindtrek 2023):** Rajala et al.'s\"Call me Kiran\" -ChatGPT as a Tutoring Chatbot in a Computer Science Course [S4].\n- **Estonia (arXiv, 2026):** a study of an introductory object-oriented programming course found that87.8% of respondents had used AI assistants in this course at least once [S5]. It tested chatbots on the course's Estonian-language tests and compared the results with a 2025 evaluation.\n- **Chemical engineering (not programming):** the ChatGMP course chatbothas been used in the course since the spring semester of 2024 [S6], andstudent feedback on the AI-assisted audit exercise was positive [S6].\n\nOne non-European example also came up: a course-specific generative-AI chatbot for programming from National Chengchi University in Taiwan, presented at ICALT 2024. Its ResearchGate page has no full text.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+      "status": "ok",
+      "summary": "Several systematic reviews from 2025 cover LLMs in computing education. The one most often cited is by Raihan, Siddiq, Santos and Zampieri, presented at SIGCSE TS 2025 andpublished 18 February 2025 [S30]. It calls itselfthe first comprehensive systematic literature review (SLR) investigating the impact of LLMs on CS education [S31] and ended upwith 125 papers included [S31]. Of those,111 of the studied papers focus on undergraduate-level CS courses [S32]. A second review, of programming education in higher education, found that16 out of 42 studies concentrate on the initial stage of exploring and evaluating the performance of LLM tools [S33]. It also notes thathigh-quality peer-reviewed articles [S33] focused specifically on programming are scarce.\n\nThe reviews mostly agree that the evidence is weak. A review of 25 empirical studies from January 2022 to May 2025 found thatwhile most studies report positive short-term outcomes, long-term skill development and equitable access remain uncertain [S34]. It also reported thatevidence regarding long-term cognitive gains was mixed [S34]. A narrative review lists recurring limitations:small sample sizes, short intervention durations, reliance on self-reported data, and limited examination of long-term learning outcomes [S35]. A Frontiers review ratedseveral risk-of-bias domains [S36] as unclear and notedlimited reproducibility, strong dependence on prompt design [S36].\n\nThe overall direction of the findings is still disputed. A Heliyon review's quality appraisal foundmore frequent limitations in study design and comparison conditions [S37]. It also concluded that benefits areconditional rather than automatic [S37]. Another source saysthe overall findings remain inconsistent, and no clear consensus has been reached [S38], with some studies reportingoverreliance on AI tools, limited performance gains, or even reduced self-efficacy [S38]. None of the results reported a formal evidence-quality rating, such as GRADE, specifically for CS1.",
+      "source_ids": [
+        "S30",
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S37",
+        "S38"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot",
+      "status": "ok",
+      "summary": "Most of what came back is peer-reviewed research and classroom deployment studies, not formal institutional pilot reports. Still, the results point to several consistent lessons. A common design is \"guardrails\" that give scaffolded hints instead of full solutions. These came about because ofconcerns about student over-reliance and academic misconduct [S13]. Some examples: CodeAid had asemester-long deployment [S14] andintegrates guardrails to restrict the open-ended AI system from generating direct code solutions even if students ask for them [S14]. CodeHelp offeredinstructor-configurable settings, prompting strategies, and instructor views of student help requests. [S15]\n\nA main lesson is that strict guardrails come with trade-offs.Overly restrictive guardrails may lead students to bypass these tools and use unconstrained AI models, where interactions are not observable [S16]. One study tested optional guardrails in a lab of a large intro course in Fall 2024. It found thatthe predominant factors that motivated students to disable the guardrails were assistance in solving problems, time pressure, lack of self-regulation, and curiosity. [S13] A related randomized controlled trial included132 students in an introductory programming course [S17]. In that trial, students rated the Socratic AI TA with full context least favorably. The authors concluded thatguardrailed AI TAs are not automatically better for learning. [S17] Another deployment collected feedback from 813 students onthe characteristics of the tool they perceived to be most important. [S13]\n\nA 2026 course-aware tutor study reported its own lessons learned. In that deployment,context awareness proved to be a key factor for perceived usefulness [S18]. The tutoroperates independently of the grading system and serves as an optional support tool during self-study. [S18] Its design combined retrieval from course materials with Socratic prompting. The search results didn't include the full list of that paper's lessons.",
+      "source_ids": [
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "\"Teaching CS50 with AI\" SIGCSE 2024 results students office hours usage data",
+      "status": "ok",
+      "summary": "The paper \"Teaching CS50 with AI: Leveraging Generative Artificial Intelligence in Computer Science Education\" is byRongxin Liu, Carter Zenke, Charlie Liu (Yale), Andrew Holmes, Patrick Thornton and David J. Malan (Harvard) [S39]. It appearedin Proceedings of the 55th ACM Technical Symposium on Computer Science Education V. 1 (SIGCSE 2024), pages 750–756 [S7]. It was presented onThu 21 Mar 2024 [S39], along with a separate demo. The tool, CS50.ai,is designed to mimic a 1:1 teacher-to-student ratio [S40]. CS50's documentation says itaspires to provide students with \"office hours\" 24/7 [S7].\n\nThe headline result in the abstract is that the AI toolsexplained highlighted lines of code, improved students' code style, and answered both content and administrative questions on a course's discussion forum with 88% and 77% accuracy, respectively [S39]. Students reacted positively. They said it felt like having\"a personal tutor,\" whereas tools like ChatGPT \"would have definitely detracted from learning.\" [S39] The tools include \"Explain Highlighted Code,\" one-click style suggestions, and the \"CS50 Duck\" chatbot. They also include a forum integration that explains confusing error messages,thus ensuring 24/7 pedagogical support [S40]. The findings come from thesummer and fall CS50 course deployment [S40], with \"pedagogical guardrails\" in place.\n\nThe search results don't include the staff-workload data you asked about, such as office-hours attendance, changes in staff load, or usage numbers like how many students or questions there were. You'd need the full paper (ACM DL, pp. 750–756) for those figures.",
+      "source_ids": [
+        "S39",
+        "S7",
+        "S40"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "CodeHelp Sheese Liffiton patterns of student help-seeking LLM office hours TA instructor data 2024",
+      "status": "ok",
+      "summary": "Sheese, Liffiton, Savelka and Denny published \"Patterns of Student Help-Seeking When Using a Large Language Model-Powered Programming Assistant\" atthe 26th Australasian Computing Education Conference (ACM, 2024), pp. 49-57 [S41]. The authors were fromIllinois Wesleyan University, Carnegie Mellon University and the University of Auckland [S42]. Theydeployed the tool for 12 weeks in an introductory computer and data science course (n = 52), collecting more than 2,500 queries submitted by students throughout the term. [S43] The queries were categorized by hand, and the researchersfound that most queries requested immediate help with programming assignments, whereas fewer requests asked for help on related concepts or for deepening conceptual understanding. [S43]\n\nThe earlier CodeHelp paper (Koli Calling '23) describes how the tool related to office hours.While in class, the authors requested that students ask CodeHelp for help before seeking help from the instructor or teaching assistant. [S44] The instructor said thatCodeHelp was a great addition to the course in terms of serving students who had difficulty attending office hours or who needed frequent reassurance or feedback [S44] outside class time. Students valued not having togo to office or TA hours or email [S44]. The authors also said thatreviewing student queries submitted to CodeHelp provided an entirely new type of insight into student learning. [S44]\n\nThe search results don't include any numbers on how CodeHelp changed office-hours attendance or TA workload. The evidence on that is only qualitative, from instructor and student feedback. One later study adds a different angle: in a CS2 course,students predominantly recommended that future students use office hours and they commented on how helpful the TAs were. [S45]",
+      "source_ids": [
+        "S41",
+        "S42",
+        "S43",
+        "S44",
+        "S45"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "Ma Krone-Martins Lopes AI tutors programming course grade distribution Winter 2024 results",
+      "status": "ok",
+      "summary": "Iris Ma, Alberto Krone-Martins and Cristina Videira Lopes of UC Irvine published \"Integrating AI Tutors in a Programming Course\"in the Proceedings of the 1st ACM Virtual Global Computing Education Conference (SIGCSE Virtual 2024) [S20]. Their system, RAGMan,was deployed as an optional resource in an introductory programming course with an enrollment of 455 students. It was configured as a set of five homework-specific AI tutors. [S46] The course was ICS32.About half of the students engaged with the AI tutors [S46].When students asked questions within the intended scope, the tutors gave accurate responses 98% of the time [S47], and78% of the students who used them said the tutors helped their learning [S47]. The sources describe the groups only as the \"2023 cohort\" and \"2024 cohort.\" None of the results says outright that the AI-tutor group was the Winter 2024 term.\n\nThe researchers compared the 2023 cohort, which had no AI tutors, with the 2024 cohort, which did. Final letter grades were:A: 158 (44%) vs. 130 (42%); B: 97 (27%) vs. 101 (32%) [S20]. The authors concluded thatalthough a small difference was observed in the highest grades of the course between the two cohorts, it is statistically insignificant [S48]. Final exam scores showedno statistically significant difference between the two cohorts, with a p-value of 1.000 [S48]. The authors read that to mean any effect of the tutors on grades showed up only in the homework assignments, called WPs.\n\nThe combined homework gradeaccounted for 4.5% of the student's final grade [S20]. That grade was only0.2 points, or 4.5% higher in the 2024 cohort [S48]. The authors say this small gain may partly explain why more students passed, because it could have been enough to move some students up a letter grade. The results don't include the C, D or F counts. The authors also point out that they analyzed only a single course.",
+      "source_ids": [
+        "S20",
+        "S46",
+        "S47",
+        "S48"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025",
+      "status": "ok",
+      "summary": "The search turned up few European RCTs that measure exam scores directly. The clearest European evidence comes from a CS1 course at what sources call a \"large European university.\" There, a randomized controlled trial with 257 students tested LLM feedback on compiler errors.LLM feedback improved some aspects of students' performance and persistence, such as increased scores, a higher likelihood of solving problems, and less unproductive \"wheel spinning.\" [S49] Butthere were no significant differences between groups in final scores on a simulated exam. [S49] A related trial by Pankiewicz and Bakerinvolved 248 students at a European university and tested GPT-4o-generated feedback on compiler errors in an introductory programming course. [S50]81% of students in the experimental group rated the feedback as very or extremely useful. [S50] A later review says thatwhen LLM feedback was removed, almost all observed benefits disappeared. [S50]\n\nOutside Europe, the largest trial is Stanford's \"GPT Surprise\" study. It ranwith 5,831 students from 146 countries in an online coding class, some of whom got access to a GPT-4 chat interface. [S51] The researchersestimate that adopters improved their exam scores by 6.8 percentage points on average because of the LLM. [S51] However,across all students, advertising GPT-4 led to a significant average drop in exam participation. [S51]\n\nA North American RCT (N=431) found thatfinal exam scores did not differ significantly between conditions (means of 67.2%, 70.8%, 69.1%, and 71.0%) [S52], even though students' prompting skills improved. A recent trial with106 undergraduates in an introductory Python course [S53] compared a chatbot grounded in course materials with a standard one, andfound performance differences on all three outcomes. [S53] Overall, the controlled evidence points to benefits during practice or for students who actually use the tools, but rarely to gains on exams for everyone.",
+      "source_ids": [
+        "S49",
+        "S50",
+        "S51",
+        "S52",
+        "S53"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Experiences from Integrating Large Language Model Chatbots into the Classroom",
+      "url": "https://dl.acm.org/doi/abs/10.1145/3649165.3690101",
+      "query": "course-specific chatbot programming course university Europe evaluation empirical Koli Calling 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S2",
+      "title": "Evaluating LLMs for Answering Student Questions in Introductory Programming Courses",
+      "url": "https://arxiv.org/pdf/2603.28295",
+      "query": "course-specific chatbot programming course university Europe evaluation empirical Koli Calling 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S3",
+      "title": "Process-Oriented Homework with an Instructor-Designed AI-Bot: An Early Experience in a Data Structures and Algorithms Course",
+      "url": "https://dl.acm.org/doi/10.1145/3770762.3772659",
+      "query": "course-specific chatbot programming course university Europe evaluation empirical Koli Calling 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S4",
+      "title": "Scaffolding Metacognition in Programming Education: Understanding Student-AI Interactions and Design Implications",
+      "url": "https://arxiv.org/pdf/2511.04144",
+      "query": "course-specific chatbot programming course university Europe evaluation empirical Koli Calling 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S5",
+      "title": "Revisiting the Performance of Generative Artificial Intelligence on Introductory Object-Oriented Programming Assessments: Insights from 2026",
+      "url": "https://arxiv.org/pdf/2608.16318",
+      "query": "course-specific chatbot programming course university Europe evaluation empirical Koli Calling 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S6",
+      "title": "Avatar-Based Conversational AI Assistants in Engineering Education: Towards Process Automation in Chemical Engineering",
+      "url": "https://arxiv.org/pdf/2611.36007",
+      "query": "course-specific chatbot programming course university Europe evaluation empirical Koli Calling 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S7",
+      "title": "CS50.ai - CS50 Docs - Read the Docs",
+      "url": "https://cs50.readthedocs.io/cs50.ai/",
+      "query": "CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data",
+      "mock": false
+    },
+    {
+      "source_id": "S8",
+      "title": "CS50 introduces AI teaching assistant",
+      "url": "https://yaledailynews.com/blog/2023/09/07/yale-to-integrate-artificial-intelligence-into-introductory-computer-science-course/",
+      "query": "CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data",
+      "mock": false
+    },
+    {
+      "source_id": "S9",
+      "title": "Taming the Duck, for starters — Harvard Gazette",
+      "url": "https://news.harvard.edu/gazette/story/2026/09/taming-the-duck-for-starters/",
+      "query": "CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data",
+      "mock": false
+    },
+    {
+      "source_id": "S10",
+      "title": "CS50",
+      "url": "https://cs50.harvard.edu/college/2026/spring/feedback/",
+      "query": "CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data",
+      "mock": false
+    },
+    {
+      "source_id": "S11",
+      "title": "Meet Your New TF: A Duck",
+      "url": "https://harvardindependent.com/cs50-ai/",
+      "query": "CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data",
+      "mock": false
+    },
+    {
+      "source_id": "S12",
+      "title": "FAQs - This was CS50 at Yale",
+      "url": "https://www.cs50.yale.edu/2022/fall/faqs/",
+      "query": "CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data",
+      "mock": false
+    },
+    {
+      "source_id": "S13",
+      "title": "(PDF) Desirable Characteristics for AI Teaching Assistants in Programming Education",
+      "url": "https://www.researchgate.net/publication/380820133_Desirable_Characteristics_for_AI_Teaching_Assistants_in_Programming_Education",
+      "query": "deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot",
+      "mock": false
+    },
+    {
+      "source_id": "S14",
+      "title": "CodeAid: Evaluating a Classroom Deployment of an LLM-based",
+      "url": "https://austinhenley.com/pubs/Kazemitabaar2024CHI_CodeAid.pdf",
+      "query": "deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot",
+      "mock": false
+    },
+    {
+      "source_id": "S15",
+      "title": "Tutor, Not Solver: Designing a Guardrailed AI Assistant for Learning in Higher Education: A Design Case of PeteChat",
+      "url": "https://arxiv.org/pdf/2606.09845",
+      "query": "deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot",
+      "mock": false
+    },
+    {
+      "source_id": "S16",
+      "title": "Exploring Student Behaviors and Motivations when using AI Teaching Assistants with Optional Guardrails",
+      "url": "https://doi.org/10.1145/3786228.3786233",
+      "query": "deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot",
+      "mock": false
+    },
+    {
+      "source_id": "S17",
+      "title": "Guardrails or Roadblocks? Effects of Pedagogical Style and Context Awareness in AI Teaching Assistants for Programming",
+      "url": "https://arxiv.org/pdf/2609.29995",
+      "query": "deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot",
+      "mock": false
+    },
+    {
+      "source_id": "S18",
+      "title": "Design and Deployment of a Course-Aware AI Tutor in anIntroductory Programming Course",
+      "url": "https://arxiv.org/html/2604.11836",
+      "query": "deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot",
+      "mock": false
+    },
+    {
+      "source_id": "S19",
+      "title": "61A Bot Report: AI Assistants in CS1 Save Students Homework",
+      "url": "https://arxiv.org/pdf/2406.05600",
+      "query": "LLM teaching assistant CS1 controlled study exam grades learning outcomes 2024 SIGCSE ITiCSE",
+      "mock": false
+    },
+    {
+      "source_id": "S20",
+      "title": "Integrating AI Tutors in a Programming Course",
+      "url": "https://arxiv.org/pdf/2407.15718v1",
+      "query": "LLM teaching assistant CS1 controlled study exam grades learning outcomes 2024 SIGCSE ITiCSE",
+      "mock": false
+    },
+    {
+      "source_id": "S21",
+      "title": "Beyond Traditional Teaching: Large Language Models as Simulated Teaching Assistants in Computer Science",
+      "url": "https://dl.acm.org/doi/10.1145/3626252.3630789",
+      "query": "LLM teaching assistant CS1 controlled study exam grades learning outcomes 2024 SIGCSE ITiCSE",
+      "mock": false
+    },
+    {
+      "source_id": "S22",
+      "title": "Fighting Fire with Fire: LLM-Assisted Grading of Handwritten CS Assessments (SIGCSE TS 2026 - Papers) - SIGCSE TS 2026",
+      "url": "https://sigcse2026.sigcse.org/details/sigcse-ts-2026-Papers/118/Fighting-Fire-with-Fire-LLM-Assisted-Grading-of-Handwritten-CS-Assessments",
+      "query": "LLM teaching assistant CS1 controlled study exam grades learning outcomes 2024 SIGCSE ITiCSE",
+      "mock": false
+    },
+    {
+      "source_id": "S23",
+      "title": "Teaching with AI: A Systematic Review of Chatbots, ...",
+      "url": "https://arxiv.org/pdf/2510.03884",
+      "query": "generative AI tutor introductory programming course retention dropout completion rates study 2023 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S24",
+      "title": "Australasian Journal of Educational Technology, 2025, 41(3). 1 Generative",
+      "url": "https://ajet.org.au/index.php/AJET/article/download/9932/2183/34308",
+      "query": "generative AI tutor introductory programming course retention dropout completion rates study 2023 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S25",
+      "title": "Predicting Abandonment in Online Coding Tutorials",
+      "url": "https://arxiv.org/pdf/1707.04291",
+      "query": "generative AI tutor introductory programming course retention dropout completion rates study 2023 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S26",
+      "title": "Integrating AI Virtual Tutors in Blended Learning: A Controlled Evaluation of Learning Outcomes and Student Engagement",
+      "url": "https://dl.acm.org/doi/full/10.1145/3785987.3786027",
+      "query": "generative AI tutor introductory programming course retention dropout completion rates study 2023 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S27",
+      "title": "Generative AI in Computer Science Education: Accelerating Python Learning with ChatGPT",
+      "url": "https://arxiv.org/pdf/2505.20329",
+      "query": "generative AI tutor introductory programming course retention dropout completion rates study 2023 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S28",
+      "title": "Novice Learners of Programming and Generative AI - Prior Knowledge Matters",
+      "url": "https://dl.acm.org/doi/fullHtml/10.1145/3699538.3699580",
+      "query": "generative AI tutor introductory programming course retention dropout completion rates study 2023 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S29",
+      "title": "Queensu",
+      "url": "https://ojs.library.queensu.ca/index.php/PCEEA/article/download/21646/13433",
+      "query": "generative AI tutor introductory programming course retention dropout completion rates study 2023 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S30",
+      "title": "Large Language Models in Computer Science Education: A Systematic Literature Review",
+      "url": "https://dl.acm.org/doi/10.1145/3641554.3701863",
+      "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S31",
+      "title": "Large Language Models in Computer Science Education: A Systematic Literature Review",
+      "url": "https://lsiddiqsunny.github.io/public/sigcse_ts25-preprint.pdf",
+      "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S32",
+      "title": "(PDF) Large Language Models in Computer Science Education: A Systematic Literature Review",
+      "url": "https://www.researchgate.net/publication/385139917_Large_Language_Models_in_Computer_Science_Education_A_Systematic_Literature_Review",
+      "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S33",
+      "title": "A systematic review of research on large language models for computer",
+      "url": "https://arxiv.org/pdf/2506.21818",
+      "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S34",
+      "title": "Systematic Review of Large Language Model Applications in Programming Education, 2026",
+      "url": "https://journals.sagepub.com/doi/10.3233/FAIA250512",
+      "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S35",
+      "title": "AI Code Assistants in Programming Education: A Narrative Literature Review",
+      "url": "https://doi.org/10.3390/educsci16060961",
+      "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S36",
+      "title": "Frontiers in Education 01 frontiersin.org Task automation and instructional",
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1733861/pdf",
+      "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S37",
+      "title": "Artificial intelligence in programming education: A systematic review of intelligent, adaptive, and generative systems, learner outcomes, and implementation challenges: Heliyon",
+      "url": "https://www.cell.com/heliyon/fulltext/S2405-8440(26)00876-5",
+      "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S38",
+      "title": "Enhancing Programming Performance, Learning Interest, and Self-Efficacy: The Role of Large Language Models in Middle School Education",
+      "url": "https://doi.org/10.3390/systems13070555",
+      "query": "systematic review large language models computing education CS1 evidence quality limitations 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S39",
+      "title": "Teaching CS50 with AI: Leveraging Generative Artificial Intelligence in Computer Science Education (SIGCSE TS 2024 - Papers) - SIGCSE TS 2024",
+      "url": "https://sigcse2024.sigcse.org/details/sigcse-ts-2024-Papers-1/160/Teaching-CS50-with-AI-Leveraging-Generative-Artificial-Intelligence-in-Computer-Scie",
+      "query": "\"Teaching CS50 with AI\" SIGCSE 2024 results students office hours usage data",
+      "mock": false
+    },
+    {
+      "source_id": "S40",
+      "title": "Demo 2A: Teaching CS50 with AI: Leveraging Generative Artificial Intelligence in Computer Science Education (SIGCSE TS 2024 - Demos) - SIGCSE TS 2024",
+      "url": "https://sigcse2024.sigcse.org/details/sigcse-ts-2024-demos/4/Demo-2A-Teaching-CS50-with-AI-Leveraging-Generative-Artificial-Intelligence-in-Comp",
+      "query": "\"Teaching CS50 with AI\" SIGCSE 2024 results students office hours usage data",
+      "mock": false
+    },
+    {
+      "source_id": "S41",
+      "title": "Patterns of Student Help-Seeking When Using a Large Language Model-Powered Programming Assistant",
+      "url": "https://ouci.dntb.gov.ua/en/works/4r3EOxJl/",
+      "query": "CodeHelp Sheese Liffiton patterns of student help-seeking LLM office hours TA instructor data 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S42",
+      "title": "Patterns of Student Help-Seeking When Using a Large Language Model-Powered Programming Assistant — Illinois Wesleyan University",
+      "url": "https://scholars.iwu.edu/p/en/research-outputs/patterns-of-student-help-seeking-when-using-a-large-language-mode-2",
+      "query": "CodeHelp Sheese Liffiton patterns of student help-seeking LLM office hours TA instructor data 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S43",
+      "title": "Mark Liffiton on alphaXiv",
+      "url": "https://www.alphaxiv.org/@mark-liffiton",
+      "query": "CodeHelp Sheese Liffiton patterns of student help-seeking LLM office hours TA instructor data 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S44",
+      "title": "CodeHelp: Using Large Language Models with Guardrails for Scalable Support in Programming Classes",
+      "url": "https://arxiv.org/pdf/2308.06921",
+      "query": "CodeHelp Sheese Liffiton patterns of student help-seeking LLM office hours TA instructor data 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S45",
+      "title": "Demystify, Use, Reflect, Assess (DURA): An Experience Report on LLM Integration in CS2",
+      "url": "https://arxiv.org/pdf/2606.30908",
+      "query": "CodeHelp Sheese Liffiton patterns of student help-seeking LLM office hours TA instructor data 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S46",
+      "title": "Iris Ma's research works",
+      "url": "https://www.researchgate.net/scientific-contributions/Iris-Ma-2250017310",
+      "query": "Ma Krone-Martins Lopes AI tutors programming course grade distribution Winter 2024 results",
+      "mock": false
+    },
+    {
+      "source_id": "S47",
+      "title": "Integrating AI Tutors in a Programming Course",
+      "url": "https://dl.acm.org/doi/10.1145/3649165.3690094",
+      "query": "Ma Krone-Martins Lopes AI tutors programming course grade distribution Winter 2024 results",
+      "mock": false
+    },
+    {
+      "source_id": "S48",
+      "title": "Integrating AI Tutors in a Programming Course",
+      "url": "https://arxiv.org/html/2407.15718v1",
+      "query": "Ma Krone-Martins Lopes AI tutors programming course grade distribution Winter 2024 results",
+      "mock": false
+    },
+    {
+      "source_id": "S49",
+      "title": "(PDF) Impact of LLM Feedback on Learner Persistence in Programming",
+      "url": "https://www.researchgate.net/publication/395779225_Impact_of_LLM_Feedback_on_Learner_Persistence_in_Programming",
+      "query": "randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S50",
+      "title": "Consistently Good vs. Occasionally Great: A Rubric for Open-Ended Feedback Quality from Humans and Machines",
+      "url": "https://arxiv.org/pdf/2608.21850",
+      "query": "randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S51",
+      "title": "The GPT Surprise: Offering Large Language Model Chat in a Massive Coding Class Reduced Engagement but Increased Adopters Exam Performances",
+      "url": "https://arxiv.org/pdf/2407.09975",
+      "query": "randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S52",
+      "title": "Bridging GenAI policy and practice: Brief instruction improves learning-oriented prompting in an introductory programming course",
+      "url": "https://arxiv.org/html/2602.16033",
+      "query": "randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S53",
+      "title": "Curriculum-grounded retrieval-augmented generation in programming education: Response quality, student perceptions, and performance in a randomized controlled trial",
+      "url": "https://link.springer.com/article/10.1186/s40594-026-00664-5",
+      "query": "randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025",
+      "mock": false
+    }
+  ],
+  "pending": null,
+  "reports": [
+    {
+      "short_summary": "הראיות המדידות לשנים 2023–2026 מצביעות על תועלת בשלב התרגול: קיצור זמן העבודה על מטלות ושיפור קל בציוני שיעורי הבית, אך כמעט ללא השפעה מובהקת על ציוני הבחינה. בהתמדה ובנשירה הראיות דלות ומעורבות, ויש בהן גם סימני אזהרה (נירנברג, GPT Surprise). על עומס צוות ההוראה בשעות קבלה ובפורומים כמעט אין נתונים כמותיים, ולכן פיילוט מבוקר עם מדידה מתוכננת מראש מוצדק ויכול להשלים את החסר.",
+      "markdown_report": "# מהן הראיות המדידות (2023–2026) להשפעת עוזרי הוראה מבוססי בינה מלאכותית יוצרת בקורסי מבוא לתכנות (CS1/CS2) באוניברסיטאות בארה\"ב ובאירופה על הישגים וציונים, התמדה ונשירה ועומס צוות ההוראה, ומה איכות הראיות והלקחים ליישום לקראת פיילוט?\n\n## תקציר\nהראיות המדידות לשנים 2023–2026 מצביעות על תועלת בשלב התרגול: קיצור זמן העבודה על מטלות ושיפור קל בציוני שיעורי הבית, אך כמעט ללא השפעה מובהקת על ציוני הבחינה. בהתמדה ובנשירה הראיות דלות ומעורבות, ויש בהן גם סימני אזהרה (נירנברג, GPT Surprise). על עומס צוות ההוראה בשעות קבלה ובפורומים כמעט אין נתונים כמותיים, ולכן פיילוט מבוקר עם מדידה מתוכננת מראש מוצדק ויכול להשלים את החסר.\n\n## ממצאים\n### תקציר מנהלים\nרוב הראיות מגיעות מהשוואות מחזורים, מניתוחי לוגים ומסקרים. ניסויים מבוקרים אקראיים (RCT) מעטים, ורק אחד מהם (או שניים קשורים) נערך באירופה. התמונה עקבית: עוזרי בינה מלאכותית משפרים תרגול ויעילות, אך לא את ציוני הבחינה. הנתונים על התמדה ועל עומס צוות חלקיים.\n\n### 1. הישגים וציונים\n- **Berkeley, ארה״ב – 61A Bot (כלי ייעודי; ניתוח לוגים והשוואת מחזורים):** זמן השלמת שיעורי הבית ירד. אצל סטודנטים באחוזונים 50–80 החיסכון עלה על 30 דקות למטלה, עד 50% פחות זמן לעומת מחזורים קודמים. המחברים מציינים במפורש שאינם טוענים דבר לגבי תוצרי למידה, ושציוני הבחינה ״לא נראו גרועים בהרבה״ [S19].\n- **UC Irvine, ארה״ב – RAGMan בקורס ICS32 (כלי ייעודי, 5 טיוטורים לפי מטלה; השוואת מחזורים, 455 סטודנטים):** כמחצית מהסטודנטים השתמשו בכלי [S46]. דיוק התשובות לשאלות בתחום היה 98%, ו-78% מהמשתמשים דיווחו שהכלי עזר להם (סקר) [S47]. לא נמצא הבדל מובהק בציון הבחינה הסופית (p=1.000), וגם ההבדל בציוני A אינו מובהק [S48]. ציון שיעורי הבית עלה ב-0.2 נקודות (4.5%), והוא מהווה רק 4.5% מהציון הסופי [S20][S48]. מדובר בקורס יחיד [S48].\n- **אוניברסיטה אירופית גדולה – RCT, 257 סטודנטים, משוב LLM על שגיאות קומפילציה (כלי ייעודי):** נמצאו ציונים גבוהים יותר בתרגול, סיכוי גבוה יותר לפתור בעיות ופחות ״wheel spinning״, אך **אין הבדל מובהק בבחינה מדומה** [S49]. בניסוי קשור (Pankiewicz ו-Baker, 248 סטודנטים, אירופה) 81% דירגו את המשוב כמועיל מאוד, אך כשהמשוב הוסר כמעט כל היתרונות נעלמו [S50].\n- **צפון אמריקה – RCT, N=431:** ציוני הבחינה הסופית לא נבדלו באופן מובהק בין התנאים (67.2%–71.0%), אף שמיומנות כתיבת הפרומפטים השתפרה [S52].\n- **RCT, 106 סטודנטים בקורס Python מבוא (אזור לא צוין):** צ׳אטבוט המעוגן בחומרי הקורס, לעומת צ׳אטבוט רגיל, הוביל להבדלים בכל שלושת המדדים [S53].\n- **הקשר בלבד, מחוץ לארה״ב ולאירופה – GPT Surprise (Stanford, קורס מקוון גלובלי, 5,831 סטודנטים מ-146 מדינות, RCT, כלי כללי GPT-4):** בקרב המאמצים נאמד שיפור של 6.8 נקודות אחוז בבחינה. זהו אומדן על תת-קבוצה ולא על כלל הסטודנטים [S51].\n\n### 2. התמדה ונשירה\n- **בסיס השוואה:** לפי סקירה, הנשירה בקורסי מבוא מגיעה ל-30–50% [S23]. ממוצע שיעורי המעבר ב-CS1 הוא 67.7% [S25].\n- **Nuremberg Tech, גרמניה (השוואת מחזורים):** שיעור הכישלון בקורס ״Procedural Programming״ עמד במשך עשור על כ-25%, ובמחזור חורף 2023 זינק ל-28%–57%. מבין 23 מתחילים ללא ידע קודם שביקשו מכלי GenAI משוב או השלמת קוד, רק 5 עברו [S28]. מדובר בכלים כלליים, והקשר הסיבתי אינו מוכח.\n- **RCT באירופה:** משוב LLM שיפר היבטים של התמדה בתרגול [S49].\n- **ניסוי מבוקר עם GPT-4 כטיוטור בקורס מבוא משולב (אזור לא צוין):** אין הבדל בנשירה (p=1.000) [S26].\n- **GPT Surprise (הקשר גלובלי):** פרסום הגישה ל-GPT-4 הוביל לירידה מובהקת בהשתתפות בבחינה [S51].\n- **Kazemitabaar et al. 2023 (מצוטט בסקירה):** Codex הוביל לציונים גבוהים פי 1.8 ולשיפור בשיעורי ההשלמה בקרב מתחילים [S23].\n- **הקשר:** מחקר קנדי ניתח 198 לוגים של שיחות עם צ׳אטבוט, אך תוצאותיו לא היו זמינות [S29]. מחקר בהכשרה מקצועית (לא אוניברסיטאית) מצא שהפער בין מתחילים לבעלי ניסיון נסגר [S27].\n\n### 3. עומס צוות ההוראה\n- **CS50, Harvard/Yale – CS50 Duck (כלי ייעודי):** המטרה המוצהרת היא ״שעות קבלה 24/7״ [S7]. דיוק המענה לשאלות בפורום היה 88% לשאלות תוכן ו-77% לשאלות מנהלה (מאמר SIGCSE 2024) [S39]. שאר הראיות איכותניות בלבד: לפי איש צוות ב-Yale, הכלי מאפשר לעוזרי ההוראה להתמקד בסטודנטים שזקוקים לכך במיוחד [S8]. בראיון עיתונאי מ-2026 הכלי תואר כ״net positive״ למורים, ונאמר שהוא עדיין מחזיר בלוקים של קוד עד רבע מהזמן [S9]. ציטוטי סטודנטים (ראיה חלשה) מעורבים [S10][S11].\n- **CodeHelp (Illinois Wesleyan / CMU / Auckland; כלי ייעודי):** ניתוח לוגים של יותר מ-2,500 שאילתות (n=52) הראה שרוב הבקשות היו לעזרה מיידית במטלות [S43]. לגבי שעות קבלה יש רק דיווח איכותני של המרצה ושל הסטודנטים [S44].\n- **נתון כמותי יחיד, על בדיקת מטלות ולא על שעות קבלה (SIGCSE 2026):** בדיקה בסיוע LLM קיצרה את זמן הבדיקה ב-40% בקורס CS1 עם 166 סטודנטים [S22].\n\n### איכות הראיות\nהסקירות השיטתיות מ-2025 מצביעות על מדגמים קטנים, התערבויות קצרות, הסתמכות על דיווח עצמי [S35], חולשות בתכנון ובתנאי ההשוואה [S37] ותוצאות לא עקביות [S38]. היתרונות מותנים ואינם אוטומטיים [S37], וההשפעה ארוכת הטווח אינה ודאית [S34]. לא נמצא דירוג פורמלי כגון GRADE עבור CS1.\n\n### לקחי יישום\n- מעקות בטיחות (hints במקום פתרונות) נפוצים [S13][S14], וכלים כמו CodeHelp מאפשרים למרצה הגדרות ותצוגת שאילתות [S15].\n- מעקות הדוקים מדי עלולים לדחוף סטודנטים לכלים כלליים שאינם נצפים [S16]. סטודנטים כיבו מעקות בגלל לחץ זמן ורצון לפתור את הבעיה [S13].\n- ב-RCT עם 132 סטודנטים, מעקות פדגוגיים לא היו ״אוטומטית טובים יותר״ [S17].\n- מודעות להקשר הקורס היא גורם מפתח לתועלת הנתפסת [S18].\n\n## מסקנות\n### מה נובע להחלטה (הערכתי)\n1. **הצפי הריאלי:** חיסכון בזמן תרגול ושיפור קל בשיעורי הבית. **אין לצפות לשיפור מובהק בציוני הבחינה.** הטענה הזו נשענת על שני ניסויים מבוקרים אקראיים ועל השוואת מחזורים אחת [S48][S49][S52].\n2. **סיכון בהתמדה:** ממצא נירנברג [S28] ו-GPT Surprise [S51] מראים שייתכן נזק לתת-קבוצות, ובמיוחד למתחילים ללא ידע קודם. זהו המדד שבו הפיילוט צריך להיות זהיר במיוחד.\n3. **עומס צוות:** הטענה שהכלי מפחית עומס בשעות קבלה אינה מבוססת כמותית. הפיילוט יכול לייצר את הנתון הזה בעצמו.\n4. **סוג הכלי:** עדיף כלי ייעודי לקורס, מעוגן בחומרי הקורס ועם לוגים זמינים למרצה [S18][S53][S15], על פני כלי כללי. עם זאת, המעקות צריכים להיות מאוזנים ולא חוסמים [S16][S17].\n\n### המלצה לתכנון פיילוט\n- **תכנון:** קורס CS1 אחד במשך סמסטר. רצוי להקצות את הכלי באקראי לפי קבוצות תרגול, ואם זה לא אפשרי, להשוות למחזור קודם אצל אותו מרצה ועם אותה בחינה.\n- **מדדי הישגים:** ציון בחינה (המדד העיקרי), ציוני תרגול ופריט ״העברה״ ללא עזרים.\n- **התמדה:** שיעור פרישה עד מועד הבחינה, שיעור ניגשים לבחינה ושיעור כישלון, בפילוח לפי ידע קודם.\n- **עומס צוות:** ספירת ביקורים ותורים בשעות קבלה, מספר שרשורים ותשובות בפורום ושעות דיווח של עוזרי ההוראה. כל אלה צריכים להימדד גם בקבוצת הבסיס.\n- **לוגים:** סוגי שאילתות, שיעור החזרת קוד מלא ועדויות לשימוש מקביל בכלים כלליים (סקר).\n- **תנאי עצירה:** עלייה בשיעור הכישלון בקרב מתחילים.\n\n## מגבלות\n- **מעט ניסויים מבוקרים אקראיים:** רוב הראיות הן השוואות מחזורים, שבהן גורמים מבלבלים (שינוי בחינה, מגמה כללית של שימוש ב-AI) אינם מבוקרים.\n- **פיזור אזורי:** האזור של חלק מהניסויים לא צוין [S26][S53]. GPT Surprise גלובלי ומקוון [S51], והמחקרים מקנדה ומ-Auckland הם הקשר בלבד.\n- **ראיות חלשות:** נתוני העומס על CS50 ו-CodeHelp איכותניים, וחלקם עיתונאיים או משוב סטודנטים [S9][S10][S11]. הנתונים הכמותיים במאמר CS50 לא אותרו.\n- **מקורות מ-2026:** [S5], [S9], [S18], [S22] ו-[S34] לא נבדקו לעומק בטקסט המלא.\n- **חיפושים שלא הניבו תוצאות:** לא נמצא מאמר Koli 2024–2025 שמעריך צ׳אטבוט ייעודי באירופה. לא נמצאו דוחות פיילוט מוסדיים פורמליים, ולא אותרו תוצאות השוואת המחזורים המלאות (ציוני C/D/F) של UC Irvine.\n- **מקורות מחוץ להקשר:** חלק מהסקירות כוללות הקשרים שאינם אוניברסיטאיים (למשל חטיבת ביניים [S38]).\n\n## הנחות\n- תוכנית v1 אושרה על ידך: השפעה על הישגים וציונים, השפעה על התמדה ונשירה, השפעה על עומס צוות ההוראה, איכות הראיות, מגבלות ולקחי יישום.\n- \"ראיות מדידות\" כוללות גם ניתוחי לוגים וסקרים כמותיים בהיקף גדול, ולא רק ניסויים מבוקרים אקראיים. בכל ממצא יצוין סוג הראיה.\n- מחקרים על כלים כלליים כמו ChatGPT ייכללו רק כאשר הם נבדקו בהקשר מובנה של קורס CS1/CS2. הדגש יהיה על כלים ייעודיים לקורס.\n- \"אירופה\" כוללת גם את בריטניה ואת המדינות הנורדיות.\n- פרסומים מכנסים שפיטים כמו SIGCSE, ITiCSE, ICER ו-Koli Calling נחשבים מקורות שפיטים.\n- ניתוחי לוגים וסקרים כמותיים נחשבים ראיות מדידות.\n- אירופה כוללת את בריטניה.\n- מחקר N=431 המתואר כצפון-אמריקני רלוונטי להקשר האמריקני.\n- שינויים בציוני שיעורי בית אינם משקפים בהכרח למידה.\n\n## פערי מידע\n- כמה ירדו בפועל הביקורים בשעות הקבלה והפוסטים בפורום ב-CS50 וב-CodeHelp?\n- האם העלייה בכישלונות בנירנברג נגרמה על ידי GenAI או על ידי גורמים אחרים?\n- מהן התוצאות המלאות של מאמר CS50 (SIGCSE 2024) ושל CS1-LLM (ITiCSE 2024)?\n- האם יש השפעה ארוכת טווח על CS2 ועל קורסי המשך?\n- מהן תוצאות הניתוח הקנדי של 198 לוגי השיחות?\n- מה עלות התפעול של כלי ייעודי לעומת החיסכון בשעות צוות?\n\n## מקורות\n- **[S5]** [Revisiting the Performance of Generative Artificial Intelligence on Introductory Object-Oriented Programming Assessments: Insights from 2026](https://arxiv.org/pdf/2608.16318) — שאילתה: \"course-specific chatbot programming course university Europe evaluation empirical Koli Calling 2024 2025\"\n- **[S7]** [CS50.ai - CS50 Docs - Read the Docs](https://cs50.readthedocs.io/cs50.ai/) — שאילתה: \"CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data\"\n- **[S8]** [CS50 introduces AI teaching assistant](https://yaledailynews.com/blog/2023/09/07/yale-to-integrate-artificial-intelligence-into-introductory-computer-science-course/) — שאילתה: \"CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data\"\n- **[S9]** [Taming the Duck, for starters — Harvard Gazette](https://news.harvard.edu/gazette/story/2026/09/taming-the-duck-for-starters/) — שאילתה: \"CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data\"\n- **[S10]** [CS50](https://cs50.harvard.edu/college/2026/spring/feedback/) — שאילתה: \"CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data\"\n- **[S11]** [Meet Your New TF: A Duck](https://harvardindependent.com/cs50-ai/) — שאילתה: \"CS50 duck CodeHelp office hours forum posts TA workload reduction evaluation data\"\n- **[S13]** [(PDF) Desirable Characteristics for AI Teaching Assistants in Programming Education](https://www.researchgate.net/publication/380820133_Desirable_Characteristics_for_AI_Teaching_Assistants_in_Programming_Education) — שאילתה: \"deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot\"\n- **[S14]** [CodeAid: Evaluating a Classroom Deployment of an LLM-based](https://austinhenley.com/pubs/Kazemitabaar2024CHI_CodeAid.pdf) — שאילתה: \"deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot\"\n- **[S15]** [Tutor, Not Solver: Designing a Guardrailed AI Assistant for Learning in Higher Education: A Design Case of PeteChat](https://arxiv.org/pdf/2606.09845) — שאילתה: \"deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot\"\n- **[S16]** [Exploring Student Behaviors and Motivations when using AI Teaching Assistants with Optional Guardrails](https://doi.org/10.1145/3786228.3786233) — שאילתה: \"deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot\"\n- **[S17]** [Guardrails or Roadblocks? Effects of Pedagogical Style and Context Awareness in AI Teaching Assistants for Programming](https://arxiv.org/pdf/2609.29995) — שאילתה: \"deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot\"\n- **[S18]** [Design and Deployment of a Course-Aware AI Tutor in anIntroductory Programming Course](https://arxiv.org/html/2604.11836) — שאילתה: \"deploying AI teaching assistant introductory programming lessons learned guardrails institutional report pilot\"\n- **[S19]** [61A Bot Report: AI Assistants in CS1 Save Students Homework](https://arxiv.org/pdf/2406.05600) — שאילתה: \"LLM teaching assistant CS1 controlled study exam grades learning outcomes 2024 SIGCSE ITiCSE\"\n- **[S20]** [Integrating AI Tutors in a Programming Course](https://arxiv.org/pdf/2407.15718v1) — שאילתה: \"LLM teaching assistant CS1 controlled study exam grades learning outcomes 2024 SIGCSE ITiCSE\"\n- **[S22]** [Fighting Fire with Fire: LLM-Assisted Grading of Handwritten CS Assessments (SIGCSE TS 2026 - Papers) - SIGCSE TS 2026](https://sigcse2026.sigcse.org/details/sigcse-ts-2026-Papers/118/Fighting-Fire-with-Fire-LLM-Assisted-Grading-of-Handwritten-CS-Assessments) — שאילתה: \"LLM teaching assistant CS1 controlled study exam grades learning outcomes 2024 SIGCSE ITiCSE\"\n- **[S23]** [Teaching with AI: A Systematic Review of Chatbots, ...](https://arxiv.org/pdf/2510.03884) — שאילתה: \"generative AI tutor introductory programming course retention dropout completion rates study 2023 2025\"\n- **[S25]** [Predicting Abandonment in Online Coding Tutorials](https://arxiv.org/pdf/1707.04291) — שאילתה: \"generative AI tutor introductory programming course retention dropout completion rates study 2023 2025\"\n- **[S26]** [Integrating AI Virtual Tutors in Blended Learning: A Controlled Evaluation of Learning Outcomes and Student Engagement](https://dl.acm.org/doi/full/10.1145/3785987.3786027) — שאילתה: \"generative AI tutor introductory programming course retention dropout completion rates study 2023 2025\"\n- **[S27]** [Generative AI in Computer Science Education: Accelerating Python Learning with ChatGPT](https://arxiv.org/pdf/2505.20329) — שאילתה: \"generative AI tutor introductory programming course retention dropout completion rates study 2023 2025\"\n- **[S28]** [Novice Learners of Programming and Generative AI - Prior Knowledge Matters](https://dl.acm.org/doi/fullHtml/10.1145/3699538.3699580) — שאילתה: \"generative AI tutor introductory programming course retention dropout completion rates study 2023 2025\"\n- **[S29]** [Queensu](https://ojs.library.queensu.ca/index.php/PCEEA/article/download/21646/13433) — שאילתה: \"generative AI tutor introductory programming course retention dropout completion rates study 2023 2025\"\n- **[S34]** [Systematic Review of Large Language Model Applications in Programming Education, 2026](https://journals.sagepub.com/doi/10.3233/FAIA250512) — שאילתה: \"systematic review large language models computing education CS1 evidence quality limitations 2025\"\n- **[S35]** [AI Code Assistants in Programming Education: A Narrative Literature Review](https://doi.org/10.3390/educsci16060961) — שאילתה: \"systematic review large language models computing education CS1 evidence quality limitations 2025\"\n- **[S37]** [Artificial intelligence in programming education: A systematic review of intelligent, adaptive, and generative systems, learner outcomes, and implementation challenges: Heliyon](https://www.cell.com/heliyon/fulltext/S2405-8440(26)00876-5) — שאילתה: \"systematic review large language models computing education CS1 evidence quality limitations 2025\"\n- **[S38]** [Enhancing Programming Performance, Learning Interest, and Self-Efficacy: The Role of Large Language Models in Middle School Education](https://doi.org/10.3390/systems13070555) — שאילתה: \"systematic review large language models computing education CS1 evidence quality limitations 2025\"\n- **[S39]** [Teaching CS50 with AI: Leveraging Generative Artificial Intelligence in Computer Science Education (SIGCSE TS 2024 - Papers) - SIGCSE TS 2024](https://sigcse2024.sigcse.org/details/sigcse-ts-2024-Papers-1/160/Teaching-CS50-with-AI-Leveraging-Generative-Artificial-Intelligence-in-Computer-Scie) — שאילתה: \"\"Teaching CS50 with AI\" SIGCSE 2024 results students office hours usage data\"\n- **[S43]** [Mark Liffiton on alphaXiv](https://www.alphaxiv.org/@mark-liffiton) — שאילתה: \"CodeHelp Sheese Liffiton patterns of student help-seeking LLM office hours TA instructor data 2024\"\n- **[S44]** [CodeHelp: Using Large Language Models with Guardrails for Scalable Support in Programming Classes](https://arxiv.org/pdf/2308.06921) — שאילתה: \"CodeHelp Sheese Liffiton patterns of student help-seeking LLM office hours TA instructor data 2024\"\n- **[S46]** [Iris Ma's research works](https://www.researchgate.net/scientific-contributions/Iris-Ma-2250017310) — שאילתה: \"Ma Krone-Martins Lopes AI tutors programming course grade distribution Winter 2024 results\"\n- **[S47]** [Integrating AI Tutors in a Programming Course](https://dl.acm.org/doi/10.1145/3649165.3690094) — שאילתה: \"Ma Krone-Martins Lopes AI tutors programming course grade distribution Winter 2024 results\"\n- **[S48]** [Integrating AI Tutors in a Programming Course](https://arxiv.org/html/2407.15718v1) — שאילתה: \"Ma Krone-Martins Lopes AI tutors programming course grade distribution Winter 2024 results\"\n- **[S49]** [(PDF) Impact of LLM Feedback on Learner Persistence in Programming](https://www.researchgate.net/publication/395779225_Impact_of_LLM_Feedback_on_Learner_Persistence_in_Programming) — שאילתה: \"randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025\"\n- **[S50]** [Consistently Good vs. Occasionally Great: A Rubric for Open-Ended Feedback Quality from Humans and Machines](https://arxiv.org/pdf/2608.21850) — שאילתה: \"randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025\"\n- **[S51]** [The GPT Surprise: Offering Large Language Model Chat in a Massive Coding Class Reduced Engagement but Increased Adopters Exam Performances](https://arxiv.org/pdf/2407.09975) — שאילתה: \"randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025\"\n- **[S52]** [Bridging GenAI policy and practice: Brief instruction improves learning-oriented prompting in an introductory programming course](https://arxiv.org/html/2602.16033) — שאילתה: \"randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025\"\n- **[S53]** [Curriculum-grounded retrieval-augmented generation in programming education: Response quality, student perceptions, and performance in a randomized controlled trial](https://link.springer.com/article/10.1186/s40594-026-00664-5) — שאילתה: \"randomized controlled trial LLM programming assistant university introductory course exam performance Europe 2025\"\n\n## שאלות להמשך\n- השגת הטקסט המלא של מאמרי CS50 על הטמעת ה-Duck ובדיקה אם יש בהם נתוני עומס צוות.\n- האם קיימים ניסויים מבוקרים אקראיים אירופיים (כולל בריטניה) שמודדים נשירה כמדד עיקרי?\n- כיצד משפיעים עוזרי AI על סטודנטים ללא ידע קודם לעומת סטודנטים עם ניסיון?\n- מה ההשפעה של בדיקת מטלות בסיוע LLM על איכות המשוב ועל הוגנות?\n- אילו מדיניויות שימוש בכלים כלליים מפחיתות עקיפת מעקות?",
+      "follow_up_questions": [
+        "השגת הטקסט המלא של מאמרי CS50 על הטמעת ה-Duck ובדיקה אם יש בהם נתוני עומס צוות.",
+        "האם קיימים ניסויים מבוקרים אקראיים אירופיים (כולל בריטניה) שמודדים נשירה כמדד עיקרי?",
+        "כיצד משפיעים עוזרי AI על סטודנטים ללא ידע קודם לעומת סטודנטים עם ניסיון?",
+        "מה ההשפעה של בדיקת מטלות בסיוע LLM על איכות המשוב ועל הוגנות?",
+        "אילו מדיניויות שימוש בכלים כלליים מפחיתות עקיפת מעקות?"
+      ],
+      "findings_md": "### תקציר מנהלים\nרוב הראיות מגיעות מהשוואות מחזורים, מניתוחי לוגים ומסקרים. ניסויים מבוקרים אקראיים (RCT) מעטים, ורק אחד מהם (או שניים קשורים) נערך באירופה. התמונה עקבית: עוזרי בינה מלאכותית משפרים תרגול ויעילות, אך לא את ציוני הבחינה. הנתונים על התמדה ועל עומס צוות חלקיים.\n\n### 1. הישגים וציונים\n- **Berkeley, ארה״ב – 61A Bot (כלי ייעודי; ניתוח לוגים והשוואת מחזורים):** זמן השלמת שיעורי הבית ירד. אצל סטודנטים באחוזונים 50–80 החיסכון עלה על 30 דקות למטלה, עד 50% פחות זמן לעומת מחזורים קודמים. המחברים מציינים במפורש שאינם טוענים דבר לגבי תוצרי למידה, ושציוני הבחינה ״לא נראו גרועים בהרבה״ [S19].\n- **UC Irvine, ארה״ב – RAGMan בקורס ICS32 (כלי ייעודי, 5 טיוטורים לפי מטלה; השוואת מחזורים, 455 סטודנטים):** כמחצית מהסטודנטים השתמשו בכלי [S46]. דיוק התשובות לשאלות בתחום היה 98%, ו-78% מהמשתמשים דיווחו שהכלי עזר להם (סקר) [S47]. לא נמצא הבדל מובהק בציון הבחינה הסופית (p=1.000), וגם ההבדל בציוני A אינו מובהק [S48]. ציון שיעורי הבית עלה ב-0.2 נקודות (4.5%), והוא מהווה רק 4.5% מהציון הסופי [S20][S48]. מדובר בקורס יחיד [S48].\n- **אוניברסיטה אירופית גדולה – RCT, 257 סטודנטים, משוב LLM על שגיאות קומפילציה (כלי ייעודי):** נמצאו ציונים גבוהים יותר בתרגול, סיכוי גבוה יותר לפתור בעיות ופחות ״wheel spinning״, אך **אין הבדל מובהק בבחינה מדומה** [S49]. בניסוי קשור (Pankiewicz ו-Baker, 248 סטודנטים, אירופה) 81% דירגו את המשוב כמועיל מאוד, אך כשהמשוב הוסר כמעט כל היתרונות נעלמו [S50].\n- **צפון אמריקה – RCT, N=431:** ציוני הבחינה הסופית לא נבדלו באופן מובהק בין התנאים (67.2%–71.0%), אף שמיומנות כתיבת הפרומפטים השתפרה [S52].\n- **RCT, 106 סטודנטים בקורס Python מבוא (אזור לא צוין):** צ׳אטבוט המעוגן בחומרי הקורס, לעומת צ׳אטבוט רגיל, הוביל להבדלים בכל שלושת המדדים [S53].\n- **הקשר בלבד, מחוץ לארה״ב ולאירופה – GPT Surprise (Stanford, קורס מקוון גלובלי, 5,831 סטודנטים מ-146 מדינות, RCT, כלי כללי GPT-4):** בקרב המאמצים נאמד שיפור של 6.8 נקודות אחוז בבחינה. זהו אומדן על תת-קבוצה ולא על כלל הסטודנטים [S51].\n\n### 2. התמדה ונשירה\n- **בסיס השוואה:** לפי סקירה, הנשירה בקורסי מבוא מגיעה ל-30–50% [S23]. ממוצע שיעורי המעבר ב-CS1 הוא 67.7% [S25].\n- **Nuremberg Tech, גרמניה (השוואת מחזורים):** שיעור הכישלון בקורס ״Procedural Programming״ עמד במשך עשור על כ-25%, ובמחזור חורף 2023 זינק ל-28%–57%. מבין 23 מתחילים ללא ידע קודם שביקשו מכלי GenAI משוב או השלמת קוד, רק 5 עברו [S28]. מדובר בכלים כלליים, והקשר הסיבתי אינו מוכח.\n- **RCT באירופה:** משוב LLM שיפר היבטים של התמדה בתרגול [S49].\n- **ניסוי מבוקר עם GPT-4 כטיוטור בקורס מבוא משולב (אזור לא צוין):** אין הבדל בנשירה (p=1.000) [S26].\n- **GPT Surprise (הקשר גלובלי):** פרסום הגישה ל-GPT-4 הוביל לירידה מובהקת בהשתתפות בבחינה [S51].\n- **Kazemitabaar et al. 2023 (מצוטט בסקירה):** Codex הוביל לציונים גבוהים פי 1.8 ולשיפור בשיעורי ההשלמה בקרב מתחילים [S23].\n- **הקשר:** מחקר קנדי ניתח 198 לוגים של שיחות עם צ׳אטבוט, אך תוצאותיו לא היו זמינות [S29]. מחקר בהכשרה מקצועית (לא אוניברסיטאית) מצא שהפער בין מתחילים לבעלי ניסיון נסגר [S27].\n\n### 3. עומס צוות ההוראה\n- **CS50, Harvard/Yale – CS50 Duck (כלי ייעודי):** המטרה המוצהרת היא ״שעות קבלה 24/7״ [S7]. דיוק המענה לשאלות בפורום היה 88% לשאלות תוכן ו-77% לשאלות מנהלה (מאמר SIGCSE 2024) [S39]. שאר הראיות איכותניות בלבד: לפי איש צוות ב-Yale, הכלי מאפשר לעוזרי ההוראה להתמקד בסטודנטים שזקוקים לכך במיוחד [S8]. בראיון עיתונאי מ-2026 הכלי תואר כ״net positive״ למורים, ונאמר שהוא עדיין מחזיר בלוקים של קוד עד רבע מהזמן [S9]. ציטוטי סטודנטים (ראיה חלשה) מעורבים [S10][S11].\n- **CodeHelp (Illinois Wesleyan / CMU / Auckland; כלי ייעודי):** ניתוח לוגים של יותר מ-2,500 שאילתות (n=52) הראה שרוב הבקשות היו לעזרה מיידית במטלות [S43]. לגבי שעות קבלה יש רק דיווח איכותני של המרצה ושל הסטודנטים [S44].\n- **נתון כמותי יחיד, על בדיקת מטלות ולא על שעות קבלה (SIGCSE 2026):** בדיקה בסיוע LLM קיצרה את זמן הבדיקה ב-40% בקורס CS1 עם 166 סטודנטים [S22].\n\n### איכות הראיות\nהסקירות השיטתיות מ-2025 מצביעות על מדגמים קטנים, התערבויות קצרות, הסתמכות על דיווח עצמי [S35], חולשות בתכנון ובתנאי ההשוואה [S37] ותוצאות לא עקביות [S38]. היתרונות מותנים ואינם אוטומטיים [S37], וההשפעה ארוכת הטווח אינה ודאית [S34]. לא נמצא דירוג פורמלי כגון GRADE עבור CS1.\n\n### לקחי יישום\n- מעקות בטיחות (hints במקום פתרונות) נפוצים [S13][S14], וכלים כמו CodeHelp מאפשרים למרצה הגדרות ותצוגת שאילתות [S15].\n- מעקות הדוקים מדי עלולים לדחוף סטודנטים לכלים כלליים שאינם נצפים [S16]. סטודנטים כיבו מעקות בגלל לחץ זמן ורצון לפתור את הבעיה [S13].\n- ב-RCT עם 132 סטודנטים, מעקות פדגוגיים לא היו ״אוטומטית טובים יותר״ [S17].\n- מודעות להקשר הקורס היא גורם מפתח לתועלת הנתפסת [S18].",
+      "conclusions_md": "### מה נובע להחלטה (הערכתי)\n1. **הצפי הריאלי:** חיסכון בזמן תרגול ושיפור קל בשיעורי הבית. **אין לצפות לשיפור מובהק בציוני הבחינה.** הטענה הזו נשענת על שני ניסויים מבוקרים אקראיים ועל השוואת מחזורים אחת [S48][S49][S52].\n2. **סיכון בהתמדה:** ממצא נירנברג [S28] ו-GPT Surprise [S51] מראים שייתכן נזק לתת-קבוצות, ובמיוחד למתחילים ללא ידע קודם. זהו המדד שבו הפיילוט צריך להיות זהיר במיוחד.\n3. **עומס צוות:** הטענה שהכלי מפחית עומס בשעות קבלה אינה מבוססת כמותית. הפיילוט יכול לייצר את הנתון הזה בעצמו.\n4. **סוג הכלי:** עדיף כלי ייעודי לקורס, מעוגן בחומרי הקורס ועם לוגים זמינים למרצה [S18][S53][S15], על פני כלי כללי. עם זאת, המעקות צריכים להיות מאוזנים ולא חוסמים [S16][S17].\n\n### המלצה לתכנון פיילוט\n- **תכנון:** קורס CS1 אחד במשך סמסטר. רצוי להקצות את הכלי באקראי לפי קבוצות תרגול, ואם זה לא אפשרי, להשוות למחזור קודם אצל אותו מרצה ועם אותה בחינה.\n- **מדדי הישגים:** ציון בחינה (המדד העיקרי), ציוני תרגול ופריט ״העברה״ ללא עזרים.\n- **התמדה:** שיעור פרישה עד מועד הבחינה, שיעור ניגשים לבחינה ושיעור כישלון, בפילוח לפי ידע קודם.\n- **עומס צוות:** ספירת ביקורים ותורים בשעות קבלה, מספר שרשורים ותשובות בפורום ושעות דיווח של עוזרי ההוראה. כל אלה צריכים להימדד גם בקבוצת הבסיס.\n- **לוגים:** סוגי שאילתות, שיעור החזרת קוד מלא ועדויות לשימוש מקביל בכלים כלליים (סקר).\n- **תנאי עצירה:** עלייה בשיעור הכישלון בקרב מתחילים.",
+      "limitations_md": "- **מעט ניסויים מבוקרים אקראיים:** רוב הראיות הן השוואות מחזורים, שבהן גורמים מבלבלים (שינוי בחינה, מגמה כללית של שימוש ב-AI) אינם מבוקרים.\n- **פיזור אזורי:** האזור של חלק מהניסויים לא צוין [S26][S53]. GPT Surprise גלובלי ומקוון [S51], והמחקרים מקנדה ומ-Auckland הם הקשר בלבד.\n- **ראיות חלשות:** נתוני העומס על CS50 ו-CodeHelp איכותניים, וחלקם עיתונאיים או משוב סטודנטים [S9][S10][S11]. הנתונים הכמותיים במאמר CS50 לא אותרו.\n- **מקורות מ-2026:** [S5], [S9], [S18], [S22] ו-[S34] לא נבדקו לעומק בטקסט המלא.\n- **חיפושים שלא הניבו תוצאות:** לא נמצא מאמר Koli 2024–2025 שמעריך צ׳אטבוט ייעודי באירופה. לא נמצאו דוחות פיילוט מוסדיים פורמליים, ולא אותרו תוצאות השוואת המחזורים המלאות (ציוני C/D/F) של UC Irvine.\n- **מקורות מחוץ להקשר:** חלק מהסקירות כוללות הקשרים שאינם אוניברסיטאיים (למשל חטיבת ביניים [S38]).",
+      "assumptions": [
+        "תוכנית v1 אושרה על ידך: השפעה על הישגים וציונים, השפעה על התמדה ונשירה, השפעה על עומס צוות ההוראה, איכות הראיות, מגבלות ולקחי יישום.",
+        "\"ראיות מדידות\" כוללות גם ניתוחי לוגים וסקרים כמותיים בהיקף גדול, ולא רק ניסויים מבוקרים אקראיים. בכל ממצא יצוין סוג הראיה.",
+        "מחקרים על כלים כלליים כמו ChatGPT ייכללו רק כאשר הם נבדקו בהקשר מובנה של קורס CS1/CS2. הדגש יהיה על כלים ייעודיים לקורס.",
+        "\"אירופה\" כוללת גם את בריטניה ואת המדינות הנורדיות.",
+        "פרסומים מכנסים שפיטים כמו SIGCSE, ITiCSE, ICER ו-Koli Calling נחשבים מקורות שפיטים.",
+        "ניתוחי לוגים וסקרים כמותיים נחשבים ראיות מדידות.",
+        "אירופה כוללת את בריטניה.",
+        "מחקר N=431 המתואר כצפון-אמריקני רלוונטי להקשר האמריקני.",
+        "שינויים בציוני שיעורי בית אינם משקפים בהכרח למידה."
+      ],
+      "information_gaps": [
+        "כמה ירדו בפועל הביקורים בשעות הקבלה והפוסטים בפורום ב-CS50 וב-CodeHelp?",
+        "האם העלייה בכישלונות בנירנברג נגרמה על ידי GenAI או על ידי גורמים אחרים?",
+        "מהן התוצאות המלאות של מאמר CS50 (SIGCSE 2024) ושל CS1-LLM (ITiCSE 2024)?",
+        "האם יש השפעה ארוכת טווח על CS2 ועל קורסי המשך?",
+        "מהן תוצאות הניתוח הקנדי של 198 לוגי השיחות?",
+        "מה עלות התפעול של כלי ייעודי לעומת החיסכון בשעות צוות?"
+      ],
+      "cited_source_ids": [
+        "S5",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S22",
+        "S23",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S34",
+        "S35",
+        "S37",
+        "S38",
+        "S39",
+        "S43",
+        "S44",
+        "S46",
+        "S47",
+        "S48",
+        "S49",
+        "S50",
+        "S51",
+        "S52",
+        "S53"
+      ],
+      "unknown_source_ids": [],
+      "removed_urls": [],
+      "language": "he"
+    }
+  ],
+  "decisions": [
+    {
+      "action": "plan_research",
+      "reason": "הבקשה מפורטת דיה (תקופה, אזור, מדדים, קהל, העדפת מקורות), עוברים לתכנון.",
+      "at": "2026-12-09T10:42:23+00:00"
+    },
+    {
+      "action": "ask_user",
+      "reason": "תוכנית v1 נוצרה, נדרש אישור לפני חיפוש.",
+      "at": "2026-12-09T10:42:26+00:00"
+    },
+    {
+      "action": "approve_plan",
+      "reason": "plan v1 approved by the user",
+      "at": "2026-12-09T10:42:26+00:00"
+    },
+    {
+      "action": "search_web",
+      "reason": "תוכנית v1 אושרה, מריצים את 6 השאילתות שלה.",
+      "at": "2026-12-09T10:42:42+00:00"
+    },
+    {
+      "action": "search_web",
+      "reason": "נושא עומס הצוות חסר נתונים כמותיים ונתוני הציונים חלקיים; ריצת המשך ממוקדת.",
+      "at": "2026-12-09T10:43:05+00:00"
+    },
+    {
+      "action": "write_report",
+      "reason": "כל ארבעת הנושאים מכוסים בתוצאות ok; כתיבת הדוח.",
+      "at": "2026-12-09T10:44:22+00:00"
+    }
+  ],
+  "counters": {
+    "search_queries": 10,
+    "retries": 0,
+    "clarify_rounds": 1,
+    "manager_turns": 6,
+    "agent_runs": 2
+  },
+  "final_message": "הדוח מוכן. בשלב התרגול יש תועלת מדידה: במחקר הקורס CS1 בברקלי, למשל, זמן העבודה על שיעורי הבית ירד בחלק מהסטודנטים עד 50%. אבל רוב המחקרים המבוקרים לא מצאו שיפור מובהק בציוני הבחינה. על התמדה ונשירה יש מעט ראיות והן לא חד-משמעיות. בנירנברג שיעור הכישלון עלה במחזור הראשון שעבד עם הכלים, ובקורס מקוון גדול של סטנפורד פחות סטודנטים ניגשו לבחינה אחרי שהוצעה להם גישה ל-GPT-4. על עומס צוות ההוראה (שעות קבלה ופורומים) לא מצאתי נתונים כמותיים, גם לא ל-CS50 Duck ול-CodeHelp. יש רק דיווחים איכותניים.\n\nלכן הדוח ממליץ שאם תפעיל פיילוט, הוא יהיה מבוקר, ושתגדיר מראש מה מודדים בו, במיוחד את העומס על הצוות ואת הנשירה. לצד כל ממצא בדוח מצוין סוג הראיה שעליה הוא מבוסס."
+}

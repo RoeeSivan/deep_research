@@ -1,0 +1,904 @@
+{
+  "research_id": "res_ae7fc703",
+  "conversation_id": "conv_737e0364",
+  "status": "done",
+  "end_code": "report_ready",
+  "end_note": "The report is ready.\nCompleted: plan: v1 (approved) · searches: 11 run, 11 with results, 71 sources · clarification rounds: 2 · manager turns: 7, inner agent runs: 2 · report: v1 written",
+  "language": "he",
+  "created_at": "2026-12-09T10:41:56+00:00",
+  "original_request": "חקור סוכני AI בהשכלה גבוהה בשנים 2023 עד 2026, עבור הנהלת אוניברסיטה ששוקלת פיילוט. מעניינים אותי שני סוגי יישומים: ניסויי הוראה בקורסים, ומערכות שירות לסטודנטים שכבר פועלות. עוד לא החלטתי באיזה מהם להעמיק, אחליט אחרי שאראה ממצאים ראשוניים.",
+  "updated_request": "מחקר על סוכני AI (AI agents) בהשכלה גבוהה בשנים 2023–2026, עבור הנהלת אוניברסיטה ששוקלת פיילוט. שני סוגי יישומים: (1) ניסויי הוראה בקורסים (סוכנים כעוזרי הוראה, טיוטורים, משוב), (2) מערכות שירות לסטודנטים שכבר פועלות (מענה מנהלי, רישום, ייעוץ, שימור סטודנטים). המטרה בשלב זה: ממצאים ראשוניים על שני הסוגים, כדי שהמשתמש יחליט באיזה מהם להעמיק. הנחה: היקף גאוגרפי בינלאומי (כולל ישראל אם יש נתונים); דגש על תוצאות מדודות, עלויות, סיכונים (פרטיות, דיוק, יושרה אקדמית) ולקחים ליישום פיילוט.",
+  "clarifications": [
+    {
+      "question_id": "Q1",
+      "checkpoint": "B",
+      "questions": [
+        "האם לשנות משהו בהיקף לפני שמתחילים בחיפוש?"
+      ],
+      "answer": "(approve)",
+      "action": "approve",
+      "answered_at": "2026-12-09T10:42:28+00:00"
+    },
+    {
+      "question_id": "Q2",
+      "checkpoint": "C",
+      "questions": [
+        "באיזה סוג יישום להעמיק בדו\"ח?"
+      ],
+      "answer": "להעמיק רק במערכות שירות לסטודנטים שכבר פועלות, עם נתוני תוצאה מדידים. לא להמשיך עם ניסויי ההוראה.",
+      "action": "answer",
+      "answered_at": "2026-12-09T10:43:09+00:00"
+    }
+  ],
+  "plans": [
+    {
+      "version": 1,
+      "created_at": "2026-12-09T10:42:25+00:00",
+      "approved": true,
+      "research_question": "מה ידוע מהשנים 2023–2026 על שימוש בסוכני AI בהשכלה גבוהה בשני סוגי יישומים: (1) ניסויי הוראה בקורסים (עוזרי הוראה, טיוטורים, משוב) ו-(2) מערכות שירות לסטודנטים שכבר פועלות (מענה מנהלי, רישום, ייעוץ, שימור)? המחקר מתמקד בתוצאות מדודות, בעלויות, בסיכונים (פרטיות, דיוק, יושרה אקדמית) ובלקחים לפיילוט. הוא מיועד להנהלת אוניברסיטה שתחליט באיזה סוג יישום להעמיק.",
+      "topics": [
+        "סוכני AI בהוראה בקורסים: עוזרי הוראה, טיוטורים ומשוב",
+        "סוכני AI במערכות שירות לסטודנטים: מענה מנהלי, רישום, ייעוץ ושימור",
+        "סיכונים: פרטיות, דיוק ויושרה אקדמית",
+        "עלויות ולקחים ליישום פיילוט באוניברסיטה"
+      ],
+      "searches": [
+        {
+          "reason": "איתור ניסויים ומחקרים עם תוצאות מדודות (ציונים, מעורבות, שביעות רצון) של טיוטורים ועוזרי הוראה מבוססי AI בקורסים אוניברסיטאיים.",
+          "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+          "topic": "סוכני AI בהוראה בקורסים: עוזרי הוראה, טיוטורים ומשוב"
+        },
+        {
+          "reason": "מציאת נתונים מדודים על צ'טבוטים וסוכנים שכבר פועלים בשירותי סטודנטים, כמו Georgia State Pounce, ועל השפעתם על שימור, רישום וזמני מענה.",
+          "query": "AI chatbot student services higher education retention enrollment results case study 2023-2025",
+          "topic": "סוכני AI במערכות שירות לסטודנטים: מענה מנהלי, רישום, ייעוץ ושימור"
+        },
+        {
+          "reason": "נתונים על ייעוץ אקדמי והתערבויות שימור מבוססות סוכנים, כולל השוואה בין מוסדות.",
+          "query": "agentic AI academic advising student success university deployment evaluation 2025",
+          "topic": "סוכני AI במערכות שירות לסטודנטים: מענה מנהלי, רישום, ייעוץ ושימור"
+        },
+        {
+          "reason": "מיפוי סיכונים מתועדים בהשכלה גבוהה: דליפת מידע ופרטיות (FERPA/GDPR), הזיות ושגיאות מידע ופגיעה ביושרה אקדמית.",
+          "query": "generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025",
+          "topic": "סיכונים: פרטיות, דיוק ויושרה אקדמית"
+        },
+        {
+          "reason": "איסוף נתוני עלות (רישוי, פיתוח, תפעול) ולקחי יישום מפיילוטים של אוניברסיטאות, לבניית המלצות להנהלה.",
+          "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+          "topic": "עלויות ולקחים ליישום פיילוט באוניברסיטה"
+        },
+        {
+          "reason": "בדיקה אם יש נתונים ופיילוטים מאוניברסיטאות ומכללות בישראל, שהם רלוונטיים במיוחד להנהלה מקומית.",
+          "query": "בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024",
+          "topic": "עלויות ולקחים ליישום פיילוט באוניברסיטה"
+        }
+      ],
+      "assumptions": [
+        "המונח 'סוכני AI' כולל גם צ'טבוטים מבוססי מודלי שפה ועוזרים וירטואליים, ולא רק מערכות אוטונומיות מרובות-שלבים.",
+        "היקף גאוגרפי בינלאומי, עם עדיפות למקורות מארה\"ב, אירופה, בריטניה ואוסטרליה, ובדיקה נפרדת של נתונים מישראל.",
+        "מקורות רלוונטיים כוללים מחקרים אקדמיים שעברו ביקורת עמיתים, דוחות של ארגונים (EDUCAUSE, Jisc, UNESCO) וחקרי מקרה מוסדיים.",
+        "מאחר שזהו שלב ממצאים ראשוניים, המטרה היא סקירה רחבה של שני סוגי היישומים ולא ניתוח מעמיק של אחד מהם."
+      ],
+      "scope_note": "בתחום: סוכני AI בהוראה ובשירותי סטודנטים במוסדות להשכלה גבוהה בשנים 2023–2026, כולל תוצאות, עלויות, סיכונים ולקחים. מחוץ לתחום: חינוך K-12, כלי AI למחקר אקדמי ושימוש עצמאי של סטודנטים בכלים שאינם חלק ממערכת מוסדית."
+    }
+  ],
+  "approved_plan_version": 1,
+  "query_results": [
+    {
+      "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+      "status": "ok",
+      "summary": "Recent randomized trials of AI tutors in university courses have found mixed results. The largest negative result comes from a University of Maryland trial that gave2,379 undergraduate students and 30 instructors across multiple disciplines [S12] access to a course-integrated generative AI tutor.Among sections of the same course, tutor access reduced final grades by 0.37 standard deviations and learning management system participation by 0.90 standard deviations [S12], andestimated academic losses were greater among first-generation students. [S12] The tutor wasGPT-4o-based [S13]. The authors suggest that the toolmay displace engagement with existing learning activities without improving academic performance [S14].\n\nOther trials found the opposite. A pre-registered trialacross 7,200 students at 19 universities over three semesters [S15] tested AI tools designed by the course instructors themselves.Student learning outcomes increased by 0.26 SD at the class level and by 0.32 SD at the student level [S15], measured byAI-proof assessments (proctored, in-person examinations) [S16]. In contrast, the paper says students givengeneric chatbots or centrally designed AI tools [S15] did worse. A 2025 Scientific Reports trial, \"AI tutoring outperforms in-class active learning,\" compared anAI-powered tutor with an active learning class [S17]. At Tsinghua University, a trial compareda traditional human teacher, a self-paced MOOC with chatbot support, and an AI instructional agent [S18]. It found that AI agents with personalized pacingcan enhance both students' learning experience and learning outcomes. [S18]\n\nSmaller studies include a nursing course trial in Istanbul, where173 eligible students were randomized [S19], and aN = 65 [S20] STEM trial of machine-learning-based interventions. Overall, the evidence suggests that design and how the tool is built into the course matter most. Simply putting an AI assistant into a course platformdoes not guarantee better outcomes [S13].",
+      "source_ids": [
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "AI chatbot student services higher education retention enrollment results case study 2023-2025",
+      "status": "ok",
+      "summary": "Most measured results for chatbots in student services come from vendor case studies, and many lack controls. EdSights reports retention gains at several schools:Bethel University launched an AI-powered chatbot after 3 years of declining retention and saw a 4% uptick after one semester [S31]. It also reportsa 13.5% retention lift at Aquinas College and a 14% increase at Franklin Pierce University [S31], and saysMissouri Western State University used AI-powered texting to increase student retention by over 7% in just one semester [S31]. In another case study, a 15,000-student universitycut response times by 78% [S32], raisedsatisfaction with support services from 62% to 88% [S32], andattributes a 3.2 percentage point improvement in first-year retention partly to enhanced support experiences [S32]. In the UK, LearnWise says theUniversity of Gloucestershire handled 15,000+ student inquiries in one academic year [S33]. One case claiming a 34% enrollment gain is unreliable: it describes the university as\"State University (a fictional representative name)\" [S34].\n\nThe best-known example, Georgia State's \"Pounce,\" dates from 2016, before the 2023–2025 window, and sources disagree about its impact. One summary saysPounce reduced summer melt by 22 percent [S35]. An analysis of the randomized trial (Page & Gehlbach, AERA Open 2017) gives a narrower picture.Half of 7,489 admitted students got a text-message bot [S36], andamong the students who had not yet committed to the university, the bot moved enrollment by nothing at all [S36]. The gain was a3.3 percentage point enrollment lift for already-committed students [S36]. The botcost $7–15 per student per year [S36], compared with$100–200 for individual counsellor outreach [S36].\n\nAcademic reviews sayuniversity pilots describe improved responsiveness, reduced staff workload, and more individualized guidance [S37]. They also notemixed acceptance driven by privacy, trust, and transparency concerns [S37]. The search turned up no independent controlled studies from 2023–2025 on retention.",
+      "source_ids": [
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S37"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "agentic AI academic advising student success university deployment evaluation 2025",
+      "status": "ok",
+      "summary": "In 2025, universities ran a number of pilots of AI agents and chatbots for academic advising, but very few were rigorously evaluated. The University of Arizona started a pilot with Arizona Online in early 2025.Risely's agentic AI technology was used to connect three core platforms—Brightspace, Trellis CRM, and SIS enrollment data [S7], which supported student success coaches.The pilot produced a 32-fold increase in outreach productivity [S7] and higher student response rates. The university reports no academic outcomes yet; it only says ithopes the data will reflect meaningful improvements [S7]. At Fort Lewis College, students rated an AI advising assistant:\"57% of respondents found the AI useful for their academic questions or concerns, and 86% felt the information provided was accurate\" [S8]. At EDUCAUSE 2025, leaders fromNorth Carolina A&T State University, the University of Tennessee, Knoxville and The University of Texas at San Antonio [S9] spoke about deploying agentic AI. That session was organized by Dell, a vendor.\n\nResearch systems include ARGObot (ACM Southeast 2025), which answers questions using the student handbook as its knowledge base, and FIT-Advisor. Its authors say FIT-Advisorshould complement rather than replace human advisors [S10]. A 2025 study by Soomro et al.surveyed 1,200 university students across three institutions that had deployed AI-powered advising platforms [S10]. A literature review covering 1984–2023 found only 67 relevant papers and concluded thatminimal study has been done [S10] in this area.\n\nThe most-cited outcome figure comes from a Medium essay, not a peer-reviewed source. It claims that at Georgia State, chatbot users were16% more likely to earn a B or higher [S11], with the biggest gains among first-generation students. Vendor sources such as ibl.ai claim better success rates without giving data. Overall, the results show productivity gains and student satisfaction, but no independent evaluations of agent-based interventions on retention.",
+      "source_ids": [
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025",
+      "status": "ok",
+      "summary": "The **2025 EDUCAUSE Horizon Report (Teaching and Learning Edition)** names privacy and integrity as central risks. It warns that a lack of regulationcan also expose institutions to risks related to data privacy, algorithm bias, and security breaches [S1]. It also saysfaculty development for generative AI will be critical [S1]. At the EDUCAUSE 2025 Annual Conference, a session on faculty readiness looked atthe challenges of \"disembodied voice,\" AI hallucinations, and privacy risks [S2], which the team handles with instructional frameworks and AI citation practices. A January 2025 APRU white paper lists privacy and security among the main risks, notingvalid fears around the security and privacy of data provided to generative AI systems [S3]. It also cautions thatover-focusing on academic integrity and taking a policing mindset [S3] erodes trust.\n\nOther sources say much the same. McGraw Hill (September 2025) reports that57% of colleges and universities have made AI a strategic priority, up from 49% in the previous year [S4]. It also points to integrity risks from hallucinations and plagiarism. A 2026 Springer systematic review describes hallucination as AI confidently presenting false information, whichposes real risks when students accept AI outputs uncritically [S5]. The review adds that hallucinationdirectly amplifies risks in writing support, assessment, and student engagement [S5]. In an arXiv stakeholder study,privacy and data ownership were among the top concerns raised by both staff and student respondents [S6], and staff worried about research integrity and cheating.\n\nOne gap: none of the results look specifically at autonomous AI *agents*. They cover generative AI in general. I also didn't find a 2024 EDUCAUSE report.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "status": "ok",
+      "summary": "The University of Colorado expects licensing ChatGPT Edu for 100,000 users to cost about $2 million a year, and the CU system office will pay for the first year. [S21]The deal runs for three years. [S22] One aggregator estimates that public campus-wide deals work out toabout $1.67 to $3.23 per person a month [S23], noting thatOpenAI publishes no ChatGPT Edu price [S23]. Buying seats one at a time costs more.The University of Iowa charges $156 per user per year [S24] for faculty and staff. The main lesson from Colorado is about governance. Critics saidthe decision was made without consulting campus experts in AI, ethics or education [S25], andthe backlash forced a delay and a more inclusive conversation [S25]. At the University of California,faculty and staff on one campus may have seats while students on the same campus do not [S26].\n\nSources give different prices for Microsoft 365 Copilot. Pilots at Alabama, South Carolina and Ohio cited $30 per user per month, but newer sources listan academic price of $18 (USD) per user per month… effective December 2025 [S27]. In Alabama, 35 staff tested it for two months and found thatwritten communications generated by Copilot required significant edits [S28]. At the University of Washington, 200 users ran a five-month pilot. By the end,half of pilot participants were using Copilot only occasionally or not at all [S29].\n\nOhio University ran a pilot with about 130 people from May 2024 to May 2025. It found that the gains weremodest and highly role-dependent [S30] and depended on training and governance. At South Carolina,84 percent of… users, students included, saved between one and five hours per week [S27]. That figure comes from Microsoft's own announcement.",
+      "source_ids": [
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024",
+      "status": "ok",
+      "summary": "באוניברסיטה הפתוחהפותח סוכן בינה מלאכותית שמאפשר לסטודנטים למידה אישית וגמישה [S38]. בפיילוטהסטודנטים אינם מחויבים למסגרת סמסטריאלית, להגשת מטלות או להיות מסונכרנים עם המרצה [S38]. בשלב הראשון הפיילוט נפתח ל-11.5 אלף סטודנטים \"זכאי מלחמת חרבות ברזל\",והסוכן פועל בשלושה קורסים: התנהגות ארגונית, מדעי המחשב ומוזיקה פופולרית [S38]. גם האוניברסיטה העברית דיווחה ב-2024 על עוזר הוראה מבוסס AI,בפיילוט שתוכנן לשנת הלימודים הקרובה בקורסים בתחומים כמו מדעי המוח, פיזיקה, כלכלה, חינוך, מדעי הרוח ומשפטים [S39]. בכנס מיט\"ל 2025 הוצג פיילוטשנמשך שני סמסטרים בשנת הלימודים 2023-2024, ובסמסטר הראשון השתתפו כ-40 סטודנטים להנדסה [S40]. באוניברסיטת אריאל סטודנטים לאודיולוגיה תרגלו אנמנזה מול צ'טבוט, ולפיתוצאות הפיילוט הסימולציה שיפרה משמעותית את חוויית הלמידה [S40].\n\nבצד המדיניות, ות\"ת עדכנהב-17.4.2024 את תוכנית המלגות לתואר שני בבינה מלאכותית ומדעי הנתונים [S41], במסגרת התוכנית הלאומית. אוניברסיטת בר-אילן פרסמה באוגוסט 2024 נהלים שלפיהם\"אין בכוונתה של האוניברסיטה לאסור את השימוש בכלים אלו\" [S42], אלא לחייב הצהרה ולהטיל אחריות מלאה על הסטודנט.\n\nהמקורות חלוקים על מספר תוכניות ה-AI שהמל\"ג אישרה. לפי ישראל היום,אושרו שבע תוכניות לתואר ראשון ושתיים לתואר שני, שצפויות לקלוט כ-780 סטודנטים בתואר הראשון וכ-55 בתואר השני [S43]. לפי כלכליסט, שפרסם את הכתבה מאוחר יותר,אושרה הגשת עשר תוכניות חדשות, וחמש מהן כבר אושרו [S44], ובכותרת נכתב על כ-900 סטודנטים. ייתכן שהפער נובע מעדכון בין מועדי הפרסום.",
+      "source_ids": [
+        "S38",
+        "S39",
+        "S40",
+        "S41",
+        "S42",
+        "S43",
+        "S44"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes",
+      "status": "ok",
+      "summary": "The strongest independent evidence comes from academic randomized controlled trials (RCTs) of chatbots at Georgia State University (GSU), led by Lindsay Page, Hunter Gehlbach and colleagues. A peer-reviewed 2025 paper in the *Journal of Research on Educational Effectiveness* reportstwo experimental studies, one exploratory (N = 13,657) and one pre-registered and confirmatory (N = 11,561) [S55], of a proactive chatbot that helped students handle administrative tasks. The chatbot helped students complete specific tasks. For example,about 40 percent of students who received the texts participated [S56] in an academic support program, compared with 24 percent of those who didn't. Students who got messages about unpaid balances were36 percent less likely than their peers to be dropped from the rolls [S56]. The effects on overall outcomes were weak, though. The authorsobserved one statistically significant effect: an increase in semester 3 persistence for first-generation college students at GSU-Perimeter [S55].\n\nA separate GSU trial of a course-specific chatbot in online courses raised the share of students earning a B or higherby 4 percentage points, from 61% in the control group [S57]. It also foundsuggestive evidence the chatbot reduced the likelihood of students dropping or withdrawing [S58]. A newer RCT at California State University, Northridge (CSUN) is less clear. The text that came back is garbled: one fragment mentionsdetectable effects on academic performance or persistence [S59] and could be a cut-off \"no detectable effects,\" while another saysthe most tangible impact of this communication is students' improved persistence outcomes [S59]. It's worth reading the paper directly to see which is right.\n\nKeep in mind that the vendor, Mainstay, describes the GSU studies as partnerships:GSU again partnered with Mainstay and the research team of Page, Gehlbach, and Lee [S60]. The researchers are academic, but the work wasn't fully separate from the vendor. Overall, the independent evidence shows reliable effects on completing specific tasks, but small or inconsistent effects on retention and persistence.",
+      "source_ids": [
+        "S55",
+        "S56",
+        "S57",
+        "S58",
+        "S59",
+        "S60"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "Georgia State University AI chatbot course-specific randomized trial final grades 2022 2023 Meyer Page results",
+      "status": "ok",
+      "summary": "**מקור הטענה על 16%:** המספר מגיע מהודעה לעיתונות של אוניברסיטת ג'ורג'יה סטייט ממרץ 2022, ולא מהמאמר המחקרי עצמו. לפי ההודעה,סטודנטים שקיבלו את הודעות PolsPounce השיגו ציון B ומעלה בשיעור גבוה ב-16 אחוזים מאלה שלא קיבלו את הצ'טבוט [S68]. הנתון נלקח מניסוי בסתיו 2021, שבונבחרו 500 סטודנטים בקורס מדע המדינה 1101 לניסוי מבוקר אקראי בהובלת לינדזי פייג' מאוניברסיטת בראון. מחצית קיבלו הודעות מהצ'טבוט ומחצית לא [S69]. באותה הודעה נמסר גם שהציון הממוצע של סטודנטים דור ראשון בקבוצת הביקורת היה 64, ואילו סטודנטים דומים שקיבלו את ההודעות קיבלו בממוצע 11 נקודות יותר [S69]. אלה ממצאים ראשוניים שהוצגו בכנס, ונראה ש\"16 אחוזים\" הוא שיפור יחסי ולא 16 נקודות אחוז.\n\n**מה מראה המאמר המחקרי:** מאמר העבודה של Meyer, Page ועמיתיהם (EdWorkingPaper 22-564) בחן שני ניסויים מבוקרים אקראיים, בקורס ממשל אמריקאי ובקורס מיקרו-כלכלה. לפי סיכום של ג'ורג'יה סטייט, הצ'טבוטהעלה את הסיכוי לציון B ומעלה ב-5–6 נקודות אחוז, וגם הפחית את הסיכוי לנשירה מהקורס [S70]. במיקרו-כלכלה,72% מהסטודנטיות שהשתמשו ב-TA Pounce קיבלו A או B, לעומת 60% מהנשים בקבוצת הביקורת [S71], ואילו אצל הגברים לא נמצא הבדל. בגרסה מעודכנת של המאמר (2024) מופיעה גם התייחסות להשפעה כוללת אפסית ומדויקת על הציונים הסופיים [S58], כנראה בהקשר נוסף. מהקטע שהחיפוש החזיר לא ברור לאיזה קורס או שלב היא מתייחסת.\n\n**בשורה התחתונה:** ה-16% נכון להודעה לעיתונות על ניסוי הפיילוט, אבל המאמר המחקרי המלא מדווח על אפקט צנוע יותר של 5–6 נקודות אחוז, וכנראה שהאפקט משתנה לפי הקורס.",
+      "source_ids": [
+        "S68",
+        "S69",
+        "S70",
+        "S71",
+        "S58"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "university student services AI assistant deployment metrics resolution rate inquiries handled staff time saved 2024 2025 Jisc UK Australia",
+      "status": "ok",
+      "summary": "The search found several measured results from UK and European deployments. At the University of the West of England, an AI virtual agenthandled 3,140 queries in the first 10 weeks, representing 53% of all student support requests [S45], and84% (2,632) of queries were resolved by the chatbot; 16% (508) required assisted support. [S45] At the University of Portsmouth, an AI assistantwas able to handle 50% of live chat inquiries [S33]. The University of Gloucestershire's LearnWise chatbothandled nearly 15,000 inquiries in one academic year [S33]. In a Jisc x LearnWise pilot, a college put the assistant on its staff development site, wherestaff had over 180 conversations with the bot, receiving 890 answers, with a 98% satisfactory resolution rate [S33]. A vendor blog says Newcastle University's assistant wasmanaging over 4,000 conversations per month, with a resolution rate that meant fewer than one in five needed a human to step in. [S46]\n\nIndependent research found lower results. A peer-reviewed UK study of Business and Economics cohorts reportedan estimated success rate of 59% in resolving student queries [S47]. In the same study,chats that ended prematurely or whose transcripts gave no clear evidence of resolution were labelled unsuccessful (48.7%). [S47] That second figure doesn't match the 59% success rate, and the abstract doesn't explain why.\n\nTwo posts from the same vendor blog describe the University of Murcia (Spain) differently. One says it handledover 38,000 student queries during a single enrolment period [S46] and saved about €30,000. The other says the same number came overits first year, with a self-resolution rate of around 90% [S48], which works out tonearly 2,800 staff hours returned in a single year. [S48] Most of the figures come from vendors, the search returned no Australian data, and only the Murcia example estimates staff time saved outside the US.",
+      "source_ids": [
+        "S45",
+        "S33",
+        "S46",
+        "S47",
+        "S48"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025",
+      "status": "ok",
+      "summary": "Most documented cases in these results are from 2026, not 2024–2025. A March 2026 CalMatters investigation found thatCalifornia community college districts are spending millions of dollars on AI chatbots for admissions, financial aid and campus services, but the bots struggle to give clear and accurate answers [S49]. The vendors named areGravyty and Gecko [S50]. At Fresno City College, the student government vice president said the chatbot,Sam the Ram, repeatedly gave her unclear or incorrect answers to basic questions about campus services [S51]. One international studentworries that following inaccurate guidance could jeopardize his visa status [S51]. Santa Monica College offered a practical lesson. Itkeeps its website up to date so the bot provides \"good answers with fewer errors\" [S51]. In November 2026, Cal Poly Pomona's Billy Chat sent students a wrong registration alert. One student said\"it told me the wrong day.\" [S52]\n\nThe results include several privacy incidents. At the University of Washington, a \"Purple\" chatbot that hadn't launched yet was open to non-pilot usersfor a minimum of 24 hours [S53]. UW-IT called it a\"misconfiguration\" that had allowed unauthorized users to access the tool via an indexed link [S53]. Earlier, Los Angeles Unified's K-12 chatbot \"Ed\" was shut down. A former AllHere engineeralleged that the data collected by the chatbot likely violated the district's data privacy rules [S54]. A University of Nebraska at Kearney article said its chatbot was \"getting too personal.\" It ran on April 1, though, and quotes a student named \"Justin Case,\" so it is probably satire and shouldn't be treated as evidence.\n\nLessons from industry sources (which have a commercial interest) focus on content and access control. Outdated pages lead to answers that are confident but wrong,because it has no way to know which of your four withdrawal deadlines is the current one [S36]. Broad access to the student information system (SIS) also creates a risk of exposing one student's data to another (FERPA). The suggested fixes are login-scoped record access, citing the source document for each answer, and having a named person own content gaps.",
+      "source_ids": [
+        "S49",
+        "S50",
+        "S51",
+        "S52",
+        "S53",
+        "S54",
+        "S36"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "university student support chatbot cost per student implementation budget vendor contract 2024 2025",
+      "status": "ok",
+      "summary": "Most vendors don't publish prices, but a few real contract figures are public. The best per-student number comes from Georgia State's peer-reviewed study:the AdmitHub platform cost $7 to $15 per student per year in 2016, plus internal staff time [S61]. That figure is about ten years old. The same study, which covered about 7,000 admitted students, founda 3.3 percentage point increase in enrollment and a 21% reduction in summer melt [S61], meaning fewer admitted students failed to show up in the fall. Published vendor prices vary a lot:Element451 lists plans from $20,000 a year [S62], and LearnWise charges$2 to $20 per FTE a year [S62]. Small self-serve tools cost$50-$100/month [S63].\n\nActual 2024–2025 contracts:three California community college districts told CalMatters they pay from about $151,000 to nearly half a million dollars a year for their chatbots, and Santa Monica College renewed its annual contract for $57,000 late in 2025 [S62]. Delta College renewed its BlackBeltHelp contract at$96,417.70 [S64]. That contract hasan annual 7 percent increase [S64] and includesa $75,130 charge to the school based on a projection of an anticipated 11,000 interactions [S64]. If usage goes over the projection, the college pays more. If it falls short, the base payment stays the same.\n\nFor general AI licenses, public ChatGPT Edu contracts work out to$1.67 to $3.23 per user a month [S23], andCU's contract includes $2 million annually in licensing costs to support up to 100,000 users [S65]. Vendor-written estimates are higher and less reliable. Conferbot saysplatform costs of only $24,000-60,000/year [S66] for a university with 15,000 students. Skolbot citesa median 12-month ROI of 280% [S67], but that comes from its own 18 client institutions.",
+      "source_ids": [
+        "S61",
+        "S62",
+        "S63",
+        "S64",
+        "S23",
+        "S65",
+        "S66",
+        "S67"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "2025 EDUCAUSE Horizon Report ® - Teaching and Learning Edition",
+      "url": "https://iagen.unam.mx/recursos/2025Horizon%20Report%20teachinglearning.pdf",
+      "query": "generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S2",
+      "title": "Faculty Readiness for Ethical and Transparent Use of Generative AI in Higher Education",
+      "url": "https://events.educause.edu/annual-conference/2025-online/agenda/faculty-readiness-for-ethical-and-transparent-use-of-generative-ai-in-higher-education",
+      "query": "generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S3",
+      "title": "Generative AI in higher education Current practices and ways forward",
+      "url": "https://www.apru.org/wp-content/uploads/2025/01/APRU-Generative-AI-in-Higher-Education-Whitepaper_Jan-2025.pdf",
+      "query": "generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S4",
+      "title": "The Pitfalls and Opportunities of Generative AI in Higher Education",
+      "url": "https://www.mheducation.com/highered/blog/2025/09/pitfalls-opportunities-generative-ai-higher-education.html",
+      "query": "generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S5",
+      "title": "Artificial intelligence integration in higher education: a global systematic thematic synthesis of opportunities, risks, and emerging frontiers",
+      "url": "https://link.springer.com/article/10.1007/s44217-026-02175-5",
+      "query": "generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S6",
+      "title": "Integrating Generative AI-enhanced Cognitive Systems in Higher Education: From Stakeholder Perceptions to a Conceptual Framework considering the EU AI Act",
+      "url": "https://arxiv.org/pdf/2602.10802",
+      "query": "generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S7",
+      "title": "How the U of A is Pioneering Agentic AI",
+      "url": "https://it.arizona.edu/news/how-u-pioneering-agentic-ai",
+      "query": "agentic AI academic advising student success university deployment evaluation 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S8",
+      "title": "Can AI improve college advising for student success?",
+      "url": "https://ai.fortlewis.edu/post/can-ai-improve-college-advising-for-student-success",
+      "query": "agentic AI academic advising student success university deployment evaluation 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S9",
+      "title": "How Agentic AI Drives Student Success and Institutional Efficiency",
+      "url": "https://www.dell.com/en-us/blog/how-agentic-ai-drives-student-success-and-institutional-efficiency/",
+      "query": "agentic AI academic advising student success university deployment evaluation 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S10",
+      "title": "The Personalization Paradox: Semantic Loss vs. Reasoning Gains in Agentic AI Q&A",
+      "url": "https://arxiv.org/pdf/2512.04343",
+      "query": "agentic AI academic advising student success university deployment evaluation 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S11",
+      "title": "The AI Agents Are Here: Who Will Control the Future of Higher Education?",
+      "url": "https://medium.com/@mghalayinisl/the-ai-agents-are-here-who-will-control-the-future-of-higher-education-5b64fc048e66",
+      "query": "agentic AI academic advising student success university deployment evaluation 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S12",
+      "title": "The Effects of Course-Integrated AI Tutoring on Student Performance and Engagement: A Randomized University Trial",
+      "url": "https://edworkingpapers.com/ai26-1598",
+      "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S13",
+      "title": "AI tutor trial finds lower grades and student engagement",
+      "url": "https://www.edtechinnovationhub.com/news/students-offered-an-ai-tutor-got-lower-grades-and-disengaged-from-course-materials-university-of-maryland-trial-finds",
+      "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S14",
+      "title": "The Effects of Course-integrated AI Tutoring on Student Performance and Engagement: A Randomized University Trial  by Jing Liu, Tracy Sweet, Marty Haoyuan Chen, Jonathan Engelberg, Megan Masters, Martyn Clark, Axel Persaud, Alia Lancaster, Jeffrey Hollingsworth, Jennifer King Rice :: SSRN",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7546479.pdf?abstractid=7546479&mirid=1&type=2",
+      "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S15",
+      "title": "Instructor-designed AI improves learning in a randomized trial across 19 universities",
+      "url": "https://arxiv.org/pdf/2611.19099",
+      "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S16",
+      "title": "Instructor-designed AI improves learning in a randomized trial across 19 universities",
+      "url": "https://arxiv.org/html/2611.19099v1",
+      "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S17",
+      "title": "AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting - ADS",
+      "url": "https://ui.adsabs.harvard.edu/abs/2025NatSR..1517458K/abstract",
+      "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S18",
+      "title": "AI instructional agent improves student's perceived learner control and learning outcome: empirical evidence from a randomized controlled trial",
+      "url": "https://arxiv.org/pdf/2505.22526",
+      "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S19",
+      "title": "GENERATİVE AI-SUPPORTED NURSİNG PROCESS EDUCATİON AND NURSİNG STUDENTS' LEARNİNG OUTCOMES",
+      "url": "https://clinicaltrials.gov/study/NCT07905040",
+      "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S20",
+      "title": "An AI-based intervention for improving undergraduate STEM learning",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10355461/",
+      "query": "AI teaching assistant tutor university course randomized study learning outcomes 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S21",
+      "title": "University of Colorado launches systemwide ChatGPT access",
+      "url": "https://connections.cu.edu/spotlights/university-colorado-launches-systemwide-chatgpt-access",
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S22",
+      "title": "University of Colorado launches ChatGPT Edu systemwide",
+      "url": "https://www.edtechinnovationhub.com/news/university-of-colorado-rolls-out-chatgpt-edu-systemwide-in-openai-partnership",
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S23",
+      "title": "ChatGPT Edu: Schools Pay $1.67 to $3.23 a User, You Pay $0",
+      "url": "https://whizi.io/resources/chatgpt-edu/",
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S24",
+      "title": "Wednesday, January 28, 2026",
+      "url": "https://resource.clas.uiowa.edu/news/2026/01/chatgpt-edu-available",
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S25",
+      "title": "University of Colorado Rolls Out ChatGPT Edu and Faces Pushback",
+      "url": "https://www.studentlifeonline.org/education/colorado-universities-embrace-chatgpt-but-students-push-back/",
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S26",
+      "title": "ChatGPT Edu at University of California 2026: What UC Users Get - AI Learning Guides",
+      "url": "https://ailearningguides.com/chatgpt-edu-university-of-california-guide/",
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S27",
+      "title": "Microsoft Copilot for Education: 2026 Pricing and Course Fit",
+      "url": "https://www.nuubi.com/blog/microsoft-copilot-for-education-pricing-access-course-fit",
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S28",
+      "title": "Microsoft 365 Copilot Pilot - Office of Information Technology",
+      "url": "https://oit.ua.edu/2024/10/01/microsoft-365-copilot-pilot/",
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S29",
+      "title": "CoPilot Executive Recommendations and Risks",
+      "url": "https://it.uw.edu/wp-content/uploads/2024/12/CoPilot-Executive-Recommendations-and-Risks.pdf",
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S30",
+      "title": "Ohio University Copilot Pilot: Modest ROI, Role Gains, Governance",
+      "url": "https://windowsforum.com/news/ohio-university-copilot-pilot-modest-roi-role-based-gains-governance-training.379055/",
+      "query": "university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S31",
+      "title": "Case Studies",
+      "url": "https://www.edsights.com/case-studies",
+      "query": "AI chatbot student services higher education retention enrollment results case study 2023-2025",
+      "mock": false
+    },
+    {
+      "source_id": "S32",
+      "title": "Case Study: How a Leading University Automated Student Support with AI and Reduced Response Times by 78%",
+      "url": "https://www.businessplusai.com/blog/case-study-how-a-leading-university-automated-student-support-with-ai-and-reduced-response-times-by-78",
+      "query": "AI chatbot student services higher education retention enrollment results case study 2023-2025",
+      "mock": false
+    },
+    {
+      "source_id": "S33",
+      "title": "Ultimate Guide to AI Chatbots in Education",
+      "url": "https://www.learnwise.ai/guides/ultimate-guide-to-ai-chatbots-in-education",
+      "query": "AI chatbot student services higher education retention enrollment results case study 2023-2025",
+      "mock": false
+    },
+    {
+      "source_id": "S34",
+      "title": "AI University Admissions Chatbot Boosts Enrollment by 34% - Case Study",
+      "url": "https://itwrites.ai/ai-chatbots-for-university-admissions-and-student-enrollment-improving-application-processes",
+      "query": "AI chatbot student services higher education retention enrollment results case study 2023-2025",
+      "mock": false
+    },
+    {
+      "source_id": "S35",
+      "title": "6 Case Studies on AI Chatbots Enhancing Student Success in Higher Ed - Studocu",
+      "url": "https://www.studocu.com/en-us/document/university-of-northern-iowa/business-professionals-in-trai/6-case-studies-on-ai-chatbots-improving-student-experiences-in-higher-ed/124276026",
+      "query": "AI chatbot student services higher education retention enrollment results case study 2023-2025",
+      "mock": false
+    },
+    {
+      "source_id": "S36",
+      "title": "AI Chatbot for Universities: What the Only RCT Actually Found",
+      "url": "https://chattermate.chat/ai-chatbot-for-universities/",
+      "query": "AI chatbot student services higher education retention enrollment results case study 2023-2025",
+      "mock": false
+    },
+    {
+      "source_id": "S37",
+      "title": "New AI-Driven Tools for Enhancing Campus Well-being: A Prevention and Intervention Approach",
+      "url": "https://arxiv.org/pdf/2605.10804",
+      "query": "AI chatbot student services higher education retention enrollment results case study 2023-2025",
+      "mock": false
+    },
+    {
+      "source_id": "S38",
+      "title": "מהפכה בהשכלה גבוהה: קורסים באוניברסיטה הפתוחה שינוהלו על ידי בינה מלאכותית",
+      "url": "https://www.israelhayom.co.il/news/education/article/17671550",
+      "query": "בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S39",
+      "title": "מהפכת ה-AI מגיעה לאקדמיה",
+      "url": "https://www.ynet.co.il/digital/article/hkmvucqlkg",
+      "query": "בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S40",
+      "title": "הכנס השנתי ה- 23 של מיט”ל 16.7.25 השכלה גבוהה בעידן הבינה ) המלאכותית",
+      "url": "https://meitalconf.iucc.ac.il/wp-content/uploads/2025/09/proceeding-Meital-conf-2025.pdf",
+      "query": "בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S41",
+      "title": "עדכונים החלטות ות\"ת בדבר השתתפות ות\"ת בפעימה הראשונה של התכנית הלאומית לבינה מלאכותית ומדעי הנתונים |",
+      "url": "https://che.org.il/decision/%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D-%D7%94%D7%97%D7%9C%D7%98%D7%95%D7%AA-%D7%95%D7%AA%D7%AA-%D7%91%D7%93%D7%91%D7%A8-%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA-%D7%95%D7%AA%D7%AA-%D7%91%D7%A4/",
+      "query": "בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S42",
+      "title": "אוניברסיטת בר אילן בהחלטה דרמטית: סטודנטים יוכלו להיעזר בבינה מלאכותית - בחדרי חרדים",
+      "url": "https://www.bhol.co.il/news/1672001",
+      "query": "בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S43",
+      "title": "המל\"ג מכניס את ה-AI לאקדמיה: אלו תכניות הבינה המלאכותית שיאושרו",
+      "url": "https://www.israelhayom.co.il/news/education/article/19922534",
+      "query": "בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S44",
+      "title": "900 סטודנטים ב-AI כבר בשנה הבאה: המל\"ג אישרה עשר תוכניות חדשות באקדמיה",
+      "url": "https://www.calcalist.co.il/local_news/article/hyfj4xk11fg",
+      "query": "בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S45",
+      "title": "University Virtual Assistant: why support is the new student customer experience",
+      "url": "https://news.beta80group.it/en/university-virtual-assistant-why-support-is-the-new-student-customer-experience",
+      "query": "university student services AI assistant deployment metrics resolution rate inquiries handled staff time saved 2024 2025 Jisc UK Australia",
+      "mock": false
+    },
+    {
+      "source_id": "S46",
+      "title": "How Schools and Universities Are Automating Administrative Work with AI",
+      "url": "https://www.brightbots.io/blog/how-schools-and-universities-are-automating-administrative-work-with-ai-2026-02-22",
+      "query": "university student services AI assistant deployment metrics resolution rate inquiries handled staff time saved 2024 2025 Jisc UK Australia",
+      "mock": false
+    },
+    {
+      "source_id": "S47",
+      "title": "Full article: Evaluating the impact of AI chatbots on student support and engagement in UK higher education",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/0309877X.2026.2693084",
+      "query": "university student services AI assistant deployment metrics resolution rate inquiries handled staff time saved 2024 2025 Jisc UK Australia",
+      "mock": false
+    },
+    {
+      "source_id": "S48",
+      "title": "How Schools and Universities Are Automating Administrative Work with AI",
+      "url": "https://www.brightbots.io/blog/how-schools-and-universities-are-automating-administrative-work-with-ai-2026-05-04",
+      "query": "university student services AI assistant deployment metrics resolution rate inquiries handled staff time saved 2024 2025 Jisc UK Australia",
+      "mock": false
+    },
+    {
+      "source_id": "S49",
+      "title": "California colleges spend millions on faulty AI systems: ‘The chatbot is outdated’",
+      "url": "https://www.sfchronicle.com/business/article/california-colleges-spend-millions-on-faulty-ai-21959619.php",
+      "query": "student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S50",
+      "title": "California community colleges spend millions on AI chatbots that give students wrong answers",
+      "url": "https://vibegraveyard.ai/story/california-colleges-faulty-ai-chatbots/",
+      "query": "student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S51",
+      "title": "California Colleges Spend Millions on Faulty AI Systems: ‘The Chatbot Is Outdated’",
+      "url": "https://www.usnews.com/news/best-states/california/articles/2026-03-06/california-colleges-spend-millions-on-faulty-ai-systems-the-chatbot-is-outdated",
+      "query": "student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S52",
+      "title": "Billy Chat sends students wrong registration alert - The Poly Post",
+      "url": "https://thepolypost.com/news/2026/11/03/billy-chat-sends-students-wrong-registration-alert/",
+      "query": "student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S53",
+      "title": "More than a glitch: UW’s Purple chatbot and the crisis of institutional transparency - The Daily",
+      "url": "https://www.dailyuw.com/article/more-than-a-glitch-uw-s-purple-chatbot-and-the-crisis-of-institutional-transparency-20260130",
+      "query": "student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S54",
+      "title": "Ed (chatbot)",
+      "url": "https://en.wikipedia.org/wiki/Ed_(chatbot)",
+      "query": "student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S55",
+      "title": "Conditions Under Which College Students Can Be Responsive to Text-Based Nudging: Journal of Research on Educational Effectiveness: Vol 19 , No 2 - Get Access",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/19345747.2025.2481219?af=R",
+      "query": "independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes",
+      "mock": false
+    },
+    {
+      "source_id": "S56",
+      "title": "New study explores how to use chat bots to retain students",
+      "url": "https://www.insidehighered.com/news/2022/03/18/new-study-explores-how-use-chat-bots-retain-students",
+      "query": "independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes",
+      "mock": false
+    },
+    {
+      "source_id": "S57",
+      "title": "How Behavioral Science Improves Student Retention - The Decision Lab",
+      "url": "https://thedecisionlab.com/guides/how-behavioral-science-improves-student-retention",
+      "query": "independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes",
+      "mock": false
+    },
+    {
+      "source_id": "S58",
+      "title": "Leveraging Chatbot Outreach for Improved Course ...",
+      "url": "https://edworkingpapers.com/sites/default/files/ai24-564_v2.pdf",
+      "query": "independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes",
+      "mock": false
+    },
+    {
+      "source_id": "S59",
+      "title": "Scaling student support with conversational artificial ...",
+      "url": "https://edworkingpapers.com/sites/default/files/ai26-1409.pdf",
+      "query": "independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes",
+      "mock": false
+    },
+    {
+      "source_id": "S60",
+      "title": "How Georgia State University uses Behavioral Intelligence to improve student retention and persistence - Mainstay",
+      "url": "https://mainstay.com/case-study/how-georgia-state-university-uses-behavioral-intelligence-to-improve-student-retention-and-persistence/",
+      "query": "independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes",
+      "mock": false
+    },
+    {
+      "source_id": "S61",
+      "title": "Best AI Chatbots for University Admissions & Student Services (202",
+      "url": "https://www.oncehub.com/blog/ai-chatbots-university-admissions-student-services",
+      "query": "university student support chatbot cost per student implementation budget vendor contract 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S62",
+      "title": "Chatbots for Colleges: An Admissions Guide",
+      "url": "https://ultimo-bots.com/blog/chatbots-for-colleges",
+      "query": "university student support chatbot cost per student implementation budget vendor contract 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S63",
+      "title": "AI Chatbot for Education: Improve Student Support & Reduce Admin Costs",
+      "url": "https://blog.fastbots.ai/ai-chatbot-for-education-how-to-improve-student-support-and-reduce-admin-costs/",
+      "query": "university student support chatbot cost per student implementation budget vendor contract 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S64",
+      "title": "Delta Board OKs AI chatbot extension — The Collegian",
+      "url": "https://deltacollegian.net/2025/09/19/delta-board-oks-ai-chatbot-extension/",
+      "query": "university student support chatbot cost per student implementation budget vendor contract 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S65",
+      "title": "CU signs $2M OpenAI deal for ChatGPT access",
+      "url": "https://www.axios.com/local/boulder/2026/02/12/cu-signs-openai-deal-chatgpt-access",
+      "query": "university student support chatbot cost per student implementation budget vendor contract 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S66",
+      "title": "Chatbot for Education: AI Student Support Guide (2026)",
+      "url": "https://www.conferbot.com/blog/chatbot-for-education",
+      "query": "university student support chatbot cost per student implementation budget vendor contract 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S67",
+      "title": "AI Chatbot for Colleges and Universities: The Complete 2026 Guide — Skolbot Blog",
+      "url": "https://www.skolbot.ai/en-US/blog/ai-chatbot-student-recruitment-guide",
+      "query": "university student support chatbot cost per student implementation budget vendor contract 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S68",
+      "title": "Classroom Chatbot Improves Student Performance, Study Says - Georgia State University News - College of Arts and Sciences, Faculty, University Research - Education & Leadership",
+      "url": "https://news.gsu.edu/2022/03/21/classroom-chatbot-improves-student-performance-study-says/",
+      "query": "Georgia State University AI chatbot course-specific randomized trial final grades 2022 2023 Meyer Page results",
+      "mock": false
+    },
+    {
+      "source_id": "S69",
+      "title": "Georgia State University (via Public) / Classroom Chatbot Improves Student Performance, Study Says",
+      "url": "https://www.publicnow.com/view/D4601EAED9DDCC782E42506F6B461729FBB80FA3",
+      "query": "Georgia State University AI chatbot course-specific randomized trial final grades 2022 2023 Meyer Page results",
+      "mock": false
+    },
+    {
+      "source_id": "S70",
+      "title": "Chatbot Launch",
+      "url": "https://niss.gsu.edu/2024/10/08/chatbot-launch/",
+      "query": "Georgia State University AI chatbot course-specific randomized trial final grades 2022 2023 Meyer Page results",
+      "mock": false
+    },
+    {
+      "source_id": "S71",
+      "title": "Students See Grades Improve With AI Teaching Assistants",
+      "url": "https://www.govtech.com/education/k-12/students-see-grades-improve-with-ai-teaching-assistants",
+      "query": "Georgia State University AI chatbot course-specific randomized trial final grades 2022 2023 Meyer Page results",
+      "mock": false
+    }
+  ],
+  "pending": null,
+  "reports": [
+    {
+      "short_summary": "מערכות שירות לסטודנטים מבוססות AI (צ׳טבוטים ועוזרים וירטואליים למענה מנהלי, רישום, ייעוץ ושימור) כבר פועלות בהיקף רחב. הן מראות השפעה עקבית יחסית על השלמת משימות מנהליות ועל הורדת עומס הפניות. ההשפעה על שימור והתמדה קטנה או לא עקבית, ונשענת בעיקר על ניסויים מבוקרים בג׳ורג׳יה סטייט ועל חקרי מקרה של ספקים. עלויות מחוזים אמיתיים נעות בין כ-57 אלף לכחצי מיליון דולר בשנה. הסיכונים המתועדים, ובהם תשובות שגויות ודליפות גישה, נובעים בעיקר מתוכן לא מעודכן ומבקרת גישה רופפת, ולכן פיילוט מבוקר וממוקד הוא הצעד הסביר.",
+      "markdown_report": "# מה ידוע מהשנים 2023–2026 על מערכות שירות לסטודנטים מבוססות AI שכבר פועלות באוניברסיטאות (מענה מנהלי, רישום, ייעוץ, שימור), ובמיוחד על נתוני תוצאה מדידים, עלויות, סיכונים ולקחים, כבסיס להחלטת הנהלת אוניברסיטה על פיילוט?\n\n## תקציר\nמערכות שירות לסטודנטים מבוססות AI (צ׳טבוטים ועוזרים וירטואליים למענה מנהלי, רישום, ייעוץ ושימור) כבר פועלות בהיקף רחב. הן מראות השפעה עקבית יחסית על השלמת משימות מנהליות ועל הורדת עומס הפניות. ההשפעה על שימור והתמדה קטנה או לא עקבית, ונשענת בעיקר על ניסויים מבוקרים בג׳ורג׳יה סטייט ועל חקרי מקרה של ספקים. עלויות מחוזים אמיתיים נעות בין כ-57 אלף לכחצי מיליון דולר בשנה. הסיכונים המתועדים, ובהם תשובות שגויות ודליפות גישה, נובעים בעיקר מתוכן לא מעודכן ומבקרת גישה רופפת, ולכן פיילוט מבוקר וממוקד הוא הצעד הסביר.\n\n## ממצאים\n### הערת היקף\nבשלב הראשוני נבדקו גם ניסויי AI בהוראה, ותוצאותיהם מעורבות. בניסוי באוניברסיטת מרילנד עם 2,379 סטודנטים, מורה פרטי מבוסס AI הוריד את הציונים הסופיים ב-0.37 סטיית תקן [S12]. בניסוי ב-19 אוניברסיטאות, כלים שתכננו המרצים עצמם שיפרו את הלמידה [S15]. ניסויים אלה הוצאו מהמיקוד לבקשת המשתמש. הדו״ח עוסק רק במערכות שירות.\n\n### רמה 1: ניסויים מבוקרים אקדמיים\n- **ג׳ורג׳יה סטייט, צ׳טבוט פרואקטיבי למשימות מנהליות.** מאמר שפיט מ-2025 מדווח על שני ניסויים: ניסוי גישושי (N=13,657) וניסוי מאושר מראש (N=11,561) [S55].\n  - הצ׳טבוט שיפר השלמת משימות ספציפיות. כ-40% ממקבלי ההודעות השתתפו בתוכנית תמיכה אקדמית, לעומת 24% בקבוצת הביקורת [S56].\n  - סטודנטים שקיבלו הודעות על יתרות חוב היו בסיכוי נמוך ב-36% להימחק מרשימת הרשומים [S56].\n  - על ההתמדה נמצאה השפעה מובהקת אחת בלבד: עלייה בהתמדה בסמסטר 3 אצל סטודנטים דור ראשון בקמפוס Perimeter [S55].\n- **Pounce (2016), מחוץ לחלון 2023–2026.** מחצית מ-7,489 המתקבלים קיבלו בוט הודעות [S36].\n  - אצל מי שטרם התחייב להירשם לא נמצאה השפעה על ההרשמה [S36].\n  - אצל מי שכבר התחייב נמדדה עלייה של 3.3 נקודות אחוז בהרשמה [S36][S61].\n  - נתוני ירידת ה-summer melt (מתקבלים שאינם מגיעים בסתיו) אינם אחידים: 22% לפי מקור אחד [S35] ו-21% לפי מקור אחר [S61].\n- **צ׳טבוט ייעודי לקורס בג׳ורג׳יה סטייט.**\n  - הטענה שהמשתמשים היו בסיכוי גבוה ב-16% לקבל ציון B ומעלה מופיעה בהודעה לעיתונות ממרץ 2022 [S68]. מדובר בניסוי פיילוט עם 500 סטודנטים [S69], והנתון מצוטט גם במאמר דעה ב-Medium [S11]. כנראה שזה שיפור יחסי ולא 16 נקודות אחוז.\n  - המאמר המחקרי מדווח על 5–6 נקודות אחוז [S70]. במקור אחר מדווחת עלייה של 4 נקודות אחוז מבסיס של 61% [S57], וגם עדות מרמזת לירידה בנשירה מהקורס [S58].\n  - בגרסה מ-2024 מופיעה התייחסות להשפעה כוללת אפסית על הציונים הסופיים, ולא ברור לאיזה הקשר היא מתייחסת [S58].\n- **CSUN.** הטקסט שהתקבל משובש וסותר: קטע אחד עשוי לומר שלא נמצאו השפעות על הישגים או התמדה, וקטע אחר מדבר על שיפור בהתמדה [S59]. הממצא אינו ברור.\n- **קשר לספק.** הספק Mainstay מתאר את המחקרים כשותפות עם צוות החוקרים [S60].\n\n### רמה 2: מדדי תפעול מוסדיים\n- **UWE.** בעשרת השבועות הראשונים טופלו 3,140 פניות, שהן 53% מכלל פניות התמיכה. 84% מהן נפתרו ללא מעורבות אדם [S45].\n- **פורטסמות׳.** העוזר טיפל ב-50% מפניות הצ׳אט החי [S33].\n- **גלוסטרשייר.** כ-15,000 פניות בשנה אקדמית אחת [S33].\n- **ניוקאסל.** יותר מ-4,000 שיחות בחודש. פחות מאחת מכל חמש שיחות נזקקה להתערבות אדם, לפי בלוג של ספק [S46].\n- **מורסיה.** שני פוסטים מאותו בלוג סותרים זה את זה:\n  - לפי פוסט אחד, 38,000 פניות טופלו בתקופת רישום אחת, בחיסכון של כ-30,000 אירו [S46].\n  - לפי הפוסט השני, אותו מספר נצבר בשנה הראשונה, בשיעור פתרון עצמי של כ-90% ובכ-2,800 שעות עבודה שנחסכו [S48].\n- **מחקר בריטי שפיט.** מדווח שיעור הצלחה של 59% בפתרון פניות, אבל גם 48.7% שיחות שסווגו כלא מוצלחות. שני הנתונים אינם מתיישבים זה עם זה [S47].\n- **ייעוץ אקדמי.**\n  - באריזונה דווחה עלייה פי 32 בפרודוקטיביות הפנייה היזומה לסטודנטים, ועדיין ללא תוצאות אקדמיות [S7].\n  - ב-Fort Lewis, 57% מהמשיבים מצאו את העוזר מועיל ו-86% סברו שהמידע מדויק [S8].\n  - סקירת ספרות מצאה רק 67 מאמרים רלוונטיים בתחום [S10].\n\n### רמה 3: חקרי מקרה של ספקים\n- EdSights מדווחת על שיפורים בשימור: 4% בבית׳ל, 13.5% באקווינס, 14% בפרנקלין פירס ויותר מ-7% במיזורי ווסטרן [S31].\n- חקר מקרה אחר מדווח על קיצור של 78% בזמני התגובה ועל שיפור של 3.2 נקודות אחוז בשימור שנה א׳ [S32].\n- חקר מקרה שמדווח על עלייה של 34% בהרשמה מתאר אוניברסיטה בדויה [S34] ואין להסתמך עליו.\n- סקירות אקדמיות מדווחות על שיפור בזמינות ועל הפחתת עומס על הצוות, לצד קבלה מעורבת של הכלים בשל חששות פרטיות ואמון [S37].\n\n### עלויות\n- **מחוזים אמיתיים.**\n  - שלושה מחוזות של מכללות קהילתיות בקליפורניה משלמים בין כ-151 אלף לכמעט חצי מיליון דולר בשנה [S62].\n  - Santa Monica College חידשה את החוזה שלה ב-57 אלף דולר [S62].\n  - Delta College חידשה ב-96,417.70 דולר. החוזה כולל עלייה שנתית של 7% ותשלום בסיס של 75,130 דולר לפי צפי של 11,000 אינטראקציות. חריגה מהצפי מייקרת את העלות, ושימוש נמוך מהצפי אינו מוזיל אותה [S64].\n  - ב-Pounce העלות הייתה 7–15 דולר לסטודנט לשנה (2016), לעומת 100–200 דולר לפנייה אישית של יועץ [S36][S61].\n- **מחירוני ספקים.**\n  - Element451 מתחיל מ-20 אלף דולר לשנה, ו-LearnWise גובה 2–20 דולר ל-FTE (סטודנט במשרה מלאה) לשנה [S62].\n  - כלים קטנים בשירות עצמי עולים 50–100 דולר לחודש [S63].\n  - Conferbot מעריך 24–60 אלף דולר לשנה [S66], ו-Skolbot טוען להחזר השקעה של 280% על סמך לקוחותיו בלבד [S67].\n\n### סיכונים מתועדים\n- **קליפורניה.** מחוזות מוציאים מיליונים על בוטים שמתקשים לתת תשובות ברורות ומדויקות [S49][S50].\n  - ב-Fresno City College התקבלו תשובות שגויות חוזרות [S51].\n  - סטודנט בינלאומי חשש שהנחיה שגויה תסכן את מעמד הוויזה שלו [S51].\n- **קל פולי פומונה.** הבוט Billy Chat שלח התראת רישום עם תאריך שגוי [S52].\n- **UW.** הצ׳טבוט Purple היה נגיש לפחות 24 שעות למשתמשים לא מורשים, בגלל תצורה שגויה וקישור שנכנס לאינדקס [S53].\n- **LAUSD.** הצ׳טבוט Ed הושבת לאחר טענות להפרת כללי פרטיות. מדובר במערכת חינוך K-12 ולא באוניברסיטה [S54].\n- **סיכונים כלליים.** פרטיות, הטיה ואבטחה [S1][S3][S6]. הזיות מסוכנות במיוחד כשהמשתמש מקבל את התשובה בלי ביקורת [S5].\n\n### לקחים מתועדים\n- Santa Monica מקפידה לעדכן את האתר שלה כדי שהבוט ייתן תשובות טובות יותר [S51].\n- תוכן מיושן מוביל לתשובות בטוחות אך שגויות. גישה רחבה למערכת רשומות הסטודנטים (SIS) מסכנת חשיפת נתונים לפי FERPA.\n- ההמלצות הן גישה לרשומות רק לאחר התחברות ובהיקף מוגבל, ציון מקור לכל תשובה ואחראי תוכן בשם. ההמלצות מגיעות ממקור מסחרי [S36].\n\n### ישראל\nהפיילוטים שנמצאו בישראל עוסקים בהוראה, למשל סוכן AI בשלושה קורסים באוניברסיטה הפתוחה [S38] ועוזר הוראה באוניברסיטה העברית [S39]. לא נמצאו מערכות שירות לסטודנטים עם נתוני תוצאה.\n\n## מסקנות\n### מה נתמך בראיות\n- הערך המוכח ביותר הוא תפעולי. מוסדות מדווחים שהבוט מטפל בחצי מהפניות או יותר ופותר חלק גדול מהן ללא אדם [S45][S33]. בניסויים מבוקרים, הודעות יזומות מגדילות השלמת משימות מנהליות ממוקדות, כמו תשלום חובות והשתתפות בתוכניות תמיכה [S56].\n- טענות לשיפור בשימור צריכות להיחשב השערה ולא הבטחה. הראיות המבוקרות מראות השפעה צרה [S55], ואילו המספרים הגבוהים מגיעים מספקים [S31][S32].\n\n### המלצות לפיילוט (הערכתנו)\n1. **היקף ממוקד.** להתחיל בתחום אחד עם תוכן מוגדר, כמו רישום, שכר לימוד או מועדים. רצוי להוסיף הודעות יזומות למשימות ספציפיות, כי שם נמצאו ההשפעות העקביות.\n2. **תכנון כניסוי.** לחלק את הסטודנטים באקראי לקבוצת התערבות ולקבוצת ביקורת, או להשוות מול נתוני בסיס שנמדדו מראש. כך אפשר לבחון השפעה על שימור ולא להסתמך על דיווחי ספק.\n3. **מדדי הצלחה.**\n   - שיעור פתרון ללא אדם, שנבדק במדגם ידני של שיחות.\n   - דיוק התשובות.\n   - נפח הפניות למוקד האנושי וזמן התגובה.\n   - שיעור השלמת משימות יעד.\n   - שביעות רצון.\n   - אירועי פרטיות.\n   - שימור והתמדה כמדד משני בלבד.\n4. **בקרות לפני העלייה לאוויר.**\n   - אחראי תוכן בשם ותהליך עדכון קבוע.\n   - ציון מקור לכל תשובה.\n   - גישה לרשומות רק לאחר התחברות.\n   - בדיקת הרשאות ובדיקת חדירות לפני ההשקה, לאור תקלת UW.\n   - מסלול העברה מהירה לנציג אנושי בנושאים רגישים כמו ויזה וכספים.\n5. **חוזה.**\n   - להעדיף חוזה קצר עם יציאה.\n   - לבחון סעיפי תמחור לפי נפח שימוש, כמו ב-Delta, ועליות מחיר שנתיות.\n   - לדרוש גישה לנתונים גולמיים לצורך הערכה עצמאית.\n   - כבסיס לתקציב: 57 עד כמה מאות אלפי דולר בשנה למוסד, לפי המחוזות שפורסמו.\n6. **ממשל.** לשתף את הסגל ואת הסטודנטים כבר בשלב ההחלטה. המקרה של קולורדו בתחום רישוי AI כללי מראה שהחלטה ללא התייעצות גוררת התנגדות ועיכוב [S25].\n\n## מגבלות\n### מגבלות הראיות\n- **מעט מחקרים מבוקרים.** רובם מאתר אחד (ג׳ורג׳יה סטייט) ובשיתוף ספק [S60].\n- **Pounce ישן.** הניסוי מ-2016, והעלויות שלו כבר אינן עדכניות.\n- **הנתון 16%.** מקורו בהודעה לעיתונות על פיילוט, והמאמר המחקרי מדווח על 5–6 נקודות אחוז.\n- **CSUN.** ממצאי המחקר לא ברורים בגלל טקסט משובש.\n- **סתירות פנימיות.** בנתוני מורסיה (תקופת רישום אחת לעומת שנה) ובמחקר הבריטי (59% לעומת 48.7%).\n- **נתוני ספקים.** רוב המדדים התפעוליים ונתוני השימור מגיעים מספקים ואינם בלתי תלויים.\n- **מקור בדוי.** חקר המקרה עם 34% מתאר אוניברסיטה בדויה ואינו קביל.\n- **מקורות לא אקדמיים.** חלק מהדיווחים על סיכונים מגיעים מעיתונות, כולל עיתוני סטודנטים. בדיווח על קל פולי פומונה מופיע תאריך עתידי (נובמבר 2026), ולכן יש לאמת את התאריך.\n- **פער גאוגרפי.** לא נמצאו נתונים מאוסטרליה, ולא נמצאו בישראל מערכות שירות לסטודנטים עם נתוני תוצאה.\n\n### מגבלות המחקר\n- **ניסויי הוראה.** הוצאו מהמיקוד בכוונה.\n- **מקורות הסיכונים.** המקורות על סיכונים כלליים עוסקים ב-AI גנרטיבי בכלל ולא במערכות שירות.\n- **מחירונים.** רוב הספקים אינם מפרסמים מחירים.\n\n## הנחות\n- תוכנית v1 אושרה על ידך: סוכני AI בהוראה בקורסים: עוזרי הוראה, טיוטורים ומשוב, סוכני AI במערכות שירות לסטודנטים: מענה מנהלי, רישום, ייעוץ ושימור, סיכונים: פרטיות, דיוק ויושרה אקדמית, עלויות ולקחים ליישום פיילוט באוניברסיטה.\n- המונח 'סוכני AI' כולל גם צ'טבוטים מבוססי מודלי שפה ועוזרים וירטואליים, ולא רק מערכות אוטונומיות מרובות-שלבים.\n- היקף גאוגרפי בינלאומי, עם עדיפות למקורות מארה\"ב, אירופה, בריטניה ואוסטרליה, ובדיקה נפרדת של נתונים מישראל.\n- מקורות רלוונטיים כוללים מחקרים אקדמיים שעברו ביקורת עמיתים, דוחות של ארגונים (EDUCAUSE, Jisc, UNESCO) וחקרי מקרה מוסדיים.\n- מאחר שזהו שלב ממצאים ראשוניים, המטרה היא סקירה רחבה של שני סוגי היישומים ולא ניתוח מעמיק של אחד מהם.\n- המונח 'סוכני AI' כולל גם צ׳טבוטים ועוזרים וירטואליים.\n- מדדי פתרון שדיווחו המוסדות נמדדו בהגדרות שאינן אחידות ואינם ניתנים להשוואה ישירה.\n- עלויות בארה״ב ובבריטניה ישמשו קירוב גס להקשר ישראלי.\n\n## פערי מידע\n- האם ניסוי CSUN מצא השפעה על התמדה?\n- כיצד מיישבים בין 59% הצלחה ל-48.7% שיחות לא מוצלחות במחקר הבריטי?\n- מה היו נתוני מורסיה בפועל: האם 38,000 הפניות טופלו בתקופת רישום אחת או בשנה שלמה?\n- מה העלות הכוללת של בעלות על המערכת, כולל זמן צוות פנימי, בחוזים העדכניים?\n- האם קיימים מחקרים בלתי תלויים מ-2023–2026 על השפעה על שימור?\n- אילו מערכות שירות לסטודנטים מבוססות AI פועלות במוסדות בישראל, ובאילו תוצאות?\n- מהו שיעור התשובות השגויות שנמדד באופן שיטתי בפריסות שירות?\n\n## מקורות\n- **[S1]** [2025 EDUCAUSE Horizon Report ® - Teaching and Learning Edition](https://iagen.unam.mx/recursos/2025Horizon%20Report%20teachinglearning.pdf) — שאילתה: \"generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025\"\n- **[S3]** [Generative AI in higher education Current practices and ways forward](https://www.apru.org/wp-content/uploads/2025/01/APRU-Generative-AI-in-Higher-Education-Whitepaper_Jan-2025.pdf) — שאילתה: \"generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025\"\n- **[S5]** [Artificial intelligence integration in higher education: a global systematic thematic synthesis of opportunities, risks, and emerging frontiers](https://link.springer.com/article/10.1007/s44217-026-02175-5) — שאילתה: \"generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025\"\n- **[S6]** [Integrating Generative AI-enhanced Cognitive Systems in Higher Education: From Stakeholder Perceptions to a Conceptual Framework considering the EU AI Act](https://arxiv.org/pdf/2602.10802) — שאילתה: \"generative AI agents higher education risks privacy hallucination academic integrity report EDUCAUSE 2024 2025\"\n- **[S7]** [How the U of A is Pioneering Agentic AI](https://it.arizona.edu/news/how-u-pioneering-agentic-ai) — שאילתה: \"agentic AI academic advising student success university deployment evaluation 2025\"\n- **[S8]** [Can AI improve college advising for student success?](https://ai.fortlewis.edu/post/can-ai-improve-college-advising-for-student-success) — שאילתה: \"agentic AI academic advising student success university deployment evaluation 2025\"\n- **[S10]** [The Personalization Paradox: Semantic Loss vs. Reasoning Gains in Agentic AI Q&A](https://arxiv.org/pdf/2512.04343) — שאילתה: \"agentic AI academic advising student success university deployment evaluation 2025\"\n- **[S11]** [The AI Agents Are Here: Who Will Control the Future of Higher Education?](https://medium.com/@mghalayinisl/the-ai-agents-are-here-who-will-control-the-future-of-higher-education-5b64fc048e66) — שאילתה: \"agentic AI academic advising student success university deployment evaluation 2025\"\n- **[S12]** [The Effects of Course-Integrated AI Tutoring on Student Performance and Engagement: A Randomized University Trial](https://edworkingpapers.com/ai26-1598) — שאילתה: \"AI teaching assistant tutor university course randomized study learning outcomes 2024 2025\"\n- **[S15]** [Instructor-designed AI improves learning in a randomized trial across 19 universities](https://arxiv.org/pdf/2611.19099) — שאילתה: \"AI teaching assistant tutor university course randomized study learning outcomes 2024 2025\"\n- **[S25]** [University of Colorado Rolls Out ChatGPT Edu and Faces Pushback](https://www.studentlifeonline.org/education/colorado-universities-embrace-chatgpt-but-students-push-back/) — שאילתה: \"university AI pilot lessons learned cost implementation ChatGPT Edu Copilot campus-wide 2024 2025\"\n- **[S31]** [Case Studies](https://www.edsights.com/case-studies) — שאילתה: \"AI chatbot student services higher education retention enrollment results case study 2023-2025\"\n- **[S32]** [Case Study: How a Leading University Automated Student Support with AI and Reduced Response Times by 78%](https://www.businessplusai.com/blog/case-study-how-a-leading-university-automated-student-support-with-ai-and-reduced-response-times-by-78) — שאילתה: \"AI chatbot student services higher education retention enrollment results case study 2023-2025\"\n- **[S33]** [Ultimate Guide to AI Chatbots in Education](https://www.learnwise.ai/guides/ultimate-guide-to-ai-chatbots-in-education) — שאילתה: \"AI chatbot student services higher education retention enrollment results case study 2023-2025\"\n- **[S34]** [AI University Admissions Chatbot Boosts Enrollment by 34% - Case Study](https://itwrites.ai/ai-chatbots-for-university-admissions-and-student-enrollment-improving-application-processes) — שאילתה: \"AI chatbot student services higher education retention enrollment results case study 2023-2025\"\n- **[S35]** [6 Case Studies on AI Chatbots Enhancing Student Success in Higher Ed - Studocu](https://www.studocu.com/en-us/document/university-of-northern-iowa/business-professionals-in-trai/6-case-studies-on-ai-chatbots-improving-student-experiences-in-higher-ed/124276026) — שאילתה: \"AI chatbot student services higher education retention enrollment results case study 2023-2025\"\n- **[S36]** [AI Chatbot for Universities: What the Only RCT Actually Found](https://chattermate.chat/ai-chatbot-for-universities/) — שאילתה: \"AI chatbot student services higher education retention enrollment results case study 2023-2025\"\n- **[S37]** [New AI-Driven Tools for Enhancing Campus Well-being: A Prevention and Intervention Approach](https://arxiv.org/pdf/2605.10804) — שאילתה: \"AI chatbot student services higher education retention enrollment results case study 2023-2025\"\n- **[S38]** [מהפכה בהשכלה גבוהה: קורסים באוניברסיטה הפתוחה שינוהלו על ידי בינה מלאכותית](https://www.israelhayom.co.il/news/education/article/17671550) — שאילתה: \"בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024\"\n- **[S39]** [מהפכת ה-AI מגיעה לאקדמיה](https://www.ynet.co.il/digital/article/hkmvucqlkg) — שאילתה: \"בינה מלאכותית אוניברסיטה פיילוט צ'טבוט סטודנטים ישראל מל\"ג 2024\"\n- **[S45]** [University Virtual Assistant: why support is the new student customer experience](https://news.beta80group.it/en/university-virtual-assistant-why-support-is-the-new-student-customer-experience) — שאילתה: \"university student services AI assistant deployment metrics resolution rate inquiries handled staff time saved 2024 2025 Jisc UK Australia\"\n- **[S46]** [How Schools and Universities Are Automating Administrative Work with AI](https://www.brightbots.io/blog/how-schools-and-universities-are-automating-administrative-work-with-ai-2026-02-22) — שאילתה: \"university student services AI assistant deployment metrics resolution rate inquiries handled staff time saved 2024 2025 Jisc UK Australia\"\n- **[S47]** [Full article: Evaluating the impact of AI chatbots on student support and engagement in UK higher education](https://www.tandfonline.com/doi/full/10.1080/0309877X.2026.2693084) — שאילתה: \"university student services AI assistant deployment metrics resolution rate inquiries handled staff time saved 2024 2025 Jisc UK Australia\"\n- **[S48]** [How Schools and Universities Are Automating Administrative Work with AI](https://www.brightbots.io/blog/how-schools-and-universities-are-automating-administrative-work-with-ai-2026-05-04) — שאילתה: \"university student services AI assistant deployment metrics resolution rate inquiries handled staff time saved 2024 2025 Jisc UK Australia\"\n- **[S49]** [California colleges spend millions on faulty AI systems: ‘The chatbot is outdated’](https://www.sfchronicle.com/business/article/california-colleges-spend-millions-on-faulty-ai-21959619.php) — שאילתה: \"student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025\"\n- **[S50]** [California community colleges spend millions on AI chatbots that give students wrong answers](https://vibegraveyard.ai/story/california-colleges-faulty-ai-chatbots/) — שאילתה: \"student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025\"\n- **[S51]** [California Colleges Spend Millions on Faulty AI Systems: ‘The Chatbot Is Outdated’](https://www.usnews.com/news/best-states/california/articles/2026-03-06/california-colleges-spend-millions-on-faulty-ai-systems-the-chatbot-is-outdated) — שאילתה: \"student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025\"\n- **[S52]** [Billy Chat sends students wrong registration alert - The Poly Post](https://thepolypost.com/news/2026/11/03/billy-chat-sends-students-wrong-registration-alert/) — שאילתה: \"student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025\"\n- **[S53]** [More than a glitch: UW’s Purple chatbot and the crisis of institutional transparency - The Daily](https://www.dailyuw.com/article/more-than-a-glitch-uw-s-purple-chatbot-and-the-crisis-of-institutional-transparency-20260130) — שאילתה: \"student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025\"\n- **[S54]** [Ed (chatbot)](https://en.wikipedia.org/wiki/Ed_(chatbot)) — שאילתה: \"student services chatbot wrong answers errors privacy incident university lessons learned 2024 2025\"\n- **[S55]** [Conditions Under Which College Students Can Be Responsive to Text-Based Nudging: Journal of Research on Educational Effectiveness: Vol 19 , No 2 - Get Access](https://www.tandfonline.com/doi/full/10.1080/19345747.2025.2481219?af=R) — שאילתה: \"independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes\"\n- **[S56]** [New study explores how to use chat bots to retain students](https://www.insidehighered.com/news/2022/03/18/new-study-explores-how-use-chat-bots-retain-students) — שאילתה: \"independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes\"\n- **[S57]** [How Behavioral Science Improves Student Retention - The Decision Lab](https://thedecisionlab.com/guides/how-behavioral-science-improves-student-retention) — שאילתה: \"independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes\"\n- **[S58]** [Leveraging Chatbot Outreach for Improved Course ...](https://edworkingpapers.com/sites/default/files/ai24-564_v2.pdf) — שאילתה: \"independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes\"\n- **[S59]** [Scaling student support with conversational artificial ...](https://edworkingpapers.com/sites/default/files/ai26-1409.pdf) — שאילתה: \"independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes\"\n- **[S60]** [How Georgia State University uses Behavioral Intelligence to improve student retention and persistence - Mainstay](https://mainstay.com/case-study/how-georgia-state-university-uses-behavioral-intelligence-to-improve-student-retention-and-persistence/) — שאילתה: \"independent evaluation AI chatbot student support university 2024 2025 randomized nudging retention persistence outcomes\"\n- **[S61]** [Best AI Chatbots for University Admissions & Student Services (202](https://www.oncehub.com/blog/ai-chatbots-university-admissions-student-services) — שאילתה: \"university student support chatbot cost per student implementation budget vendor contract 2024 2025\"\n- **[S62]** [Chatbots for Colleges: An Admissions Guide](https://ultimo-bots.com/blog/chatbots-for-colleges) — שאילתה: \"university student support chatbot cost per student implementation budget vendor contract 2024 2025\"\n- **[S63]** [AI Chatbot for Education: Improve Student Support & Reduce Admin Costs](https://blog.fastbots.ai/ai-chatbot-for-education-how-to-improve-student-support-and-reduce-admin-costs/) — שאילתה: \"university student support chatbot cost per student implementation budget vendor contract 2024 2025\"\n- **[S64]** [Delta Board OKs AI chatbot extension — The Collegian](https://deltacollegian.net/2025/09/19/delta-board-oks-ai-chatbot-extension/) — שאילתה: \"university student support chatbot cost per student implementation budget vendor contract 2024 2025\"\n- **[S66]** [Chatbot for Education: AI Student Support Guide (2026)](https://www.conferbot.com/blog/chatbot-for-education) — שאילתה: \"university student support chatbot cost per student implementation budget vendor contract 2024 2025\"\n- **[S67]** [AI Chatbot for Colleges and Universities: The Complete 2026 Guide — Skolbot Blog](https://www.skolbot.ai/en-US/blog/ai-chatbot-student-recruitment-guide) — שאילתה: \"university student support chatbot cost per student implementation budget vendor contract 2024 2025\"\n- **[S68]** [Classroom Chatbot Improves Student Performance, Study Says - Georgia State University News - College of Arts and Sciences, Faculty, University Research - Education & Leadership](https://news.gsu.edu/2022/03/21/classroom-chatbot-improves-student-performance-study-says/) — שאילתה: \"Georgia State University AI chatbot course-specific randomized trial final grades 2022 2023 Meyer Page results\"\n- **[S69]** [Georgia State University (via Public) / Classroom Chatbot Improves Student Performance, Study Says](https://www.publicnow.com/view/D4601EAED9DDCC782E42506F6B461729FBB80FA3) — שאילתה: \"Georgia State University AI chatbot course-specific randomized trial final grades 2022 2023 Meyer Page results\"\n- **[S70]** [Chatbot Launch](https://niss.gsu.edu/2024/10/08/chatbot-launch/) — שאילתה: \"Georgia State University AI chatbot course-specific randomized trial final grades 2022 2023 Meyer Page results\"\n\n## שאלות להמשך\n- קריאה מלאה של מאמר CSUN ושל מאמר JREE 2025 מג׳ורג׳יה סטייט.\n- מיפוי ספקים שפועלים בעברית ובערבית ותמחורם.\n- בחינת דרישות חוק הגנת הפרטיות הישראלי (תיקון 13) לעומת FERPA בפריסת צ׳טבוט עם גישה לרשומות.\n- פנייה לאוניברסיטאות ומכללות בישראל לבירור פריסות שירות קיימות.\n- תכנון סטטיסטי של פיילוט: גודל מדגם נדרש לזיהוי שינוי של 2–3 נקודות אחוז בשימור.",
+      "follow_up_questions": [
+        "קריאה מלאה של מאמר CSUN ושל מאמר JREE 2025 מג׳ורג׳יה סטייט.",
+        "מיפוי ספקים שפועלים בעברית ובערבית ותמחורם.",
+        "בחינת דרישות חוק הגנת הפרטיות הישראלי (תיקון 13) לעומת FERPA בפריסת צ׳טבוט עם גישה לרשומות.",
+        "פנייה לאוניברסיטאות ומכללות בישראל לבירור פריסות שירות קיימות.",
+        "תכנון סטטיסטי של פיילוט: גודל מדגם נדרש לזיהוי שינוי של 2–3 נקודות אחוז בשימור."
+      ],
+      "findings_md": "### הערת היקף\nבשלב הראשוני נבדקו גם ניסויי AI בהוראה, ותוצאותיהם מעורבות. בניסוי באוניברסיטת מרילנד עם 2,379 סטודנטים, מורה פרטי מבוסס AI הוריד את הציונים הסופיים ב-0.37 סטיית תקן [S12]. בניסוי ב-19 אוניברסיטאות, כלים שתכננו המרצים עצמם שיפרו את הלמידה [S15]. ניסויים אלה הוצאו מהמיקוד לבקשת המשתמש. הדו״ח עוסק רק במערכות שירות.\n\n### רמה 1: ניסויים מבוקרים אקדמיים\n- **ג׳ורג׳יה סטייט, צ׳טבוט פרואקטיבי למשימות מנהליות.** מאמר שפיט מ-2025 מדווח על שני ניסויים: ניסוי גישושי (N=13,657) וניסוי מאושר מראש (N=11,561) [S55].\n  - הצ׳טבוט שיפר השלמת משימות ספציפיות. כ-40% ממקבלי ההודעות השתתפו בתוכנית תמיכה אקדמית, לעומת 24% בקבוצת הביקורת [S56].\n  - סטודנטים שקיבלו הודעות על יתרות חוב היו בסיכוי נמוך ב-36% להימחק מרשימת הרשומים [S56].\n  - על ההתמדה נמצאה השפעה מובהקת אחת בלבד: עלייה בהתמדה בסמסטר 3 אצל סטודנטים דור ראשון בקמפוס Perimeter [S55].\n- **Pounce (2016), מחוץ לחלון 2023–2026.** מחצית מ-7,489 המתקבלים קיבלו בוט הודעות [S36].\n  - אצל מי שטרם התחייב להירשם לא נמצאה השפעה על ההרשמה [S36].\n  - אצל מי שכבר התחייב נמדדה עלייה של 3.3 נקודות אחוז בהרשמה [S36][S61].\n  - נתוני ירידת ה-summer melt (מתקבלים שאינם מגיעים בסתיו) אינם אחידים: 22% לפי מקור אחד [S35] ו-21% לפי מקור אחר [S61].\n- **צ׳טבוט ייעודי לקורס בג׳ורג׳יה סטייט.**\n  - הטענה שהמשתמשים היו בסיכוי גבוה ב-16% לקבל ציון B ומעלה מופיעה בהודעה לעיתונות ממרץ 2022 [S68]. מדובר בניסוי פיילוט עם 500 סטודנטים [S69], והנתון מצוטט גם במאמר דעה ב-Medium [S11]. כנראה שזה שיפור יחסי ולא 16 נקודות אחוז.\n  - המאמר המחקרי מדווח על 5–6 נקודות אחוז [S70]. במקור אחר מדווחת עלייה של 4 נקודות אחוז מבסיס של 61% [S57], וגם עדות מרמזת לירידה בנשירה מהקורס [S58].\n  - בגרסה מ-2024 מופיעה התייחסות להשפעה כוללת אפסית על הציונים הסופיים, ולא ברור לאיזה הקשר היא מתייחסת [S58].\n- **CSUN.** הטקסט שהתקבל משובש וסותר: קטע אחד עשוי לומר שלא נמצאו השפעות על הישגים או התמדה, וקטע אחר מדבר על שיפור בהתמדה [S59]. הממצא אינו ברור.\n- **קשר לספק.** הספק Mainstay מתאר את המחקרים כשותפות עם צוות החוקרים [S60].\n\n### רמה 2: מדדי תפעול מוסדיים\n- **UWE.** בעשרת השבועות הראשונים טופלו 3,140 פניות, שהן 53% מכלל פניות התמיכה. 84% מהן נפתרו ללא מעורבות אדם [S45].\n- **פורטסמות׳.** העוזר טיפל ב-50% מפניות הצ׳אט החי [S33].\n- **גלוסטרשייר.** כ-15,000 פניות בשנה אקדמית אחת [S33].\n- **ניוקאסל.** יותר מ-4,000 שיחות בחודש. פחות מאחת מכל חמש שיחות נזקקה להתערבות אדם, לפי בלוג של ספק [S46].\n- **מורסיה.** שני פוסטים מאותו בלוג סותרים זה את זה:\n  - לפי פוסט אחד, 38,000 פניות טופלו בתקופת רישום אחת, בחיסכון של כ-30,000 אירו [S46].\n  - לפי הפוסט השני, אותו מספר נצבר בשנה הראשונה, בשיעור פתרון עצמי של כ-90% ובכ-2,800 שעות עבודה שנחסכו [S48].\n- **מחקר בריטי שפיט.** מדווח שיעור הצלחה של 59% בפתרון פניות, אבל גם 48.7% שיחות שסווגו כלא מוצלחות. שני הנתונים אינם מתיישבים זה עם זה [S47].\n- **ייעוץ אקדמי.**\n  - באריזונה דווחה עלייה פי 32 בפרודוקטיביות הפנייה היזומה לסטודנטים, ועדיין ללא תוצאות אקדמיות [S7].\n  - ב-Fort Lewis, 57% מהמשיבים מצאו את העוזר מועיל ו-86% סברו שהמידע מדויק [S8].\n  - סקירת ספרות מצאה רק 67 מאמרים רלוונטיים בתחום [S10].\n\n### רמה 3: חקרי מקרה של ספקים\n- EdSights מדווחת על שיפורים בשימור: 4% בבית׳ל, 13.5% באקווינס, 14% בפרנקלין פירס ויותר מ-7% במיזורי ווסטרן [S31].\n- חקר מקרה אחר מדווח על קיצור של 78% בזמני התגובה ועל שיפור של 3.2 נקודות אחוז בשימור שנה א׳ [S32].\n- חקר מקרה שמדווח על עלייה של 34% בהרשמה מתאר אוניברסיטה בדויה [S34] ואין להסתמך עליו.\n- סקירות אקדמיות מדווחות על שיפור בזמינות ועל הפחתת עומס על הצוות, לצד קבלה מעורבת של הכלים בשל חששות פרטיות ואמון [S37].\n\n### עלויות\n- **מחוזים אמיתיים.**\n  - שלושה מחוזות של מכללות קהילתיות בקליפורניה משלמים בין כ-151 אלף לכמעט חצי מיליון דולר בשנה [S62].\n  - Santa Monica College חידשה את החוזה שלה ב-57 אלף דולר [S62].\n  - Delta College חידשה ב-96,417.70 דולר. החוזה כולל עלייה שנתית של 7% ותשלום בסיס של 75,130 דולר לפי צפי של 11,000 אינטראקציות. חריגה מהצפי מייקרת את העלות, ושימוש נמוך מהצפי אינו מוזיל אותה [S64].\n  - ב-Pounce העלות הייתה 7–15 דולר לסטודנט לשנה (2016), לעומת 100–200 דולר לפנייה אישית של יועץ [S36][S61].\n- **מחירוני ספקים.**\n  - Element451 מתחיל מ-20 אלף דולר לשנה, ו-LearnWise גובה 2–20 דולר ל-FTE (סטודנט במשרה מלאה) לשנה [S62].\n  - כלים קטנים בשירות עצמי עולים 50–100 דולר לחודש [S63].\n  - Conferbot מעריך 24–60 אלף דולר לשנה [S66], ו-Skolbot טוען להחזר השקעה של 280% על סמך לקוחותיו בלבד [S67].\n\n### סיכונים מתועדים\n- **קליפורניה.** מחוזות מוציאים מיליונים על בוטים שמתקשים לתת תשובות ברורות ומדויקות [S49][S50].\n  - ב-Fresno City College התקבלו תשובות שגויות חוזרות [S51].\n  - סטודנט בינלאומי חשש שהנחיה שגויה תסכן את מעמד הוויזה שלו [S51].\n- **קל פולי פומונה.** הבוט Billy Chat שלח התראת רישום עם תאריך שגוי [S52].\n- **UW.** הצ׳טבוט Purple היה נגיש לפחות 24 שעות למשתמשים לא מורשים, בגלל תצורה שגויה וקישור שנכנס לאינדקס [S53].\n- **LAUSD.** הצ׳טבוט Ed הושבת לאחר טענות להפרת כללי פרטיות. מדובר במערכת חינוך K-12 ולא באוניברסיטה [S54].\n- **סיכונים כלליים.** פרטיות, הטיה ואבטחה [S1][S3][S6]. הזיות מסוכנות במיוחד כשהמשתמש מקבל את התשובה בלי ביקורת [S5].\n\n### לקחים מתועדים\n- Santa Monica מקפידה לעדכן את האתר שלה כדי שהבוט ייתן תשובות טובות יותר [S51].\n- תוכן מיושן מוביל לתשובות בטוחות אך שגויות. גישה רחבה למערכת רשומות הסטודנטים (SIS) מסכנת חשיפת נתונים לפי FERPA.\n- ההמלצות הן גישה לרשומות רק לאחר התחברות ובהיקף מוגבל, ציון מקור לכל תשובה ואחראי תוכן בשם. ההמלצות מגיעות ממקור מסחרי [S36].\n\n### ישראל\nהפיילוטים שנמצאו בישראל עוסקים בהוראה, למשל סוכן AI בשלושה קורסים באוניברסיטה הפתוחה [S38] ועוזר הוראה באוניברסיטה העברית [S39]. לא נמצאו מערכות שירות לסטודנטים עם נתוני תוצאה.",
+      "conclusions_md": "### מה נתמך בראיות\n- הערך המוכח ביותר הוא תפעולי. מוסדות מדווחים שהבוט מטפל בחצי מהפניות או יותר ופותר חלק גדול מהן ללא אדם [S45][S33]. בניסויים מבוקרים, הודעות יזומות מגדילות השלמת משימות מנהליות ממוקדות, כמו תשלום חובות והשתתפות בתוכניות תמיכה [S56].\n- טענות לשיפור בשימור צריכות להיחשב השערה ולא הבטחה. הראיות המבוקרות מראות השפעה צרה [S55], ואילו המספרים הגבוהים מגיעים מספקים [S31][S32].\n\n### המלצות לפיילוט (הערכתנו)\n1. **היקף ממוקד.** להתחיל בתחום אחד עם תוכן מוגדר, כמו רישום, שכר לימוד או מועדים. רצוי להוסיף הודעות יזומות למשימות ספציפיות, כי שם נמצאו ההשפעות העקביות.\n2. **תכנון כניסוי.** לחלק את הסטודנטים באקראי לקבוצת התערבות ולקבוצת ביקורת, או להשוות מול נתוני בסיס שנמדדו מראש. כך אפשר לבחון השפעה על שימור ולא להסתמך על דיווחי ספק.\n3. **מדדי הצלחה.**\n   - שיעור פתרון ללא אדם, שנבדק במדגם ידני של שיחות.\n   - דיוק התשובות.\n   - נפח הפניות למוקד האנושי וזמן התגובה.\n   - שיעור השלמת משימות יעד.\n   - שביעות רצון.\n   - אירועי פרטיות.\n   - שימור והתמדה כמדד משני בלבד.\n4. **בקרות לפני העלייה לאוויר.**\n   - אחראי תוכן בשם ותהליך עדכון קבוע.\n   - ציון מקור לכל תשובה.\n   - גישה לרשומות רק לאחר התחברות.\n   - בדיקת הרשאות ובדיקת חדירות לפני ההשקה, לאור תקלת UW.\n   - מסלול העברה מהירה לנציג אנושי בנושאים רגישים כמו ויזה וכספים.\n5. **חוזה.**\n   - להעדיף חוזה קצר עם יציאה.\n   - לבחון סעיפי תמחור לפי נפח שימוש, כמו ב-Delta, ועליות מחיר שנתיות.\n   - לדרוש גישה לנתונים גולמיים לצורך הערכה עצמאית.\n   - כבסיס לתקציב: 57 עד כמה מאות אלפי דולר בשנה למוסד, לפי המחוזות שפורסמו.\n6. **ממשל.** לשתף את הסגל ואת הסטודנטים כבר בשלב ההחלטה. המקרה של קולורדו בתחום רישוי AI כללי מראה שהחלטה ללא התייעצות גוררת התנגדות ועיכוב [S25].",
+      "limitations_md": "### מגבלות הראיות\n- **מעט מחקרים מבוקרים.** רובם מאתר אחד (ג׳ורג׳יה סטייט) ובשיתוף ספק [S60].\n- **Pounce ישן.** הניסוי מ-2016, והעלויות שלו כבר אינן עדכניות.\n- **הנתון 16%.** מקורו בהודעה לעיתונות על פיילוט, והמאמר המחקרי מדווח על 5–6 נקודות אחוז.\n- **CSUN.** ממצאי המחקר לא ברורים בגלל טקסט משובש.\n- **סתירות פנימיות.** בנתוני מורסיה (תקופת רישום אחת לעומת שנה) ובמחקר הבריטי (59% לעומת 48.7%).\n- **נתוני ספקים.** רוב המדדים התפעוליים ונתוני השימור מגיעים מספקים ואינם בלתי תלויים.\n- **מקור בדוי.** חקר המקרה עם 34% מתאר אוניברסיטה בדויה ואינו קביל.\n- **מקורות לא אקדמיים.** חלק מהדיווחים על סיכונים מגיעים מעיתונות, כולל עיתוני סטודנטים. בדיווח על קל פולי פומונה מופיע תאריך עתידי (נובמבר 2026), ולכן יש לאמת את התאריך.\n- **פער גאוגרפי.** לא נמצאו נתונים מאוסטרליה, ולא נמצאו בישראל מערכות שירות לסטודנטים עם נתוני תוצאה.\n\n### מגבלות המחקר\n- **ניסויי הוראה.** הוצאו מהמיקוד בכוונה.\n- **מקורות הסיכונים.** המקורות על סיכונים כלליים עוסקים ב-AI גנרטיבי בכלל ולא במערכות שירות.\n- **מחירונים.** רוב הספקים אינם מפרסמים מחירים.",
+      "assumptions": [
+        "תוכנית v1 אושרה על ידך: סוכני AI בהוראה בקורסים: עוזרי הוראה, טיוטורים ומשוב, סוכני AI במערכות שירות לסטודנטים: מענה מנהלי, רישום, ייעוץ ושימור, סיכונים: פרטיות, דיוק ויושרה אקדמית, עלויות ולקחים ליישום פיילוט באוניברסיטה.",
+        "המונח 'סוכני AI' כולל גם צ'טבוטים מבוססי מודלי שפה ועוזרים וירטואליים, ולא רק מערכות אוטונומיות מרובות-שלבים.",
+        "היקף גאוגרפי בינלאומי, עם עדיפות למקורות מארה\"ב, אירופה, בריטניה ואוסטרליה, ובדיקה נפרדת של נתונים מישראל.",
+        "מקורות רלוונטיים כוללים מחקרים אקדמיים שעברו ביקורת עמיתים, דוחות של ארגונים (EDUCAUSE, Jisc, UNESCO) וחקרי מקרה מוסדיים.",
+        "מאחר שזהו שלב ממצאים ראשוניים, המטרה היא סקירה רחבה של שני סוגי היישומים ולא ניתוח מעמיק של אחד מהם.",
+        "המונח 'סוכני AI' כולל גם צ׳טבוטים ועוזרים וירטואליים.",
+        "מדדי פתרון שדיווחו המוסדות נמדדו בהגדרות שאינן אחידות ואינם ניתנים להשוואה ישירה.",
+        "עלויות בארה״ב ובבריטניה ישמשו קירוב גס להקשר ישראלי."
+      ],
+      "information_gaps": [
+        "האם ניסוי CSUN מצא השפעה על התמדה?",
+        "כיצד מיישבים בין 59% הצלחה ל-48.7% שיחות לא מוצלחות במחקר הבריטי?",
+        "מה היו נתוני מורסיה בפועל: האם 38,000 הפניות טופלו בתקופת רישום אחת או בשנה שלמה?",
+        "מה העלות הכוללת של בעלות על המערכת, כולל זמן צוות פנימי, בחוזים העדכניים?",
+        "האם קיימים מחקרים בלתי תלויים מ-2023–2026 על השפעה על שימור?",
+        "אילו מערכות שירות לסטודנטים מבוססות AI פועלות במוסדות בישראל, ובאילו תוצאות?",
+        "מהו שיעור התשובות השגויות שנמדד באופן שיטתי בפריסות שירות?"
+      ],
+      "cited_source_ids": [
+        "S1",
+        "S3",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S10",
+        "S11",
+        "S12",
+        "S15",
+        "S25",
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S37",
+        "S38",
+        "S39",
+        "S45",
+        "S46",
+        "S47",
+        "S48",
+        "S49",
+        "S50",
+        "S51",
+        "S52",
+        "S53",
+        "S54",
+        "S55",
+        "S56",
+        "S57",
+        "S58",
+        "S59",
+        "S60",
+        "S61",
+        "S62",
+        "S63",
+        "S64",
+        "S66",
+        "S67",
+        "S68",
+        "S69",
+        "S70"
+      ],
+      "unknown_source_ids": [],
+      "removed_urls": [],
+      "language": "he"
+    }
+  ],
+  "decisions": [
+    {
+      "action": "plan_research",
+      "reason": "The request is specific enough (period, audience, two kinds of application), so I am building a first plan with my assumptions stated.",
+      "at": "2026-12-09T10:42:25+00:00"
+    },
+    {
+      "action": "ask_user",
+      "reason": "Plan v1 is ready and needs the user's approval before searching.",
+      "at": "2026-12-09T10:42:28+00:00"
+    },
+    {
+      "action": "approve_plan",
+      "reason": "plan v1 approved by the user",
+      "at": "2026-12-09T10:42:28+00:00"
+    },
+    {
+      "action": "search_web",
+      "reason": "The user approved plan v1, so I am running its 6 queries.",
+      "at": "2026-12-09T10:42:47+00:00"
+    },
+    {
+      "action": "ask_user",
+      "reason": "The initial findings are in, and the user said they would choose which application to go deeper on after seeing them.",
+      "at": "2026-12-09T10:43:09+00:00"
+    },
+    {
+      "action": "search_web",
+      "reason": "The user narrowed the research to student service systems with measured outcomes, so I am running a follow-up batch inside the approved topics.",
+      "at": "2026-12-09T10:43:52+00:00"
+    },
+    {
+      "action": "write_report",
+      "reason": "The findings cover the chosen direction (student service systems with measured outcomes), including outcomes, risks and costs, so I am writing.",
+      "at": "2026-12-09T10:45:23+00:00"
+    }
+  ],
+  "counters": {
+    "search_queries": 11,
+    "retries": 0,
+    "clarify_rounds": 2,
+    "manager_turns": 7,
+    "agent_runs": 2
+  },
+  "final_message": "הדו\"ח מוכן, ולפי בקשתך הוא מתמקד רק במערכות שירות לסטודנטים שכבר פועלות. המערכות האלה עוזרות לסטודנטים להשלים משימות מנהליות ומורידות את עומס הפניות לצוות. ההשפעה שלהן על שימור הסטודנטים קטנה או לא עקבית: הראיות החזקות לכך מגיעות מניסויים מבוקרים בג'ורג'יה סטייט, ושאר הנתונים מגיעים מחקרי מקרה של ספקים. במחקר לא נמצאו נתונים מישראל על מערכות כאלה. בדו\"ח יש גם עלויות מחוזים אמיתיים (מ-57 אלף ועד כחצי מיליון דולר בשנה), סיכונים מתועדים כמו תשובות שגויות וגישה לא מורשית, והמלצות לתכנון הפיילוט. מסומנים בו גם נתונים חלשים או סותרים, למשל הנתון של שיפור ב-16% בציונים, שמגיע מהודעה לעיתונות ולא מהמחקר עצמו."
+}

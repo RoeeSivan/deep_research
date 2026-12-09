@@ -1,0 +1,341 @@
+{
+  "research_id": "res_c34f6bdc",
+  "conversation_id": "conv_B",
+  "status": "done",
+  "end_code": "report_ready",
+  "end_note": "The report is ready.\nCompleted: plan: v1 (approved) · searches: 6 run, 6 with results, 12 sources · clarification rounds: 2 · manager turns: 6, inner agent runs: 2 · report: v1 written",
+  "language": "he",
+  "created_at": "2026-12-09T10:42:00+00:00",
+  "original_request": "השווה בין שלוש שפות תכנות למתחילים",
+  "updated_request": "השוואה בין Python, JavaScript ו-Java כשפה ראשונה לקורס מבוא לתכנות לסטודנטים בשנה א', לצורך בחירת השפה לקורס.",
+  "clarifications": [
+    {
+      "question_id": "Q1",
+      "checkpoint": "A",
+      "questions": [
+        "אילו שלוש שפות להשוות?",
+        "מי המתחילים?",
+        "מה המטרה העיקרית של הלימוד?"
+      ],
+      "answer": "Python, JavaScript ו-Java. הקהל: סטודנטים בשנה א'. המטרה: בחירת שפה לקורס מבוא.",
+      "action": "answer",
+      "answered_at": "2026-12-09T10:42:05+00:00"
+    },
+    {
+      "question_id": "Q2",
+      "checkpoint": "B",
+      "questions": [
+        "האם לשנות את היקף התוכנית?"
+      ],
+      "answer": "(approve)",
+      "action": "approve",
+      "answered_at": "2026-12-09T10:42:34+00:00"
+    }
+  ],
+  "plans": [
+    {
+      "version": 1,
+      "created_at": "2026-12-09T10:42:24+00:00",
+      "approved": true,
+      "research_question": "איזו שפה מבין Python, JavaScript ו-Java מתאימה ביותר כשפה ראשונה לקורס מבוא לתכנות לסטודנטים בשנה א' באוניברסיטה או במכללה, בהתבסס על ממצאי מחקר בחינוך למדעי המחשב ועל ניסיון של מוסדות אקדמיים?",
+      "topics": [
+        "ממצאי מחקר על שפה ראשונה בקורסי CS1",
+        "השפעה על הצלחת סטודנטים ושיעורי נשירה",
+        "ניסיון מוסדות אקדמיים שהחליפו שפה בקורס המבוא",
+        "התאמה פדגוגית ושיקולים מעשיים של כל שפה"
+      ],
+      "searches": [
+        {
+          "reason": "איתור מחקרים ממוקדים בהשוואת שפות לקורס מבוא אוניברסיטאי (CS1).",
+          "query": "CS1 introductory programming language choice Python vs Java vs JavaScript study",
+          "topic": "ממצאי מחקר על שפה ראשונה בקורסי CS1"
+        },
+        {
+          "reason": "נדרשים נתונים מדידים על ציונים, שיעורי מעבר ונשירה לפי שפה בקורס מבוא לסטודנטים בשנה א'.",
+          "query": "first-year university students CS1 pass rates dropout Python versus Java empirical comparison",
+          "topic": "השפעה על הצלחת סטודנטים ושיעורי נשירה"
+        },
+        {
+          "reason": "ללמוד מתוצאות ומשיקולים של אוניברסיטאות שעברו בין שפות בקורס המבוא.",
+          "query": "university switched intro programming course from Java to Python results lessons learned",
+          "topic": "ניסיון מוסדות אקדמיים שהחליפו שפה בקורס המבוא"
+        },
+        {
+          "reason": "JavaScript פחות נחקרה כשפה ראשונה באקדמיה; יש לבחון יתרונות וחסרונות פדגוגיים ספציפיים לה.",
+          "query": "JavaScript as first programming language university CS1 course experience",
+          "topic": "ממצאי מחקר על שפה ראשונה בקורסי CS1"
+        },
+        {
+          "reason": "שיקולים פדגוגיים כמו תחביר, טיפוסיות, הודעות שגיאה ומעבר לקורסי המשך (מבני נתונים, תכנות מונחה עצמים).",
+          "query": "pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript",
+          "topic": "התאמה פדגוגית ושיקולים מעשיים של כל שפה"
+        },
+        {
+          "reason": "מגמות עדכניות בבחירת שפות בקורסי מבוא באקדמיה כנקודת ייחוס.",
+          "query": "survey programming languages used in introductory computer science courses universities 2023 2024",
+          "topic": "ניסיון מוסדות אקדמיים שהחליפו שפה בקורס המבוא"
+        }
+      ],
+      "assumptions": [
+        "הקורס מיועד בעיקר לסטודנטים במדעי המחשב או בתחומים קרובים, ללא ניסיון קודם מחייב בתכנות.",
+        "השוואה זו מתמקדת בקורס מבוא כללי ולא בקורס ייעודי לפיתוח ווב או לתחום יישומי ספציפי.",
+        "יש עדיפות למחקרים ונתונים מהשנים האחרונות, אך מחקרים קלאסיים בתחום CS1 רלוונטיים גם הם."
+      ],
+      "scope_note": "בתחום: השוואת Python, JavaScript ו-Java כשפה ראשונה בקורס מבוא אקדמי לסטודנטים בשנה א', כולל ממצאי מחקר, נתוני הצלחה ושיקולים פדגוגיים; מחוץ לתחום: שפות אחרות, חינוך בבתי ספר תיכוניים ובוטקאמפים, ושיקולי שוק עבודה כמטרה עיקרית."
+    }
+  ],
+  "approved_plan_version": 1,
+  "query_results": [
+    {
+      "query": "CS1 introductory programming language choice Python vs Java vs JavaScript study",
+      "status": "ok",
+      "summary": "[MOCK] Simulated finding 1 for 'CS1 introductory programming language choice Python vs Java vs JavaScript study'. [S1][MOCK] Simulated finding 2 for 'CS1 introductory programming language choice Python vs Java vs JavaScript study'. [S2]",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": true
+    },
+    {
+      "query": "first-year university students CS1 pass rates dropout Python versus Java empirical comparison",
+      "status": "ok",
+      "summary": "[MOCK] Simulated finding 1 for 'first-year university students CS1 pass rates dropout Python versus Java empirical comparison'. [S3][MOCK] Simulated finding 2 for 'first-year university students CS1 pass rates dropout Python versus Java empirical comparison'. [S4]",
+      "source_ids": [
+        "S3",
+        "S4"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": true
+    },
+    {
+      "query": "university switched intro programming course from Java to Python results lessons learned",
+      "status": "ok",
+      "summary": "[MOCK] Simulated finding 1 for 'university switched intro programming course from Java to Python results lessons learned'. [S5][MOCK] Simulated finding 2 for 'university switched intro programming course from Java to Python results lessons learned'. [S6]",
+      "source_ids": [
+        "S5",
+        "S6"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": true
+    },
+    {
+      "query": "JavaScript as first programming language university CS1 course experience",
+      "status": "ok",
+      "summary": "[MOCK] Simulated finding 1 for 'JavaScript as first programming language university CS1 course experience'. [S7][MOCK] Simulated finding 2 for 'JavaScript as first programming language university CS1 course experience'. [S8]",
+      "source_ids": [
+        "S7",
+        "S8"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": true
+    },
+    {
+      "query": "pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript",
+      "status": "ok",
+      "summary": "[MOCK] Simulated finding 1 for 'pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript'. [S9][MOCK] Simulated finding 2 for 'pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript'. [S10]",
+      "source_ids": [
+        "S9",
+        "S10"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": true
+    },
+    {
+      "query": "survey programming languages used in introductory computer science courses universities 2023 2024",
+      "status": "ok",
+      "summary": "[MOCK] Simulated finding 1 for 'survey programming languages used in introductory computer science courses universities 2023 2024'. [S11][MOCK] Simulated finding 2 for 'survey programming languages used in introductory computer science courses universities 2023 2024'. [S12]",
+      "source_ids": [
+        "S11",
+        "S12"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": true
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "[MOCK] Source 1 for CS1 introductory programming language choice Python vs Java vs JavaScript study",
+      "url": "https://mock.invalid/cs1-introductory-programming-language-ch/1",
+      "query": "CS1 introductory programming language choice Python vs Java vs JavaScript study",
+      "mock": true
+    },
+    {
+      "source_id": "S2",
+      "title": "[MOCK] Source 2 for CS1 introductory programming language choice Python vs Java vs JavaScript study",
+      "url": "https://mock.invalid/cs1-introductory-programming-language-ch/2",
+      "query": "CS1 introductory programming language choice Python vs Java vs JavaScript study",
+      "mock": true
+    },
+    {
+      "source_id": "S3",
+      "title": "[MOCK] Source 1 for first-year university students CS1 pass rates dropout Python versus Java empirical comparison",
+      "url": "https://mock.invalid/first-year-university-students-cs1-pass-/1",
+      "query": "first-year university students CS1 pass rates dropout Python versus Java empirical comparison",
+      "mock": true
+    },
+    {
+      "source_id": "S4",
+      "title": "[MOCK] Source 2 for first-year university students CS1 pass rates dropout Python versus Java empirical comparison",
+      "url": "https://mock.invalid/first-year-university-students-cs1-pass-/2",
+      "query": "first-year university students CS1 pass rates dropout Python versus Java empirical comparison",
+      "mock": true
+    },
+    {
+      "source_id": "S5",
+      "title": "[MOCK] Source 1 for university switched intro programming course from Java to Python results lessons learned",
+      "url": "https://mock.invalid/university-switched-intro-programming-co/1",
+      "query": "university switched intro programming course from Java to Python results lessons learned",
+      "mock": true
+    },
+    {
+      "source_id": "S6",
+      "title": "[MOCK] Source 2 for university switched intro programming course from Java to Python results lessons learned",
+      "url": "https://mock.invalid/university-switched-intro-programming-co/2",
+      "query": "university switched intro programming course from Java to Python results lessons learned",
+      "mock": true
+    },
+    {
+      "source_id": "S7",
+      "title": "[MOCK] Source 1 for JavaScript as first programming language university CS1 course experience",
+      "url": "https://mock.invalid/javascript-as-first-programming-language/1",
+      "query": "JavaScript as first programming language university CS1 course experience",
+      "mock": true
+    },
+    {
+      "source_id": "S8",
+      "title": "[MOCK] Source 2 for JavaScript as first programming language university CS1 course experience",
+      "url": "https://mock.invalid/javascript-as-first-programming-language/2",
+      "query": "JavaScript as first programming language university CS1 course experience",
+      "mock": true
+    },
+    {
+      "source_id": "S9",
+      "title": "[MOCK] Source 1 for pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript",
+      "url": "https://mock.invalid/pedagogical-trade-offs-static-vs-dynamic/1",
+      "query": "pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript",
+      "mock": true
+    },
+    {
+      "source_id": "S10",
+      "title": "[MOCK] Source 2 for pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript",
+      "url": "https://mock.invalid/pedagogical-trade-offs-static-vs-dynamic/2",
+      "query": "pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript",
+      "mock": true
+    },
+    {
+      "source_id": "S11",
+      "title": "[MOCK] Source 1 for survey programming languages used in introductory computer science courses universities 2023 2024",
+      "url": "https://mock.invalid/survey-programming-languages-used-in-int/1",
+      "query": "survey programming languages used in introductory computer science courses universities 2023 2024",
+      "mock": true
+    },
+    {
+      "source_id": "S12",
+      "title": "[MOCK] Source 2 for survey programming languages used in introductory computer science courses universities 2023 2024",
+      "url": "https://mock.invalid/survey-programming-languages-used-in-int/2",
+      "query": "survey programming languages used in introductory computer science courses universities 2023 2024",
+      "mock": true
+    }
+  ],
+  "pending": null,
+  "reports": [
+    {
+      "short_summary": "כל תוצאות החיפוש (S1–S12) הן תוצאות מדומות (MOCK) ללא תוכן מהותי, ולכן אין בדוח זה ראיות מחקריות אמיתיות להכרעה בין Python, JavaScript ו-Java כשפה ראשונה בקורס מבוא. הדוח מציג מסגרת השוואה והערכה ראשונית של הכותב, שאינה נשענת על המקורות, ומסומנת ככזו. אין לקבל החלטה על סמך דוח זה בלבד, ונדרש לחזור על המחקר עם מקורות אמיתיים.",
+      "markdown_report": "# איזו שפה מבין Python, JavaScript ו-Java מתאימה ביותר כשפה ראשונה לקורס מבוא לתכנות לסטודנטים בשנה א', בהתבסס על מחקר בחינוך למדעי המחשב ועל ניסיון מוסדות אקדמיים?\n\n## תקציר\nכל תוצאות החיפוש (S1–S12) הן תוצאות מדומות (MOCK) ללא תוכן מהותי, ולכן אין בדוח זה ראיות מחקריות אמיתיות להכרעה בין Python, JavaScript ו-Java כשפה ראשונה בקורס מבוא. הדוח מציג מסגרת השוואה והערכה ראשונית של הכותב, שאינה נשענת על המקורות, ומסומנת ככזו. אין לקבל החלטה על סמך דוח זה בלבד, ונדרש לחזור על המחקר עם מקורות אמיתיים.\n\n## ממצאים\n### מצב הראיות\nבוצעו שש שאילתות חיפוש שכיסו את כל הצירים שביקשת: מחקרי CS1 המשווים בין השפות [S1][S2], שיעורי הצלחה ונשירה ב-Python לעומת Java [S3][S4], ניסיון של אוניברסיטאות שעברו מ-Java ל-Python [S5][S6], ניסיון עם JavaScript כשפה ראשונה [S7][S8], שיקולים פדגוגיים כמו טיפוסיות סטטית מול דינמית, תחביר והודעות שגיאה [S9][S10], וסקרים על השפות הנפוצות בקורסי מבוא בשנים 2023–2024 [S11][S12].\n\nעם זאת, **כל שתים-עשרה התוצאות מסומנות כמדומות (MOCK)** ומכילות רק טקסט מציין מקום מהצורה \"Simulated finding\" ללא נתונים, ממצאים, שמות מוסדות או מסקנות [S1]–[S12]. לכן:\n\n- **מחקרי CS1 משווים:** אין ממצא מהותי [S1][S2].\n- **הצלחה ונשירה:** אין נתוני שיעורי מעבר או נשירה [S3][S4].\n- **מוסדות שהחליפו שפה:** אין דיווח על מוסד ספציפי או על תוצאות המעבר [S5][S6].\n- **JavaScript כשפה ראשונה:** אין דיווח על ניסיון קורס [S7][S8].\n- **שיקולים פדגוגיים:** אין ממצא על טיפוסיות, תחביר או הודעות שגיאה [S9][S10].\n- **סקרי שימוש:** אין נתוני שכיחות עדכניים [S11][S12].\n\n### סתירות בין מקורות\nלא ניתן לזהות הסכמה או סתירה בין המקורות, משום שאין בהם תוכן מהותי.\n\n## מסקנות\n### מה ניתן להסיק מהמקורות\nמבוססי מקורות: **שום דבר מהותי.** המקורות אינם תומכים בהמלצה על אף אחת משלוש השפות.\n\n### הערכת הכותב (אינה נשענת על המקורות)\nהחלק הבא משקף ידע כללי והערכה מקצועית של הכותב בלבד, ללא אימות מול המקורות שנאספו. יש להתייחס אליו כהשערות עבודה שדורשות אימות, לא כממצאים.\n\n| קריטריון | Python | Java | JavaScript |\n|---|---|---|---|\n| עומס תחבירי בתוכנית ראשונה | נמוך (הערכה) | גבוה יחסית: מחלקה, main, טיפוסים (הערכה) | בינוני (הערכה) |\n| טיפוסיות | דינמית; טיפוסים אופציונליים (הערכה) | סטטית; שגיאות טיפוס בזמן קומפילציה (הערכה) | דינמית וחלשה; המרות מרומזות עלולות לבלבל (הערכה) |\n| הודעות שגיאה למתחילים | נחשבות קריאות יחסית בגרסאות חדשות (הערכה, לא מאומת) | מפורטות אך לעתים טכניות (הערכה) | לעתים מתקבלת התנהגות שקטה במקום שגיאה (הערכה) |\n| מעבר לקורסי המשך (מבני נתונים, תכנות מונחה עצמים) | דורש מעבר לשפה סטטית בהמשך במקרים רבים (הערכה) | רציפות ישירה לקורסי OOP (הערכה) | תלוי בתוכנית; פחות נפוץ כבסיס לקורסי המשך (הערכה) |\n| נתוני הצלחה/נשירה | אין ראיות במקורות | אין ראיות במקורות | אין ראיות במקורות |\n\n**המלצה זמנית (הערכה בלבד):** בהינתן ההנחות (סטודנטים ללא ניסיון, קורס מבוא כללי, שוק העבודה אינו שיקול מרכזי), Python נראית כמועמדת המובילה בשל עומס תחבירי נמוך, ו-Java כחלופה סבירה אם תוכנית הלימודים נשענת במידה רבה על תכנות מונחה עצמים וטיפוסיות סטטית בקורסי ההמשך. JavaScript נראית פחות מתאימה לקורס מבוא כללי בשל התנהגויות טיפוס לא אינטואיטיביות, אך ייתכן שתתאים להקשרים ממוקדי-ווב. **המלצה זו אינה נתמכת במקורות שנאספו ואין לראות בה הכרעה.**\n\n### צעדים מעשיים מוצעים\n1. לחזור על החיפוש מול מאגרים אמיתיים (ACM Digital Library, כנסי SIGCSE, ITiCSE, ICER).\n2. לבדוק את רצף קורסי ההמשך במוסד שלך: באיזו שפה נלמדים מבני נתונים ו-OOP.\n3. אם אפשר, להריץ פיילוט או להשוות נתוני מעבר פנימיים לפני ואחרי שינוי.\n\n## מגבלות\n### מגבלות הראיות\n- **כל המקורות מדומים (MOCK):** S1–S12 אינם מכילים מידע אמיתי. לכן לא הוצגו בדוח מספרים, שמות מוסדות או ממצאי מחקר, משום שכל אלה היו מומצאים.\n- **אין נתוני הצלחה או נשירה:** הציר המרכזי שביקשת, השוואה אמפירית של שיעורי מעבר, נותר ללא כיסוי כלל.\n- **אין ניסיון מוסדי מתועד:** לא ניתן לדווח על לקחים של מוסדות שהחליפו שפה.\n\n### מגבלות היקף המחקר\n- טבלת ההשוואה וההמלצה מבוססות על הערכת הכותב ולא על מקורות. הן עלולות להיות לא מדויקות או לא עדכניות, למשל לגבי שיפורים בהודעות השגיאה בגרסאות שפה חדשות.\n- לא נבחנו גורמים משלימים שידוע שהם משפיעים על תוצאות CS1, כמו סביבת הפיתוח, שיטת ההוראה, הבדיקה האוטומטית וגודל הכיתה. ייתכן שהשפעתם גדולה מהשפעת השפה עצמה, אך גם זו השערה ולא ממצא.\n- ההקשר הישראלי, כגון שפת הבגרות במדעי המחשב בתיכון, לא נבדק.\n\n- החיפוש רץ במצב MOCK: המקורות הם מצייני מקום מסומנים ולא דפי אינטרנט אמיתיים.\n\n## הנחות\n- תוכנית v1 אושרה על ידך: ממצאי מחקר על שפה ראשונה בקורסי CS1, השפעה על הצלחת סטודנטים ושיעורי נשירה, ניסיון מוסדות אקדמיים שהחליפו שפה בקורס המבוא, התאמה פדגוגית ושיקולים מעשיים של כל שפה.\n- הקורס מיועד בעיקר לסטודנטים במדעי המחשב או בתחומים קרובים, ללא ניסיון קודם מחייב בתכנות.\n- השוואה זו מתמקדת בקורס מבוא כללי ולא בקורס ייעודי לפיתוח ווב או לתחום יישומי ספציפי.\n- יש עדיפות למחקרים ונתונים מהשנים האחרונות, אך מחקרים קלאסיים בתחום CS1 רלוונטיים גם הם.\n- הסטודנטים הם בשנה א' וללא ניסיון קודם בתכנות\n- מדובר בקורס מבוא כללי ולא בקורס ממוקד תחום כמו פיתוח ווב או מדעי נתונים\n- שוק העבודה אינו שיקול מרכזי בבחירה\n- השוואת השפות בטבלה מבוססת על הערכת הכותב ולא על המקורות, שכולם מדומים\n\n## פערי מידע\n- מהם שיעורי המעבר והנשירה בקורסי CS1 ב-Python לעומת Java לעומת JavaScript במחקרים מבוקרים?\n- אילו מוסדות אקדמיים עברו מ-Java ל-Python (או להפך), ומה היו התוצאות המדווחות?\n- האם קיים מחקר אמפירי על JavaScript כשפה ראשונה בקורס מבוא אוניברסיטאי?\n- מה אומרת הספרות על השפעת טיפוסיות סטטית מול דינמית ועל איכות הודעות שגיאה על מתחילים?\n- מהי התפלגות השפות בקורסי מבוא באוניברסיטאות בשנים 2023–2024?\n- האם להבדל בשפה יש השפעה מובהקת על התוצאות כשמבקרים גורמי הוראה אחרים?\n\n## מקורות\n- **[S1]** [[MOCK] Source 1 for CS1 introductory programming language choice Python vs Java vs JavaScript study](https://mock.invalid/cs1-introductory-programming-language-ch/1) — MOCK — שאילתה: \"CS1 introductory programming language choice Python vs Java vs JavaScript study\"\n- **[S2]** [[MOCK] Source 2 for CS1 introductory programming language choice Python vs Java vs JavaScript study](https://mock.invalid/cs1-introductory-programming-language-ch/2) — MOCK — שאילתה: \"CS1 introductory programming language choice Python vs Java vs JavaScript study\"\n- **[S3]** [[MOCK] Source 1 for first-year university students CS1 pass rates dropout Python versus Java empirical comparison](https://mock.invalid/first-year-university-students-cs1-pass-/1) — MOCK — שאילתה: \"first-year university students CS1 pass rates dropout Python versus Java empirical comparison\"\n- **[S4]** [[MOCK] Source 2 for first-year university students CS1 pass rates dropout Python versus Java empirical comparison](https://mock.invalid/first-year-university-students-cs1-pass-/2) — MOCK — שאילתה: \"first-year university students CS1 pass rates dropout Python versus Java empirical comparison\"\n- **[S5]** [[MOCK] Source 1 for university switched intro programming course from Java to Python results lessons learned](https://mock.invalid/university-switched-intro-programming-co/1) — MOCK — שאילתה: \"university switched intro programming course from Java to Python results lessons learned\"\n- **[S6]** [[MOCK] Source 2 for university switched intro programming course from Java to Python results lessons learned](https://mock.invalid/university-switched-intro-programming-co/2) — MOCK — שאילתה: \"university switched intro programming course from Java to Python results lessons learned\"\n- **[S7]** [[MOCK] Source 1 for JavaScript as first programming language university CS1 course experience](https://mock.invalid/javascript-as-first-programming-language/1) — MOCK — שאילתה: \"JavaScript as first programming language university CS1 course experience\"\n- **[S8]** [[MOCK] Source 2 for JavaScript as first programming language university CS1 course experience](https://mock.invalid/javascript-as-first-programming-language/2) — MOCK — שאילתה: \"JavaScript as first programming language university CS1 course experience\"\n- **[S9]** [[MOCK] Source 1 for pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript](https://mock.invalid/pedagogical-trade-offs-static-vs-dynamic/1) — MOCK — שאילתה: \"pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript\"\n- **[S10]** [[MOCK] Source 2 for pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript](https://mock.invalid/pedagogical-trade-offs-static-vs-dynamic/2) — MOCK — שאילתה: \"pedagogical trade-offs static vs dynamic typing novice programmers error messages syntax Python Java JavaScript\"\n- **[S11]** [[MOCK] Source 1 for survey programming languages used in introductory computer science courses universities 2023 2024](https://mock.invalid/survey-programming-languages-used-in-int/1) — MOCK — שאילתה: \"survey programming languages used in introductory computer science courses universities 2023 2024\"\n- **[S12]** [[MOCK] Source 2 for survey programming languages used in introductory computer science courses universities 2023 2024](https://mock.invalid/survey-programming-languages-used-in-int/2) — MOCK — שאילתה: \"survey programming languages used in introductory computer science courses universities 2023 2024\"\n\n## שאלות להמשך\n- חיפוש חוזר במאגרי ACM (SIGCSE, ITiCSE, ICER) של מחקרים המשווים שפות ב-CS1 עם נתוני הצלחה\n- מקרי בוחן של אוניברסיטאות שעברו מ-Java ל-Python ותוצאותיהם בקורסי ההמשך\n- מחקר על איכות הודעות שגיאה ב-Python 3.10 ומעלה לעומת Java בקרב מתחילים\n- השפעת סביבות פיתוח ייעודיות למתחילים, כמו Thonny ו-BlueJ, על הצלחה ב-CS1\n- כיצד שפת הלימוד בתיכון בישראל משפיעה על בחירת השפה בקורס המבוא באקדמיה\n- האם שימוש ב-TypeScript או ב-type hints ב-Python מגשר על הפער בין טיפוסיות דינמית לסטטית בהוראה",
+      "follow_up_questions": [
+        "חיפוש חוזר במאגרי ACM (SIGCSE, ITiCSE, ICER) של מחקרים המשווים שפות ב-CS1 עם נתוני הצלחה",
+        "מקרי בוחן של אוניברסיטאות שעברו מ-Java ל-Python ותוצאותיהם בקורסי ההמשך",
+        "מחקר על איכות הודעות שגיאה ב-Python 3.10 ומעלה לעומת Java בקרב מתחילים",
+        "השפעת סביבות פיתוח ייעודיות למתחילים, כמו Thonny ו-BlueJ, על הצלחה ב-CS1",
+        "כיצד שפת הלימוד בתיכון בישראל משפיעה על בחירת השפה בקורס המבוא באקדמיה",
+        "האם שימוש ב-TypeScript או ב-type hints ב-Python מגשר על הפער בין טיפוסיות דינמית לסטטית בהוראה"
+      ],
+      "findings_md": "### מצב הראיות\nבוצעו שש שאילתות חיפוש שכיסו את כל הצירים שביקשת: מחקרי CS1 המשווים בין השפות [S1][S2], שיעורי הצלחה ונשירה ב-Python לעומת Java [S3][S4], ניסיון של אוניברסיטאות שעברו מ-Java ל-Python [S5][S6], ניסיון עם JavaScript כשפה ראשונה [S7][S8], שיקולים פדגוגיים כמו טיפוסיות סטטית מול דינמית, תחביר והודעות שגיאה [S9][S10], וסקרים על השפות הנפוצות בקורסי מבוא בשנים 2023–2024 [S11][S12].\n\nעם זאת, **כל שתים-עשרה התוצאות מסומנות כמדומות (MOCK)** ומכילות רק טקסט מציין מקום מהצורה \"Simulated finding\" ללא נתונים, ממצאים, שמות מוסדות או מסקנות [S1]–[S12]. לכן:\n\n- **מחקרי CS1 משווים:** אין ממצא מהותי [S1][S2].\n- **הצלחה ונשירה:** אין נתוני שיעורי מעבר או נשירה [S3][S4].\n- **מוסדות שהחליפו שפה:** אין דיווח על מוסד ספציפי או על תוצאות המעבר [S5][S6].\n- **JavaScript כשפה ראשונה:** אין דיווח על ניסיון קורס [S7][S8].\n- **שיקולים פדגוגיים:** אין ממצא על טיפוסיות, תחביר או הודעות שגיאה [S9][S10].\n- **סקרי שימוש:** אין נתוני שכיחות עדכניים [S11][S12].\n\n### סתירות בין מקורות\nלא ניתן לזהות הסכמה או סתירה בין המקורות, משום שאין בהם תוכן מהותי.",
+      "conclusions_md": "### מה ניתן להסיק מהמקורות\nמבוססי מקורות: **שום דבר מהותי.** המקורות אינם תומכים בהמלצה על אף אחת משלוש השפות.\n\n### הערכת הכותב (אינה נשענת על המקורות)\nהחלק הבא משקף ידע כללי והערכה מקצועית של הכותב בלבד, ללא אימות מול המקורות שנאספו. יש להתייחס אליו כהשערות עבודה שדורשות אימות, לא כממצאים.\n\n| קריטריון | Python | Java | JavaScript |\n|---|---|---|---|\n| עומס תחבירי בתוכנית ראשונה | נמוך (הערכה) | גבוה יחסית: מחלקה, main, טיפוסים (הערכה) | בינוני (הערכה) |\n| טיפוסיות | דינמית; טיפוסים אופציונליים (הערכה) | סטטית; שגיאות טיפוס בזמן קומפילציה (הערכה) | דינמית וחלשה; המרות מרומזות עלולות לבלבל (הערכה) |\n| הודעות שגיאה למתחילים | נחשבות קריאות יחסית בגרסאות חדשות (הערכה, לא מאומת) | מפורטות אך לעתים טכניות (הערכה) | לעתים מתקבלת התנהגות שקטה במקום שגיאה (הערכה) |\n| מעבר לקורסי המשך (מבני נתונים, תכנות מונחה עצמים) | דורש מעבר לשפה סטטית בהמשך במקרים רבים (הערכה) | רציפות ישירה לקורסי OOP (הערכה) | תלוי בתוכנית; פחות נפוץ כבסיס לקורסי המשך (הערכה) |\n| נתוני הצלחה/נשירה | אין ראיות במקורות | אין ראיות במקורות | אין ראיות במקורות |\n\n**המלצה זמנית (הערכה בלבד):** בהינתן ההנחות (סטודנטים ללא ניסיון, קורס מבוא כללי, שוק העבודה אינו שיקול מרכזי), Python נראית כמועמדת המובילה בשל עומס תחבירי נמוך, ו-Java כחלופה סבירה אם תוכנית הלימודים נשענת במידה רבה על תכנות מונחה עצמים וטיפוסיות סטטית בקורסי ההמשך. JavaScript נראית פחות מתאימה לקורס מבוא כללי בשל התנהגויות טיפוס לא אינטואיטיביות, אך ייתכן שתתאים להקשרים ממוקדי-ווב. **המלצה זו אינה נתמכת במקורות שנאספו ואין לראות בה הכרעה.**\n\n### צעדים מעשיים מוצעים\n1. לחזור על החיפוש מול מאגרים אמיתיים (ACM Digital Library, כנסי SIGCSE, ITiCSE, ICER).\n2. לבדוק את רצף קורסי ההמשך במוסד שלך: באיזו שפה נלמדים מבני נתונים ו-OOP.\n3. אם אפשר, להריץ פיילוט או להשוות נתוני מעבר פנימיים לפני ואחרי שינוי.",
+      "limitations_md": "### מגבלות הראיות\n- **כל המקורות מדומים (MOCK):** S1–S12 אינם מכילים מידע אמיתי. לכן לא הוצגו בדוח מספרים, שמות מוסדות או ממצאי מחקר, משום שכל אלה היו מומצאים.\n- **אין נתוני הצלחה או נשירה:** הציר המרכזי שביקשת, השוואה אמפירית של שיעורי מעבר, נותר ללא כיסוי כלל.\n- **אין ניסיון מוסדי מתועד:** לא ניתן לדווח על לקחים של מוסדות שהחליפו שפה.\n\n### מגבלות היקף המחקר\n- טבלת ההשוואה וההמלצה מבוססות על הערכת הכותב ולא על מקורות. הן עלולות להיות לא מדויקות או לא עדכניות, למשל לגבי שיפורים בהודעות השגיאה בגרסאות שפה חדשות.\n- לא נבחנו גורמים משלימים שידוע שהם משפיעים על תוצאות CS1, כמו סביבת הפיתוח, שיטת ההוראה, הבדיקה האוטומטית וגודל הכיתה. ייתכן שהשפעתם גדולה מהשפעת השפה עצמה, אך גם זו השערה ולא ממצא.\n- ההקשר הישראלי, כגון שפת הבגרות במדעי המחשב בתיכון, לא נבדק.\n\n- החיפוש רץ במצב MOCK: המקורות הם מצייני מקום מסומנים ולא דפי אינטרנט אמיתיים.",
+      "assumptions": [
+        "תוכנית v1 אושרה על ידך: ממצאי מחקר על שפה ראשונה בקורסי CS1, השפעה על הצלחת סטודנטים ושיעורי נשירה, ניסיון מוסדות אקדמיים שהחליפו שפה בקורס המבוא, התאמה פדגוגית ושיקולים מעשיים של כל שפה.",
+        "הקורס מיועד בעיקר לסטודנטים במדעי המחשב או בתחומים קרובים, ללא ניסיון קודם מחייב בתכנות.",
+        "השוואה זו מתמקדת בקורס מבוא כללי ולא בקורס ייעודי לפיתוח ווב או לתחום יישומי ספציפי.",
+        "יש עדיפות למחקרים ונתונים מהשנים האחרונות, אך מחקרים קלאסיים בתחום CS1 רלוונטיים גם הם.",
+        "הסטודנטים הם בשנה א' וללא ניסיון קודם בתכנות",
+        "מדובר בקורס מבוא כללי ולא בקורס ממוקד תחום כמו פיתוח ווב או מדעי נתונים",
+        "שוק העבודה אינו שיקול מרכזי בבחירה",
+        "השוואת השפות בטבלה מבוססת על הערכת הכותב ולא על המקורות, שכולם מדומים"
+      ],
+      "information_gaps": [
+        "מהם שיעורי המעבר והנשירה בקורסי CS1 ב-Python לעומת Java לעומת JavaScript במחקרים מבוקרים?",
+        "אילו מוסדות אקדמיים עברו מ-Java ל-Python (או להפך), ומה היו התוצאות המדווחות?",
+        "האם קיים מחקר אמפירי על JavaScript כשפה ראשונה בקורס מבוא אוניברסיטאי?",
+        "מה אומרת הספרות על השפעת טיפוסיות סטטית מול דינמית ועל איכות הודעות שגיאה על מתחילים?",
+        "מהי התפלגות השפות בקורסי מבוא באוניברסיטאות בשנים 2023–2024?",
+        "האם להבדל בשפה יש השפעה מובהקת על התוצאות כשמבקרים גורמי הוראה אחרים?"
+      ],
+      "cited_source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "unknown_source_ids": [],
+      "removed_urls": [],
+      "language": "he"
+    }
+  ],
+  "decisions": [
+    {
+      "action": "ask_user",
+      "reason": "Missing details (which languages, goal, audience) would change the searches.",
+      "at": "2026-12-09T10:42:05+00:00"
+    },
+    {
+      "action": "plan_research",
+      "reason": "User clarified languages, audience and goal; creating plan v1.",
+      "at": "2026-12-09T10:42:24+00:00"
+    },
+    {
+      "action": "ask_user",
+      "reason": "Plan v1 created; need user approval before searching.",
+      "at": "2026-12-09T10:42:34+00:00"
+    },
+    {
+      "action": "approve_plan",
+      "reason": "plan v1 approved by the user",
+      "at": "2026-12-09T10:42:34+00:00"
+    },
+    {
+      "action": "search_web",
+      "reason": "Plan v1 approved, running its 6 queries.",
+      "at": "2026-12-09T10:42:39+00:00"
+    },
+    {
+      "action": "write_report",
+      "reason": "All 4 topics have ok results with sources, writing.",
+      "at": "2026-12-09T10:43:26+00:00"
+    }
+  ],
+  "counters": {
+    "search_queries": 6,
+    "retries": 0,
+    "clarify_rounds": 2,
+    "manager_turns": 6,
+    "agent_runs": 2
+  },
+  "final_message": "הדוח מוכן, אבל אי אפשר לסמוך עליו כדי לבחור שפה. כל 12 תוצאות החיפוש היו נתונים מדומים ולא מחקרים אמיתיים. לכן אין בדוח ממצאים אמיתיים על שיעורי מעבר ונשירה, על מוסדות שהחליפו שפה בקורס המבוא או על השוואות פדגוגיות.\n\nבדוח יש מסגרת השוואה בין Python, ‏JavaScript ו-Java לקורס מבוא לסטודנטים בשנה א', שמבוססת על ההנחות שסיכמנו. יש בו גם הערכה ראשונית שלי, שמסומנת שם כהערכה שאין לה בסיס במקורות. כדי לקבל המלצה שאפשר להחליט לפיה, צריך להריץ את החיפושים מחדש מול מקורות אמיתיים."
+}

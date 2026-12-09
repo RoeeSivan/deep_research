@@ -1,0 +1,51 @@
+{
+  "research_id": "res_2578b41d",
+  "conversation_id": "conv_0fb72e71",
+  "status": "cancelled",
+  "end_code": "cancelled",
+  "end_note": "Cancelled by the user.\nCompleted: plan: none · searches: 0 run, 0 with results, 0 sources · clarification rounds: 1 · manager turns: 1, inner agent runs: 0 · report: not written\nMissing: no research plan · the final report",
+  "language": "en",
+  "created_at": "2026-12-09T10:47:06+00:00",
+  "original_request": "Research AI agents in education",
+  "updated_request": "Research AI agents in education",
+  "clarifications": [
+    {
+      "question_id": "Q1",
+      "checkpoint": "A",
+      "questions": [
+        "Which education level should the research focus on?",
+        "What is the main goal of the research?",
+        "Any geographic focus or time range?"
+      ],
+      "answer": "(cancel)",
+      "action": "cancel",
+      "answered_at": "2026-12-09T10:47:09+00:00"
+    }
+  ],
+  "plans": [],
+  "approved_plan_version": null,
+  "query_results": [],
+  "sources": [],
+  "pending": null,
+  "reports": [],
+  "decisions": [
+    {
+      "action": "ask_user",
+      "reason": "Request is broad; goal, audience and education level would change the searches.",
+      "at": "2026-12-09T10:47:09+00:00"
+    },
+    {
+      "action": "cancel",
+      "reason": "cancelled by the user at Q1",
+      "at": "2026-12-09T10:47:09+00:00"
+    }
+  ],
+  "counters": {
+    "search_queries": 0,
+    "retries": 0,
+    "clarify_rounds": 1,
+    "manager_turns": 1,
+    "agent_runs": 0
+  },
+  "final_message": ""
+}

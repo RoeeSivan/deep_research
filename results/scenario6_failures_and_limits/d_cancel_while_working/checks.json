@@ -1,0 +1,13 @@
+{
+  "status_when_cancel_was_clicked": "working",
+  "status": "cancelled",
+  "end_note": "Cancelled by the user while the research was working.\nCompleted: plan: none · searches: 0 run, 0 with results, 0 sources · clarification rounds: 0 · manager turns: 1, inner agent runs: 0 · report: not written\nMissing: no research plan · the final report",
+  "report_written": false,
+  "counters": {
+    "search_queries": 0,
+    "retries": 0,
+    "clarify_rounds": 0,
+    "manager_turns": 1,
+    "agent_runs": 0
+  }
+}

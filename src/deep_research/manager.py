@@ -97,6 +97,18 @@ class ManagerHooks(RunHooks[ManagerContext]):
             raise ResearchStopped("cancelled", "cancelled", "Cancelled by the user while the research was working.")
 
 
+def _stop_inside(exc: BaseException) -> ResearchStopped | None:
+    """A stop raised from on_tool_start reaches us wrapped by the SDK ("Error running tool ..."): find it in
+    the exception chain, so a cancel ends as cancelled and not as a technical failure."""
+    seen: set[int] = set()
+    while exc is not None and id(exc) not in seen:
+        if isinstance(exc, ResearchStopped):
+            return exc
+        seen.add(id(exc))
+        exc = exc.__cause__ or exc.__context__
+    return None
+
+
 def _end(ctx: ManagerContext, status: str, code: str, reason: str) -> None:
     session = ctx.session
     session.status = status
@@ -136,8 +148,14 @@ async def run_segment(
         limit = ctx.services.settings.limits.manager_max_turns_per_segment
         _end(ctx, "failed", "segment_limit", f"The manager used {limit} turns without reaching a pause or an end.")
         return None
-    except Exception as exc:  # model/API failure: end explained instead of crashing the UI
-        _end(ctx, "failed", "error", f"The run failed: {type(exc).__name__}: {str(exc)[:300]}")
+    except Exception as exc:
+        stop = _stop_inside(exc)
+        if stop is None and session.cancel_requested:  # the cancel surfaced as another error type
+            stop = ResearchStopped("cancelled", "cancelled", "Cancelled by the user while the research was working.")
+        if stop is not None:
+            _end(ctx, stop.status, stop.code, stop.reason)
+        else:  # model/API failure: end explained instead of crashing the UI
+            _end(ctx, "failed", "error", f"The run failed: {type(exc).__name__}: {str(exc)[:300]}")
         return None
     finally:
         ctx.question_in_turn = False

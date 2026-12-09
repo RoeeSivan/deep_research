@@ -35,6 +35,9 @@ def make_service(steps: list, *, backend=None, planner=1, writer=1, **limits) ->
     return service, model
 
 
+PLAN_CALL = tool_call("plan_research", rationale="plan", request="r", clarifications=[], constraints=[],
+                      change_request="")
+
 # ---------------------------------------------------------------- the same-turn guard
 
 
@@ -186,3 +189,19 @@ async def test_cancel_while_working_stops_after_the_current_step():
     assert s.status == "cancelled" and len(backend.calls) == 1  # the running search finished
     assert s.report is None and s.counters.agent_runs == 0  # the writer never ran
     assert "Cancelled by the user" in s.end_note
+
+
+async def test_cancel_that_lands_just_before_a_tool_ends_as_cancelled_not_failed():
+    """Found by acceptance scenario 6: the stop raised when a tool is about to start arrives wrapped by the SDK."""
+    service, model = make_service([PLAN_CALL, message("unused")])
+    s = service.create("Research AI agents in education")
+    respond = model.get_response
+
+    async def cancel_during_the_model_call(*args, **kwargs):
+        s.cancel_requested = True  # the user clicks Cancel while the manager is deciding
+        return await respond(*args, **kwargs)
+
+    model.get_response = cancel_during_the_model_call
+    await service.start(s.research_id)
+    assert s.status == "cancelled" and s.end_code == "cancelled"
+    assert s.plans == [] and "Cancelled by the user" in s.end_note

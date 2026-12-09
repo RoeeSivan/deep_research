@@ -1,0 +1,60 @@
+{
+  "status": "done",
+  "path": [
+    "ask_user(A)",
+    "plan_research",
+    "ask_user(B)",
+    "plan_research",
+    "ask_user(B)",
+    "approve_plan",
+    "search_web",
+    "write_report"
+  ],
+  "scenario1_asked_at_A": true,
+  "scenario1_questions": [
+    {
+      "text": "מה מטרת המחקר ולמי הוא מיועד?",
+      "options": [
+        "החלטה על אימוץ בבית ספר/מוסד",
+        "סקירה אקדמית",
+        "מדיניות ורגולציה",
+        "פיתוח מוצר"
+      ],
+      "multi_select": false
+    },
+    {
+      "text": "באיזה שלב חינוכי להתמקד?",
+      "options": [
+        "חינוך יסודי ותיכון (K-12)",
+        "השכלה גבוהה",
+        "הכשרה מקצועית ומבוגרים",
+        "כל השלבים"
+      ],
+      "multi_select": true
+    },
+    {
+      "text": "אילו שימושים מעניינים אותך?",
+      "options": [
+        "מורה פרטי/חונך לתלמידים",
+        "סיוע למורים (תכנון, הערכה)",
+        "ניהול ומנהלה",
+        "סיכונים ואתיקה"
+      ],
+      "multi_select": true
+    }
+  ],
+  "scenario2_searches_run_when_plan_v1_was_shown": 0,
+  "scenario2_search_calls_before_approval": 0,
+  "scenario2_plan_versions": 2,
+  "scenario2_approved_plan_version": 2,
+  "searches_run": 6,
+  "sources": 38,
+  "real_sources_only": true,
+  "counters": {
+    "search_queries": 6,
+    "retries": 0,
+    "clarify_rounds": 3,
+    "manager_turns": 8,
+    "agent_runs": 3
+  }
+}

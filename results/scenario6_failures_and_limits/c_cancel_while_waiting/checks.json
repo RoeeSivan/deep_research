@@ -1,0 +1,13 @@
+{
+  "status": "cancelled",
+  "end_note": "Cancelled by the user.\nCompleted: plan: none · searches: 0 run, 0 with results, 0 sources · clarification rounds: 1 · manager turns: 1, inner agent runs: 0 · report: not written\nMissing: no research plan · the final report",
+  "answer_after_cancel": "no_pending_question",
+  "searches_run": 0,
+  "counters": {
+    "search_queries": 0,
+    "retries": 0,
+    "clarify_rounds": 1,
+    "manager_turns": 1,
+    "agent_runs": 0
+  }
+}

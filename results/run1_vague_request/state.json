@@ -1,0 +1,651 @@
+{
+  "research_id": "res_f8f65638",
+  "conversation_id": "conv_76e101e2",
+  "status": "done",
+  "end_code": "report_ready",
+  "end_note": "The report is ready.\nCompleted: plan: v2 (approved) · searches: 6 run, 6 with results, 38 sources · clarification rounds: 3 · manager turns: 8, inner agent runs: 3 · report: v1 written",
+  "language": "he",
+  "created_at": "2026-12-09T10:41:56+00:00",
+  "original_request": "חקור סוכני AI בחינוך",
+  "updated_request": "מחקר על סוכני AI בהשכלה גבוהה בלבד (חונכים לסטודנטים, סיוע לסגל, ניהול) לצורך המלצה להנהלה אקדמית האם להתחיל פיילוט, עם דגש על תוצאות מדידות: ציונים, התמדה/נשירה, וחיסכון בזמן צוות. כולל פיילוטים באוניברסיטאות, עלויות ויישום, סיכונים ורגולציה, ומסגרת החלטה עם מדדי הצלחה.",
+  "clarifications": [
+    {
+      "question_id": "Q1",
+      "checkpoint": "A",
+      "questions": [
+        "מה מטרת המחקר ולמי הוא מיועד?",
+        "באיזה שלב חינוכי להתמקד?",
+        "אילו שימושים מעניינים אותך?"
+      ],
+      "answer": "מטרת הדוח: להמליץ להנהלת מוסד לימודים אם להתחיל פיילוט. קהל היעד: הנהלה אקדמית. רמת החינוך: עוד לא החלטתי, כרגע גם בתי ספר וגם השכלה גבוהה. טווח הזמן: 2023 עד היום. אזור: בינלאומי.",
+      "action": "answer",
+      "answered_at": "2026-12-09T10:42:02+00:00"
+    },
+    {
+      "question_id": "Q2",
+      "checkpoint": "B",
+      "questions": [
+        "האם לשנות משהו בהיקף התוכנית?"
+      ],
+      "answer": "להתמקד בהשכלה גבוהה בלבד ובתוצאות מדידות (ציונים, התמדה, זמן צוות). להוריד את בתי הספר.",
+      "action": "answer",
+      "answered_at": "2026-12-09T10:42:30+00:00"
+    },
+    {
+      "question_id": "Q3",
+      "checkpoint": "B",
+      "questions": [
+        "האם לצמצם עוד את הנושאים?"
+      ],
+      "answer": "(approve)",
+      "action": "approve",
+      "answered_at": "2026-12-09T10:43:07+00:00"
+    }
+  ],
+  "plans": [
+    {
+      "version": 1,
+      "created_at": "2026-12-09T10:42:27+00:00",
+      "approved": false,
+      "research_question": "האם מוסד לימודים (K-12 או השכלה גבוהה, טרם הוחלט) צריך להתחיל פיילוט של סוכני AI בחינוך – כחונכים/מורים פרטיים, ככלי סיוע למורים ובניהול – על סמך ראיות בינלאומיות מ-2023 ואילך לאפקטיביות, דוגמאות פיילוטים, עלויות ודרישות יישום, סיכונים, אתיקה ורגולציה, ובאיזו מסגרת החלטה כדאי להשתמש להמלצה להנהלה האקדמית?",
+      "topics": [
+        "ראיות לאפקטיביות של חונכי AI ולמידה",
+        "פיילוטים ויישומים בפועל (סיוע למורים וניהול)",
+        "עלויות ודרישות יישום",
+        "סיכונים, אתיקה, רגולציה ומדיניות",
+        "מסגרת להחלטה על פיילוט"
+      ],
+      "searches": [
+        {
+          "reason": "נדרשות ראיות מחקריות מדודות (ניסויים מבוקרים, מטא-אנליזות) מ-2023 ואילך על השפעת חונכי AI על הישגי תלמידים וסטודנטים, גם ב-K-12 וגם בהשכלה גבוהה.",
+          "query": "AI tutor randomized controlled trial learning outcomes K-12 higher education 2024 2025",
+          "topic": "ראיות לאפקטיביות של חונכי AI ולמידה"
+        },
+        {
+          "reason": "דוגמאות קונקרטיות לפיילוטים בינלאומיים (כמו Khanmigo, Oak National Academy Aila, פיילוטים באוניברסיטאות) כולל שימוש לסיוע למורים ולמשימות מנהלה, ומה למדו מהם.",
+          "query": "generative AI pilot schools universities case study teacher assistant Khanmigo lessons learned 2024",
+          "topic": "פיילוטים ויישומים בפועל (סיוע למורים וניהול)"
+        },
+        {
+          "reason": "ההנהלה צריכה להבין עלויות רישוי, תשתית, הכשרת סגל, הגנת מידע ושילוב במערכות קיימות (LMS) כדי להעריך היתכנות.",
+          "query": "cost of implementing AI tutoring agents in schools and universities licensing infrastructure teacher training requirements",
+          "topic": "עלויות ודרישות יישום"
+        },
+        {
+          "reason": "מיפוי רגולציה ומדיניות בינלאומית (EU AI Act – חינוך כסיכון גבוה, הנחיות UNESCO, משרד החינוך האמריקאי, בריטניה) וסיכונים כמו פרטיות, הטיות, שלמות אקדמית ותלות-יתר.",
+          "query": "AI in education regulation guidance EU AI Act high-risk UNESCO guidance generative AI students privacy academic integrity risks",
+          "topic": "סיכונים, אתיקה, רגולציה ומדיניות"
+        },
+        {
+          "reason": "מחקר על השפעות שליליות אפשריות (למשל ירידה בלמידה ללא מעקות בטיחות) חיוני להערכה מאוזנת לפני המלצה.",
+          "query": "generative AI harms learning study students over-reliance guardrails evidence 2024",
+          "topic": "סיכונים, אתיקה, רגולציה ומדיניות"
+        },
+        {
+          "reason": "מסגרות קיימות להערכה ולקבלת החלטה על אימוץ AI (רשימות תיוג, מדדי הצלחה, שלבי פיילוט) יסייעו לבנות מסגרת המלצה להנהלה.",
+          "query": "framework for piloting AI in education institutions readiness checklist evaluation metrics TeachAI EDUCAUSE",
+          "topic": "מסגרת להחלטה על פיילוט"
+        }
+      ],
+      "assumptions": [
+        "המוסד טרם בחר ספק או כלי ספציפי, ולכן המחקר כולל כלים מסחריים ופתרונות פתוחים כאחד.",
+        "'סוכני AI' כולל גם צ'אטבוטים מבוססי מודלי שפה גדולים ולא רק סוכנים אוטונומיים במובן הצר.",
+        "ההנהלה מעוניינת בהמלצה מאוזנת ולא בעמדה מוקדמת בעד או נגד.",
+        "למרות ההיקף הבינלאומי, ייתכן שתידרש בהמשך התאמה לרגולציה המקומית של המוסד (למשל בישראל)."
+      ],
+      "scope_note": "בתחום: ראיות, פיילוטים, עלויות, סיכונים, רגולציה ומסגרת החלטה ל-AI בחינוך ב-K-12 ובהשכלה גבוהה ברמה בינלאומית מ-2023 ואילך; מחוץ לתחום: מחקר לפני 2023, השוואה טכנית מעמיקה בין מודלים, ושימושי AI שאינם חינוכיים."
+    },
+    {
+      "version": 2,
+      "created_at": "2026-12-09T10:42:58+00:00",
+      "approved": true,
+      "research_question": "האם מוסד להשכלה גבוהה צריך להתחיל פיילוט של סוכני AI (חונכים לסטודנטים, סיוע לסגל וניהול), על סמך ראיות בינלאומיות מ-2023 ואילך לתוצאות מדידות (ציונים, התמדה/נשירה וחיסכון בזמן צוות), פיילוטים באוניברסיטאות, עלויות ויישום, סיכונים ורגולציה? ובאיזו מסגרת החלטה ומדדי הצלחה כדאי להשתמש בהמלצה להנהלה האקדמית?",
+      "topics": [
+        "ראיות מדידות לחונכי AI בהשכלה גבוהה: ציונים והתמדה",
+        "פיילוטים באוניברסיטאות וחיסכון בזמן סגל וצוות מנהלי",
+        "עלויות ודרישות יישום באוניברסיטאות",
+        "סיכונים, אתיקה ורגולציה בהשכלה גבוהה",
+        "מסגרת החלטה ומדדי הצלחה לפיילוט"
+      ],
+      "searches": [
+        {
+          "reason": "נדרשות ראיות מניסויים מבוקרים ומחקרים כמותיים מ-2023 ואילך על השפעת חונכי AI על ציונים וביצועי סטודנטים בקורסים אקדמיים (למשל ניסוי הרווארד בפיזיקה).",
+          "query": "AI tutor randomized controlled trial university students grades exam performance 2024 2025",
+          "topic": "ראיות מדידות לחונכי AI בהשכלה גבוהה: ציונים והתמדה"
+        },
+        {
+          "reason": "התמדה ונשירה הם מדד מרכזי להנהלה; יש לאתר מחקרים על צ'אטבוטים וסוכני AI לתמיכה בסטודנטים והשפעתם המדודה על שימור ונשירה (למשל Georgia State, nudging chatbots).",
+          "query": "AI chatbot student retention dropout persistence university measured impact study",
+          "topic": "ראיות מדידות לחונכי AI בהשכלה גבוהה: ציונים והתמדה"
+        },
+        {
+          "reason": "דוגמאות לפיילוטים באוניברסיטאות בעולם (כגון ChatGPT Edu, Copilot, עוזרי הוראה מבוססי AI) עם נתונים על חיסכון בזמן סגל ובמשימות מנהלה, ולקחים שנלמדו.",
+          "query": "university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024",
+          "topic": "פיילוטים באוניברסיטאות וחיסכון בזמן סגל וצוות מנהלי"
+        },
+        {
+          "reason": "ההנהלה צריכה להבין עלויות רישוי לסטודנטים ולסגל, תשתית, שילוב ב-LMS, הכשרת סגל ואבטחת מידע כדי להעריך היתכנות ותקציב פיילוט.",
+          "query": "cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024",
+          "topic": "עלויות ודרישות יישום באוניברסיטאות"
+        },
+        {
+          "reason": "מיפוי סיכונים ורגולציה בהשכלה גבוהה: EU AI Act (מערכות הערכה וקבלה כסיכון גבוה), הנחיות UNESCO, GDPR/FERPA, שלמות אקדמית, הטיות ותלות-יתר הפוגעת בלמידה.",
+          "query": "EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance",
+          "topic": "סיכונים, אתיקה ורגולציה בהשכלה גבוהה"
+        },
+        {
+          "reason": "מסגרות קיימות לתכנון והערכת פיילוט AI באוניברסיטה, כולל מדדי הצלחה (KPIs) לציונים, התמדה וזמן צוות וקריטריונים להרחבה או עצירה.",
+          "query": "framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc",
+          "topic": "מסגרת החלטה ומדדי הצלחה לפיילוט"
+        }
+      ],
+      "assumptions": [
+        "המוסד טרם בחר ספק או כלי ספציפי, ולכן המחקר כולל כלים מסחריים ופתרונות פתוחים כאחד.",
+        "'סוכני AI' כולל גם צ'אטבוטים מבוססי מודלי שפה גדולים ולא רק סוכנים אוטונומיים במובן הצר.",
+        "ההנהלה מעוניינת בהמלצה מאוזנת ולא בעמדה מוקדמת בעד או נגד.",
+        "'השכלה גבוהה' כוללת אוניברסיטאות ומכללות אקדמיות, ברמות תואר ראשון ומתקדם.",
+        "למרות ההיקף הבינלאומי, ייתכן שתידרש בהמשך התאמה לרגולציה המקומית של המוסד (למשל בישראל)."
+      ],
+      "scope_note": "בתחום: ראיות מדידות (ציונים, התמדה, זמן צוות), פיילוטים באוניברסיטאות, עלויות, סיכונים, רגולציה ומסגרת החלטה לסוכני AI בהשכלה גבוהה ברמה בינלאומית מ-2023 ואילך; מחוץ לתחום: בתי ספר (K-12), מחקר לפני 2023, השוואה טכנית מעמיקה בין מודלים ושימושי AI שאינם חינוכיים."
+    }
+  ],
+  "approved_plan_version": 2,
+  "query_results": [
+    {
+      "query": "AI tutor randomized controlled trial university students grades exam performance 2024 2025",
+      "status": "ok",
+      "summary": "The randomized trials disagree on whether AI tutors raise university students' grades. The largest one found harm, while a short exam-prep experiment found gains. A University of Maryland team led by Jing Liu ran the large trial, whichinvolved 2,379 undergraduate students and 30 instructors across multiple disciplines in a large U.S. public university [S36].Among sections of the same course, tutor access reduced final grades by 0.37 standard deviations and learning management system participation by 0.90 standard deviations [S36]. The drop was 0.29 SD across all courses, andestimated academic losses were greater among first-generation students [S36]. The authors say the tutor may have pushed out other learning activities without raising grades.\n\nA different picture came from a randomized experiment with334 university students preparing for an incentivized exam [S37] (IZA/WZB Berlin). In that study,AI tutor access raises test performance by 0.23 standard deviations relative to control [S37]. Students with unrestricted access for the full 25-minute study period scored 0.34 SD higher than the control group, while restricted access gave no significant gain. A Tsinghua RCT also found that an AI instructional agent raised students' sense of control over their learning, which predicted better post-test scores.\n\nA Substack summary describes a Nov. 14 preprint led by Jun Li (University of Michigan). It wasa pre-registered randomized trial across 19 universities, 55 applied STEM classes, and 7,200 student enrollments over three semesters [S38]. Classes where instructors built their own AI tools scored higher on exams taken without AI. The same post contrasts this with an earlier high-school study by Bastani. There, students using a standard ChatGPT-style tutor did better on practice problems butscored 17% worse than the control group [S38] on a closed-book exam. A version that gave hints instead of answers did no harm on the exam. Overall, the tutor's design, especially guardrails like hints-only answers, appears to determine whether it helps or hurts.",
+      "source_ids": [
+        "S36",
+        "S37",
+        "S38"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "AI chatbot student retention dropout persistence university measured impact study",
+      "status": "ok",
+      "summary": "The strongest evidence finds no measurable effect on persistence. Afour-year randomized controlled trial [S8] of anAI-enabled text-messaging chatbot at California State University, Northridge (CSUN) [S9] found thatimpacts are concentrated in improved completion of time-sensitive administrative tasks, with no detectable effects on academic performance or persistence [S8]. The authors conclude that this kind of chatbot outreachmay be insufficient on its own to improve overall student persistence and academic success. [S9] A survey of 387 university students about generative AI foundno significant direct effect between AI usage, perceived grade average, and the intention to leave university [S10]. Students who felt socially supported by AI did tend toexperience diminished student success and retention [S11].\n\nThe more positive claims come mostly from vendors and secondary sources. The chatbot company EdSights reports thatBethel University [S12] sawa 4% uptick in retention after just one semester [S12], along witha 13.5% retention lift [S12] at Aquinas College and a14% [S12] increase at Franklin Pierce University. It also says Nicholls State's chatbothelped re-enroll 52 students through a single persistence check-in [S12]. A guide from another vendor, Learnwise, cites Georgia State University studies in whichstudents who received these chatbot messages were more likely to earn a B or higher and less likely to drop the course [S13].\n\nSources disagree. The independent RCT and the peer-reviewed survey find no direct effect on retention. Vendor case studies report retention gains of 4–14%, but those figures come from the vendors' own materials and the search results don't show how they were measured. The evidence that chatbots reduce dropout is therefore weak. The clearest benefit is that students complete administrative tasks on time, and the documented course-level effects come from course-specific messaging, as at Georgia State.",
+      "source_ids": [
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024",
+      "status": "ok",
+      "summary": "Most university pilots of Microsoft 365 Copilot report real but uneven time savings. At Ohio University,about 130 faculty and staff used Copilot from May 2024 through May 30, 2025 [S14]. The savings werereal but limited: many users reported typical time savings of 1–3 hours per week, while others experienced less consistent impact [S14]. The report warned thatbroad licensing without targeted selection risks poor ROI [S14]. At the University of Manchester, which grew from 120 to 300 licences,reported daily time savings range from 15 minutes to more than three hours [S15]. A Microsoft document also claims Copilotreduced administrative tasks during meetings by 98% and resulted in cost savings of 48% [S16] there. Virginia Tech ran a six-week pilot in January 2025 with 177 participants.80 percent of participants said they were satisfied or very satisfied with the tool, and 92 percent would recommend it to a colleague [S17].\n\nChatGPT pilots look similar. At the University of Nebraska at Omaha, a survey of more than 200 respondents found that95% of faculty and staff reported weekly time savings using ChatGPT, with 20% claiming they saved five or more hours per week [S18]. For teaching tasks, a study at the University of Illinois College of Medicine reporteda fivefold reduction (≈150 h) in the time teachers spent providing feedback on assignments [S19].\n\nThere are clear limits. NTNU's 2024 pilot found that Copilothallucinated and tended to confirm whatever the user asserted [S15]. In Virginia Tech's ChatGPT Edu pilot,time spent verifying hallucinations was the most frequently cited drawback [S15]. Most figures come from the universities themselves or from Microsoft, and have not been checked independently. For comparison, a national NBER survey foundan average time savings of 5.4 percent of work hours in the November 2024 wave [S20] among people who use generative AI at work.",
+      "source_ids": [
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024",
+      "status": "ok",
+      "summary": "Per-student licensing prices vary widely by tool type, and sources disagree. One pricing blog, citing EDUCAUSE data, sayslarge universities with enterprise AI licensing agreements typically pay between $15-25 per student annually for comprehensive GenAI platforms [S29]. A build-or-buy analysis puts it much higher, sayinginstitutional licensing runs $40 to $80 per student per year while equivalent foundation model API costs run under $2 per student per year [S30]. Another source gives$5–$50 per student per year [S31] for AI tutoring platforms. One example of an in-house tool is Harvard's CS50 Duck:by mid-November 2024, 211,000 students had used the CS50 Duck, generating 10 million queries at an average cost of US$1.50 per student per year [S32]. At Eastern Washington University, add-on licenses cost$360.00 per user per year [S33] for Microsoft 365 Copilot and$240.00 per user per year [S33] for Google Gemini Education. AI-detection add-ons are cheaper. California examples show$2.71 per student for a plagiarism/similarity license and an additional AI-detection upgrade priced around $3.19 per student in 2024 [S34].\n\nSeveral sources say implementation costs more than the license itself. One consultancy saysthe software license is only ~30% of total cost [S35]. It listsfaculty training ($5,000–$25,000), LMS integration ($2,000–$15,000), and data privacy compliance ($3,000–$20,000) [S35] for small institutions. A separate cost-of-ownership analysis says connecting AI to the SIS, LMS and identity systemsis often 2–5x the cost of the AI license itself [S31].\n\nEY, citing the 2025 EDUCAUSE AI Landscape Study, notes thata growing number of universities are now purchasing institutional subscriptions as they develop policies around responsible AI use [S32]. The search didn't return any 2024 EDUCAUSE cost figures directly. Most of the numbers come from vendor or consultancy blogs, not peer-reviewed research.",
+      "source_ids": [
+        "S29",
+        "S30",
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance",
+      "status": "ok",
+      "summary": "Under the EU AI Act,education AI counts as high-risk when it decides admission or placement, evaluates learning outcomes, assesses the level of education a person can reach, or monitors students for prohibited behaviour during tests (Annex III point 3) [S21]. The Commission's AI Act Service Desk notes thatchatbots linked to admissions that don't make decisions or give personalised recommendations [S22] fall outside this category. Universities musthold technical documentation, implement human-oversight mechanisms, issue transparency notices to affected persons, and be able to produce audit evidence on demand [S23].Article 27 still requires a Fundamental Rights Impact Assessment (FRIA) before a high-risk AI system goes into use. [S24] Sources disagree on the deadline. The Rockefeller Institute and Eduface give August 2026. UNIwise says thaton 7 May 2026, the EU Council and Parliament reached a provisional agreement on the Digital Omnibus on AI, pushing the Annex III date from 2 August 2026 to 2 December 2027 [S24], and VDF.ai also gives December 2027. The newer sources point to 2027.\n\nMany institutions aren't ready. In one survey,only 23% of institutions have AI-related acceptable use policies, while 48% report lacking appropriate guidelines [S25]. UNESCO's 2023 guidance (Miao & Holmes) points out thatthe absence of national regulations on GenAI in most countries leaves the data privacy of users unprotected [S26]. It recommendsmandating the protection of data privacy and setting an age limit for independent conversations with GenAI platforms [S27]. For academic integrity, it calls forrigorous detection by humans [S27], and it says institutions shouldvalidate GenAI systems on their ethical and pedagogical appropriateness [S26]. A separate paper warns thatAI content detection tools exhibit high false positives and should therefore be used with caution, if at all [S28].\n\nThe results say little about students relying too heavily on AI. The closest they come is UNESCO's emphasis on a human-centred approach and protecting human agency.",
+      "source_ids": [
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    },
+    {
+      "query": "framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc",
+      "status": "ok",
+      "summary": "The search found several frameworks for judging AI pilots in higher education, but none sets specific KPI targets for student retention. The Tambellini Group's 2026 Decision Framework gives leadersa five-step method to decide whether to adopt, scale, renew, redesign, or retire an AI-enabled approach [S1]. It shows how todefine measurable capacity and service outcomes, compare AI with a credible non-AI alternative, apply risk and governance gates, test evidence, model lifecycle costs, and reassess results in production [S1]. NashTech gives similar advice: for each AI project,set a baseline, success measure, owner and route to wider use [S2]. LearningMate proposes a pilot phase in months 7–9, deployedin one journey stage or workflow with clearly defined success measures [S3].\n\nAn October 2026 EDUCAUSE Review article splits AI into four layers, each judged in a different way.AI for education is evaluated by administrators watching efficiency metrics and peer benchmarks [S4], whileAI in education is evaluated by instructors measuring learning outcomes [S4]. The article also warns thatsuccess in one does not establish success in the others [S4]. In addition,each initiative should identify an accountable leader, a desired outcome, and evidence of success [S4]. On readiness,Jisc's framework also shows that AI maturity depends on skills, technology, governance and data readiness working together [S2].\n\nFor staff time, the Jisc AI Assessment Pilot tested AI's effect onfeedback quality, consistency across cohorts, turnaround time, and staff workload [S5]. According to TeacherMatic, a vendor in the pilot, the pilot found that AIenabled faster feedback cycles, more detailed commentary, and increased opportunities for student improvement [S5]. The results don't include actual numbers. One academic framework, APIM (Assessment, Policy, Implementation, Monitoring),has not yet been tested in applied educational settings [S6]. Another paper says KPIsfor inclusivity, transparency, and student engagement [S7] still need to be developed.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "2026 Decision Framework: AI Outcomes That Matter  - The Tambellini Group",
+      "url": "https://www.thetambellinigroup.com/research/2026-decision-framework-ai-outcomes-that-matter/",
+      "query": "framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc",
+      "mock": false
+    },
+    {
+      "source_id": "S2",
+      "title": "AI pilots to campus-wide impact: what to solve next",
+      "url": "https://www.nashtechglobal.com/insights/from-ai-pilots-to-campus-wide-impact",
+      "query": "framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc",
+      "mock": false
+    },
+    {
+      "source_id": "S3",
+      "title": "AI-Powered Higher Education Learner Journey: The Complete Framework for Student Success - LearningMate",
+      "url": "https://learningmate.com/ai-powered-higher-education-learner-journey-the-complete-framework-for-student-success/",
+      "query": "framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc",
+      "mock": false
+    },
+    {
+      "source_id": "S4",
+      "title": "Why AI in Education Is Four Things, Not One",
+      "url": "https://er.educause.edu/articles/2026/10/why-ai-in-education-is-four-things-not-one",
+      "query": "framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc",
+      "mock": false
+    },
+    {
+      "source_id": "S5",
+      "title": "AI in Assessment and Feedback: Lessons from the Jisc AI Assessment Pilot - TeacherMatic",
+      "url": "https://teachermatic.com/2026/04/17/ai-in-assessment-and-feedback-lessons-from-the-jisc-ai-assessment-pilot/",
+      "query": "framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc",
+      "mock": false
+    },
+    {
+      "source_id": "S6",
+      "title": "Issues in Information Systems Volume 26, Issue 1, pp. 324-337, 2025 324 DOI:",
+      "url": "https://iacis.org/iis/2025/1_iis_2025_324-337.pdf",
+      "query": "framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc",
+      "mock": false
+    },
+    {
+      "source_id": "S7",
+      "title": "What is Ethical: AIHED Driving Humans or Human-Driven AIHED? A Conceptual Framework enabling the Ethos of AI-driven Higher education",
+      "url": "https://arxiv.org/pdf/2503.04751",
+      "query": "framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc",
+      "mock": false
+    },
+    {
+      "source_id": "S8",
+      "title": "Sustaining AI-Enabled Student Support: A Four-Year Implementation and Impact Study",
+      "url": "https://edworkingpapers.com/ai26-1409",
+      "query": "AI chatbot student retention dropout persistence university measured impact study",
+      "mock": false
+    },
+    {
+      "source_id": "S9",
+      "title": "Scaling student support with conversational artificial ...",
+      "url": "https://edworkingpapers.com/sites/default/files/ai26-1409.pdf",
+      "query": "AI chatbot student retention dropout persistence university measured impact study",
+      "mock": false
+    },
+    {
+      "source_id": "S10",
+      "title": "Full article: When artificial intelligence substitutes humans in higher education: the cost of loneliness, student success, and retention",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/03075079.2024.2326956",
+      "query": "AI chatbot student retention dropout persistence university measured impact study",
+      "mock": false
+    },
+    {
+      "source_id": "S11",
+      "title": "AI's Impact on Student Loneliness and Success",
+      "url": "https://www.scribd.com/document/902273160/When-Artificial-Intelligence-Substitutes-Humans-in-Higher-Education-the-Cost-of-Loneliness-Student-Success-and-Retention",
+      "query": "AI chatbot student retention dropout persistence university measured impact study",
+      "mock": false
+    },
+    {
+      "source_id": "S12",
+      "title": "Case Studies",
+      "url": "https://www.edsights.com/case-studies",
+      "query": "AI chatbot student retention dropout persistence university measured impact study",
+      "mock": false
+    },
+    {
+      "source_id": "S13",
+      "title": "Ultimate Guide to AI Chatbots in Education",
+      "url": "https://www.learnwise.ai/guides/ultimate-guide-to-ai-chatbots-in-education",
+      "query": "AI chatbot student retention dropout persistence university measured impact study",
+      "mock": false
+    },
+    {
+      "source_id": "S14",
+      "title": "Ohio University Copilot Pilot: Modest ROI, Role Gains, Governance",
+      "url": "https://windowsforum.com/news/ohio-university-copilot-pilot-modest-roi-role-based-gains-governance-training.379055/",
+      "query": "university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S15",
+      "title": "Copilot and enterprise AI in universities: a reading list",
+      "url": "https://markcarrigan.net/2026/10/04/copilot-and-enterprise-ai-in-universities-a-reading-list/",
+      "query": "university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S16",
+      "title": "1 Making the case for Artificial Intelligence (AI) in Transforming Public",
+      "url": "https://wwps.microsoft.com/wp-content/uploads/2025/02/Making-the-case-for-AI-in-Public-Services-ROI-evaluation.pdf",
+      "query": "university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S17",
+      "title": "Microsoft Copilot generative AI tools help employees save time, improve workflows",
+      "url": "https://it.vt.edu/resources/annual-report/2025/featured-highlights/copilot.html",
+      "query": "university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S18",
+      "title": "AI Unveiled: Top Takeaways from the UNO Learning Lab",
+      "url": "https://www.dualmedia.com/ai-insights-opportunities-uno/",
+      "query": "university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S19",
+      "title": "Can ChatGPT Ease Digital Fatigue? Short-Cycle Content Curation for University Instructors",
+      "url": "https://www.mdpi.com/2227-7102/15/9/1223",
+      "query": "university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S20",
+      "title": "NBER WORKING PAPER SERIES THE RAPID ADOPTION OF GENERATIVE AI Alexander Bick",
+      "url": "https://www.nber.org/system/files/working_papers/w32966/w32966.pdf",
+      "query": "university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S21",
+      "title": "EU AI Act Education Rules for Schools and Universities",
+      "url": "https://vdf.ai/blog/eu-ai-act-education/",
+      "query": "EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance",
+      "mock": false
+    },
+    {
+      "source_id": "S22",
+      "title": "Education and vocational training",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training",
+      "query": "EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance",
+      "mock": false
+    },
+    {
+      "source_id": "S23",
+      "title": "The EU AI Act forces universities to classify, document, and provide human oversight for AI used in admissions, proctoring, and student support, institutions without this capacity face material compliance risk - AI For Global Education",
+      "url": "https://aiforglobaleducation.org/knowledge/the-eu-ai-act-forces-universities-to-classify-document-and-provide-human-oversight-for-ai-used-in-admissions-proctoring-and-student-support-institutions-without-this-capacity-face-material-compliance-risk",
+      "query": "EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance",
+      "mock": false
+    },
+    {
+      "source_id": "S24",
+      "title": "The EU AI Act and assessment: December 2027 is not a ...",
+      "url": "https://uniwise.eu/resources/blog/the-eu-ai-act-and-assessment-december-2027-is-not-a-snooze-button",
+      "query": "EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance",
+      "mock": false
+    },
+    {
+      "source_id": "S25",
+      "title": "Testing the applicability of a governance checklist for high-risk AI-based learning outcome assessment in Italian universities under the EU AI act annex III",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12738910/",
+      "query": "EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance",
+      "mock": false
+    },
+    {
+      "source_id": "S26",
+      "title": "Guidance for generative AI in education and research - UCL Discovery",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10176438/",
+      "query": "EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance",
+      "mock": false
+    },
+    {
+      "source_id": "S27",
+      "title": "Guidance for generative AI in education and research The Global Education 2030",
+      "url": "https://unesco.org.uk/site/assets/files/10375/guidance_for_generative_ai_in_education_and_research.pdf",
+      "query": "EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance",
+      "mock": false
+    },
+    {
+      "source_id": "S28",
+      "title": "Using Generative Artificial Intelligence Creatively in the Classroom and Research: Examples and Lessons Learned",
+      "url": "https://arxiv.org/pdf/2409.05176",
+      "query": "EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance",
+      "mock": false
+    },
+    {
+      "source_id": "S29",
+      "title": "GenAI Educational Pricing: Student vs Teacher vs Institution Models",
+      "url": "https://www.getmonetizely.com/articles/genai-educational-pricing-student-vs-teacher-vs-institution-models",
+      "query": "cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S30",
+      "title": "AI Tutoring Platform (Institutional Licensing, K-12 & Higher Ed): Build or Buy? — B4 Index — Ben Roberts",
+      "url": "https://www.benroberts.ai/directory/ai-tutoring-platform-institutional-licensing-k-12-higher-ed/",
+      "query": "cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S31",
+      "title": "AI Total Cost of Ownership in Education",
+      "url": "https://www.padiso.co/blog/ai-total-cost-of-ownership-education/",
+      "query": "cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S32",
+      "title": "Future-ready campuses: Unlocking the power of AI in higher education",
+      "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/education/documents/ey-harnessing-ai-in-higher-education-opportunities-and-the-road-ahead-v1.pdf",
+      "query": "cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S33",
+      "title": "AI Tools Available for EWU Accounts AI in Higher Education EDUCAUSE AI",
+      "url": "https://inside.ewu.edu/instructional-technology/wp-content/uploads/sites/355/2025/10/Boot-Camp-2025-Staff-AI-at-EWU.pdf",
+      "query": "cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S34",
+      "title": "How Much Universities Spend on AI Detection Tools: 2026 Cost Study",
+      "url": "https://joshwp.com/how-much-universities-spend-on-ai-detection-tools/",
+      "query": "cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S35",
+      "title": "AI Ready University (3): How Hyper-Personalized Learning Is Reshaping the Student Experience",
+      "url": "https://bppe.consulting/blog/ai-ready-university-3-how-hyper-personalized-learning-is-reshaping-the-student-experience",
+      "query": "cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024",
+      "mock": false
+    },
+    {
+      "source_id": "S36",
+      "title": "The Effects of Course-integrated AI Tutoring on Student Performance and Engagement: A Randomized University Trial  by Jing Liu, Tracy Sweet, Marty Haoyuan Chen, Jonathan Engelberg, Megan Masters, Martyn Clark, Axel Persaud, Alia Lancaster, Jeffrey Hollingsworth, Jennifer King Rice :: SSRN",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7546479",
+      "query": "AI tutor randomized controlled trial university students grades exam performance 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S37",
+      "title": "WZB Berlin Social Science Center Research Area Markets and Choice Research Unit",
+      "url": "https://bibliothek.wzb.eu/pdf/2025/ii25-203.pdf",
+      "query": "AI tutor randomized controlled trial university students grades exam performance 2024 2025",
+      "mock": false
+    },
+    {
+      "source_id": "S38",
+      "title": "42 instructors designed their own AI tools. Exam scores rose. The study can't tell you why.",
+      "url": "https://betterbydsgn.substack.com/p/42-instructors-designed-their-own",
+      "query": "AI tutor randomized controlled trial university students grades exam performance 2024 2025",
+      "mock": false
+    }
+  ],
+  "pending": null,
+  "reports": [
+    {
+      "short_summary": "המלצה: לאשר פיילוט ממוקד, מבוקר ומוגבל בזמן של סוכני AI, ולא פריסה רחבה. הראיות הבינלאומיות מ-2023 ואילך סותרות: ניסוי RCT גדול באוניברסיטת מרילנד מצא ירידה של 0.37 SD בציונים, ופגיעה גדולה יותר בסטודנטים דור ראשון. לעומתו, ניסויים אחרים (WZB, ו-19 אוניברסיטאות שבהן המרצים בנו את הכלים) מצאו רווחים, ולכן עיצוב הכלי הוא כנראה הגורם המכריע. לא נמצאה ראיה בלתי תלויה לשיפור בהתמדה. החיסכון בזמן הסגל (1–3 שעות בשבוע) מבוסס בעיקר על דיווח עצמי, ועלויות היישום גבוהות מעלות הרישוי. לכן הפיילוט צריך לכלול קו בסיס, קבוצת השוואה, שערי סיכון וקריטריוני עצירה מוגדרים מראש.",
+      "markdown_report": "# האם מוסד להשכלה גבוהה צריך להתחיל פיילוט של סוכני AI (חונכים לסטודנטים, סיוע לסגל וניהול), על סמך ראיות בינלאומיות מ-2023 ואילך לתוצאות מדידות (ציונים, התמדה/נשירה וחיסכון בזמן צוות), פיילוטים באוניברסיטאות, עלויות ויישום, סיכונים ורגולציה? ובאיזו מסגרת החלטה ומדדי הצלחה כדאי להשתמש בהמלצה להנהלה האקדמית?\n\n## תקציר\nהמלצה: לאשר פיילוט ממוקד, מבוקר ומוגבל בזמן של סוכני AI, ולא פריסה רחבה. הראיות הבינלאומיות מ-2023 ואילך סותרות: ניסוי RCT גדול באוניברסיטת מרילנד מצא ירידה של 0.37 SD בציונים, ופגיעה גדולה יותר בסטודנטים דור ראשון. לעומתו, ניסויים אחרים (WZB, ו-19 אוניברסיטאות שבהן המרצים בנו את הכלים) מצאו רווחים, ולכן עיצוב הכלי הוא כנראה הגורם המכריע. לא נמצאה ראיה בלתי תלויה לשיפור בהתמדה. החיסכון בזמן הסגל (1–3 שעות בשבוע) מבוסס בעיקר על דיווח עצמי, ועלויות היישום גבוהות מעלות הרישוי. לכן הפיילוט צריך לכלול קו בסיס, קבוצת השוואה, שערי סיכון וקריטריוני עצירה מוגדרים מראש.\n\n## ממצאים\n### תקציר מנהלים\nהממצאים אינם מצדיקים פריסה רחבה, אבל גם אינם מצדיקים לוותר על ניסוי. ההשפעה על ציונים תלויה בעיצוב הכלי. ההשפעה על התמדה לא הוכחה במחקר בלתי תלוי. החיסכון בזמן צוות קיים אך צנוע, ומבוסס בעיקר על דיווח עצמי. הרגולציה האירופית מסווגת כלים להערכה ולקבלה כמערכות בסיכון גבוה.\n\n### 1. ציונים: הראיות סותרות\n- **מרילנד (RCT גדול):** הניסוי כלל 2,379 סטודנטים לתואר ראשון ו-30 מרצים בכמה תחומי דעת [S36]. בין קבוצות של אותו קורס, גישה לחונך AI הורידה את הציון הסופי ב-0.37 SD ואת ההשתתפות ב-LMS ב-0.90 SD [S36]. על פני כל הקורסים הירידה הייתה 0.29 SD, והפגיעה המשוערת הייתה גדולה יותר אצל סטודנטים דור ראשון [S36]. לפי החוקרים, ייתכן שהחונך דחק פעילויות למידה אחרות.\n- **WZB/IZA:** בניסוי עם 334 סטודנטים שהתכוננו למבחן עם תמריץ, הגישה לחונך העלתה את הביצועים ב-0.23 SD [S37]. גישה בלתי מוגבלת לאורך כל 25 דקות הלמידה הניבה 0.34 SD, ואילו גישה מוגבלת לא הניבה רווח מובהק [S37]. מדובר בהתערבות קצרה מאוד.\n- **19 אוניברסיטאות:** ניסוי שנרשם מראש כלל 55 קורסי STEM יישומיים ו-7,200 רישומים לאורך שלושה סמסטרים [S38]. בקורסים שבהם המרצים בנו את כלי ה-AI בעצמם, הציונים במבחנים ללא AI היו גבוהים יותר [S38]. המידע מגיע מסיכום משני של טיוטת מחקר (preprint), והכותרת עצמה מציינת שהמחקר אינו מסביר את הסיבה.\n- **עיצוב הכלי:** אותו מקור מזכיר מחקר בתיכון (מחוץ להיקף הדוח, ומובא רק כראיה עקיפה). שם, חונך בסגנון ChatGPT רגיל הוביל לציון נמוך ב-17% במבחן בחומר סגור, ואילו גרסה שנתנה רמזים במקום תשובות לא גרמה נזק [S38].\n\n### 2. התמדה ונשירה: אין ראיה בלתי תלויה לשיפור\n- ניסוי RCT בן ארבע שנים של צ'אטבוט מסרונים ב-CSUN מצא שיפור בהשלמת משימות מנהליות תלויות-זמן, אך לא נמצאה השפעה על הישגים לימודיים או על התמדה [S8][S9]. החוקרים מסיקים שפנייה מסוג זה כנראה אינה מספיקה לבדה [S9].\n- סקר בקרב 387 סטודנטים לא מצא קשר ישיר בין שימוש ב-AI לבין כוונת עזיבה [S10]. סטודנטים שחשו תמיכה חברתית מצד ה-AI נטו דווקא להצלחה ולהתמדה נמוכות יותר [S11].\n- הספק EdSights מדווח על שיפור בהתמדה של 4% באוניברסיטת Bethel, 13.5% ב-Aquinas College ו-14% ב-Franklin Pierce, וכן על החזרת 52 סטודנטים ללימודים ב-Nicholls State [S12]. הנתונים לקוחים מחומרי הספק עצמו, ושיטת המדידה לא פורטה. ספק אחר מצטט את Georgia State, שם מסרים ספציפיים לקורס נקשרו לציוני B ומעלה ולפחות נשירה מהקורס [S13].\n\n### 3. זמן סגל וצוות\n- **Ohio University:** כ-130 משתמשים השתמשו ב-Copilot בין מאי 2024 למאי 2025. רבים דיווחו על חיסכון טיפוסי של 1–3 שעות בשבוע, אך אצל אחרים ההשפעה הייתה פחות עקבית. הדוח הזהיר שרישוי רחב בלי בחירה ממוקדת של משתמשים עלול להניב ROI נמוך [S14].\n- **Manchester:** החיסכון היומי המדווח נע בין 15 דקות ליותר משלוש שעות [S15]. מסמך של Microsoft טוען לירידה של 98% במשימות מנהליות בפגישות ולחיסכון של 48% בעלויות [S16].\n- **Virginia Tech:** 80% מהמשתתפים היו מרוצים ו-92% ימליצו על הכלי לעמית [S17]. עם זאת, הזמן שהושקע באימות הזיות היה החיסרון שצוין בתדירות הגבוהה ביותר [S15].\n- **UNO:** 95% מהסגל והצוות דיווחו על חיסכון שבועי, ו-20% דיווחו על חמש שעות ומעלה [S18]. ב-Illinois דווחה ירידה פי חמישה (כ-150 שעות) בזמן מתן משוב [S19].\n- **NTNU:** Copilot הזה ונטה לאשר כל טענה של המשתמש [S15].\n- **השוואה לאומית:** סקר NBER מצא חיסכון ממוצע של 5.4% משעות העבודה בקרב משתמשים ב-AI גנרטיבי [S20].\n\n### 4. עלויות ויישום\n- **רישוי לסטודנט לשנה:** 15–25$ לפלטפורמות מקיפות [S29], 40–80$ לפי ניתוח אחר, לעומת פחות מ-2$ בעלויות API [S30], ו-5–50$ לפלטפורמות חונכות [S31].\n- **כלי פנימי:** CS50 Duck של הרווארד עלה כ-1.50$ לסטודנט לשנה, עם 211,000 משתמשים [S32].\n- **רישוי למשתמש:** Copilot עולה 360$ ו-Gemini Education עולה 240$ למשתמש לשנה [S33]. שדרוג לזיהוי AI עולה כ-3.19$ לסטודנט [S34].\n- **עלויות יישום:** הרישיון הוא כ-30% בלבד מהעלות הכוללת. הדרכת סגל עולה 5,000–25,000$, שילוב ב-LMS עולה 2,000–15,000$, ועמידה בדרישות פרטיות עולה 3,000–20,000$ [S35]. חיבור למערכות SIS, LMS וזהות עולה לעיתים פי 2–5 מהרישיון [S31].\n\n### 5. סיכונים ורגולציה\n- **EU AI Act:** כלים לקבלה ולשיבוץ, להערכת תוצרי למידה ולפיקוח על מבחנים מסווגים בסיכון גבוה (נספח III, סעיף 3) [S21]. צ'אטבוט לקבלה שאינו מקבל החלטות ואינו נותן המלצות אישיות אינו נכלל בקטגוריה זו [S22]. במערכות בסיכון גבוה נדרשים תיעוד טכני, פיקוח אנושי, הודעות שקיפות וראיות לביקורת [S23], וכן הערכת השפעה על זכויות יסוד (FRIA) לפני ההפעלה [S24].\n- **מועד התחולה:** המקורות חלוקים. חלקם מציינים אוגוסט 2026. לפי UNIwise, הסכם זמני מ-7 במאי 2026 דחה את המועד ל-2 בדצמבר 2027 [S24]. המקורות החדשים יותר מצביעים על 2027.\n- **מוכנות המוסדות:** רק ל-23% מהמוסדות יש מדיניות שימוש ב-AI, ו-48% מדווחים על היעדר הנחיות מתאימות [S25].\n- **UNESCO (2023):** היעדר רגולציה מותיר את פרטיות המשתמשים ללא הגנה [S26]. UNESCO ממליצה לחייב הגנת פרטיות [S27], לקיים זיהוי אנושי קפדני של הפרות יושרה אקדמית [S27], ולתקף מערכות מבחינה אתית ופדגוגית [S26].\n- **כלי זיהוי AI:** הכלים מציגים שיעור גבוה של חיוביים שגויים, ויש להשתמש בהם בזהירות, אם בכלל [S28].\n\n### 6. מסגרות החלטה\n- **Tambellini:** חמישה צעדים להחלטה אם לאמץ, להרחיב, לחדש, לעצב מחדש או לבטל. המסגרת כוללת השוואה לחלופה סבירה ללא AI, שערי סיכון ומידול עלויות לאורך מחזור החיים [S1].\n- **NashTech:** לכל פרויקט נדרשים קו בסיס, מדד הצלחה, בעלים ומסלול להרחבה [S2].\n- **LearningMate:** פיילוט ממוקד בשלב אחד במסע הסטודנט או בתהליך עבודה אחד [S3].\n- **EDUCAUSE:** כלים ליעילות ארגונית נמדדים במדדי יעילות, וכלים להוראה נמדדים בתוצאות למידה. הצלחה באחד אינה מעידה על הצלחה באחר [S4].\n- **Jisc:** הפיילוט של Jisc מדד איכות משוב, זמן החזרת משוב ועומס על הסגל [S5], אך לא פורסמו נתונים מספריים.\n\n## מסקנות\n### המלצה להנהלה (הערכת הכותב)\nמומלץ לאשר פיילוט ממוקד ומבוקר של שני סמסטרים, ולא פריסה רחבה. הפיילוט יתבסס על שני מסלולים נפרדים, משום שכל אחד מהם נמדד אחרת [S4]:\n1. **חונך לימודי בקורסים נבחרים:** חונך שנותן רמזים ולא תשובות, ונבנה או מותאם בשיתוף המרצים. הגישה נובעת מהפער בין תוצאות מרילנד לבין הניסוי ב-19 אוניברסיטאות [S36][S38].\n2. **עוזר לסגל ולמינהל:** קבוצת משתמשים נבחרת, ולא רישוי גורף [S14].\n\nמומלץ להימנע בשלב זה משימוש ב-AI להערכה מסכמת, לקבלה או לפיקוח על מבחנים, ומהסתמכות על כלי זיהוי AI לצורכי משמעת [S21][S28].\n\n### מסגרת החלטה מעשית\n**קו בסיס:** ציוני הקורסים ושיעורי הנשירה בשנתיים הקודמות. בנוסף, יומן זמן של הצוות במשך 2–4 שבועות לפני ההפעלה, כדי שלא להסתמך על דיווח עצמי בדיעבד.\n\n**קבוצת השוואה:** הקצאה אקראית ברמת קבוצת הלימוד (section) או ברמת הסטודנט, כולל זרוע ללא AI [S1]. כדאי לשקול זרוע שלישית: כלי כללי לעומת כלי \"רמזים בלבד\".\n\n**מדדי KPI:**\n- **ציונים:** ציון בבחינה ללא AI (ההבדל בין הקבוצות ב-SD), עם ניתוח נפרד לסטודנטים דור ראשון. יעד מינימלי: ללא פגיעה מובהקת. יעד הרחבה: רווח חיובי.\n- **התמדה:** מעבר לסמסטר הבא והשלמת קורס. בפרק זמן קצר אין לצפות להשפעה, ולכן זהו מדד מעקב ולא תנאי להרחבה [S8]. כמדד ביניים, אפשר למדוד השלמה בזמן של משימות מנהליות [S8].\n- **זמן צוות:** שעות שנחסכו לפי יומן זמן, בניכוי זמן האימות. מדד משלים: שיעור השגיאות וההזיות שהתגלו [S15].\n- **מעורבות:** פעילות ב-LMS, כדי לזהות דחיקה של פעילויות למידה אחרות [S36].\n- **עלות:** עלות כוללת לסטודנט או למשתמש, כולל שילוב והדרכה [S31][S35].\n\n**שערי סיכון לפני ההפעלה:** הערכת פרטיות והגנת מידע [S26], מדיניות שימוש, סיווג לפי ה-AI Act ופיקוח אנושי [S23], בדיקה פדגוגית ואתית [S26], ובחינת התאמה לרגולציה המקומית.\n\n**קריטריוני עצירה:** ירידה מובהקת בציונים בקבוצה כלשהי, ובמיוחד אצל סטודנטים דור ראשון; אירוע פרטיות; או שיעור הזיות גבוה מסף שייקבע מראש.\n\n**קריטריוני הרחבה:** אין פגיעה בציונים ויש רווח בקורסי היעד; החיסכון בזמן שנמדד ביומן גבוה מעלויות היישום; והשערים הרגולטוריים מתוחזקים.\n\n## מגבלות\n### מגבלות הראיות\n- **מעט ניסויים מבוקרים, ותוצאות סותרות:** ניסוי WZB היה קצר (25 דקות). מחקר 19 האוניברסיטאות מוכר רק מסיכום משני של טיוטת מחקר [S38]. מחקר \"רמזים במקום תשובות\" נערך בתיכון.\n- **טענות ספקים:** נתוני ההתמדה של 4–14% [S12] וחלק מנתוני החיסכון [S16] מגיעים מספקים, ללא שיטת מדידה ידועה.\n- **דיווח עצמי:** נתוני זמן הצוות מבוססים ברובם על דיווח עצמי או על דיווחי המוסדות עצמם [S14][S18].\n- **נתוני עלות:** רובם מבלוגים של יועצים, ולא נמצאו נתוני עלות ישירים של EDUCAUSE מ-2024.\n- **רגולציה:** קיימת אי-ודאות לגבי מועד התחולה של ה-AI Act (2026 או 2027).\n- **פערי כיסוי:** הממצאים כמעט אינם עוסקים בהסתמכות-יתר של סטודנטים על AI. מסגרות ההחלטה אינן מציעות יעדי KPI מספריים להתמדה, ומסגרת APIM טרם נבדקה בשטח [S6].\n\n### מגבלות היקף\nהמחקר נערך בעיקר על מקורות באנגלית מארה\"ב ומאירופה. הוא אינו כולל רגולציה מקומית, ולא נבחר ספק.\n\n## הנחות\n- תוכנית v2 אושרה על ידך: ראיות מדידות לחונכי AI בהשכלה גבוהה: ציונים והתמדה, פיילוטים באוניברסיטאות וחיסכון בזמן סגל וצוות מנהלי, עלויות ודרישות יישום באוניברסיטאות, סיכונים, אתיקה ורגולציה בהשכלה גבוהה, מסגרת החלטה ומדדי הצלחה לפיילוט.\n- המוסד טרם בחר ספק או כלי ספציפי, ולכן המחקר כולל כלים מסחריים ופתרונות פתוחים כאחד.\n- 'סוכני AI' כולל גם צ'אטבוטים מבוססי מודלי שפה גדולים ולא רק סוכנים אוטונומיים במובן הצר.\n- ההנהלה מעוניינת בהמלצה מאוזנת ולא בעמדה מוקדמת בעד או נגד.\n- 'השכלה גבוהה' כוללת אוניברסיטאות ומכללות אקדמיות, ברמות תואר ראשון ומתקדם.\n- למרות ההיקף הבינלאומי, ייתכן שתידרש בהמשך התאמה לרגולציה המקומית של המוסד (למשל בישראל).\n- לא נבחר ספק או כלי מסוים.\n- צ'אטבוטים מבוססי LLM נכללים בהגדרה של סוכני AI.\n- ייתכן שיידרש להתאים את הממצאים לרגולציה ולדיני הפרטיות המקומיים.\n- ההיקף הוא השכלה גבוהה בלבד, ומחקר התיכון מובא רק כראיה עקיפה לעיצוב הכלי.\n- המוסד מסוגל לבצע הקצאה אקראית ולאסוף נתוני LMS ומידע מנהלי.\n\n## פערי מידע\n- מה ההשפעה ארוכת הטווח של חונכי AI על נשירה בתואר מלא?\n- אילו מאפייני עיצוב מסבירים את הרווחים בניסוי ב-19 האוניברסיטאות?\n- מהו החיסכון בזמן צוות כאשר הוא נמדד באופן אובייקטיבי ולא בדיווח עצמי?\n- מהם נתוני עלות כוללת מאומתים ממוסדות שאינם ספקים?\n- מהם הסטטוס הסופי ומועד התחולה של הדחייה ב-Digital Omnibus?\n- מהם יעדי KPI מקובלים להתמדה בפיילוטים של AI?\n\n## מקורות\n- **[S1]** [2026 Decision Framework: AI Outcomes That Matter  - The Tambellini Group](https://www.thetambellinigroup.com/research/2026-decision-framework-ai-outcomes-that-matter/) — שאילתה: \"framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc\"\n- **[S2]** [AI pilots to campus-wide impact: what to solve next](https://www.nashtechglobal.com/insights/from-ai-pilots-to-campus-wide-impact) — שאילתה: \"framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc\"\n- **[S3]** [AI-Powered Higher Education Learner Journey: The Complete Framework for Student Success - LearningMate](https://learningmate.com/ai-powered-higher-education-learner-journey-the-complete-framework-for-student-success/) — שאילתה: \"framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc\"\n- **[S4]** [Why AI in Education Is Four Things, Not One](https://er.educause.edu/articles/2026/10/why-ai-in-education-is-four-things-not-one) — שאילתה: \"framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc\"\n- **[S5]** [AI in Assessment and Feedback: Lessons from the Jisc AI Assessment Pilot - TeacherMatic](https://teachermatic.com/2026/04/17/ai-in-assessment-and-feedback-lessons-from-the-jisc-ai-assessment-pilot/) — שאילתה: \"framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc\"\n- **[S6]** [Issues in Information Systems Volume 26, Issue 1, pp. 324-337, 2025 324 DOI:](https://iacis.org/iis/2025/1_iis_2025_324-337.pdf) — שאילתה: \"framework evaluating AI pilot higher education success metrics KPIs student outcomes retention staff time EDUCAUSE Jisc\"\n- **[S8]** [Sustaining AI-Enabled Student Support: A Four-Year Implementation and Impact Study](https://edworkingpapers.com/ai26-1409) — שאילתה: \"AI chatbot student retention dropout persistence university measured impact study\"\n- **[S9]** [Scaling student support with conversational artificial ...](https://edworkingpapers.com/sites/default/files/ai26-1409.pdf) — שאילתה: \"AI chatbot student retention dropout persistence university measured impact study\"\n- **[S10]** [Full article: When artificial intelligence substitutes humans in higher education: the cost of loneliness, student success, and retention](https://www.tandfonline.com/doi/full/10.1080/03075079.2024.2326956) — שאילתה: \"AI chatbot student retention dropout persistence university measured impact study\"\n- **[S11]** [AI's Impact on Student Loneliness and Success](https://www.scribd.com/document/902273160/When-Artificial-Intelligence-Substitutes-Humans-in-Higher-Education-the-Cost-of-Loneliness-Student-Success-and-Retention) — שאילתה: \"AI chatbot student retention dropout persistence university measured impact study\"\n- **[S12]** [Case Studies](https://www.edsights.com/case-studies) — שאילתה: \"AI chatbot student retention dropout persistence university measured impact study\"\n- **[S13]** [Ultimate Guide to AI Chatbots in Education](https://www.learnwise.ai/guides/ultimate-guide-to-ai-chatbots-in-education) — שאילתה: \"AI chatbot student retention dropout persistence university measured impact study\"\n- **[S14]** [Ohio University Copilot Pilot: Modest ROI, Role Gains, Governance](https://windowsforum.com/news/ohio-university-copilot-pilot-modest-roi-role-based-gains-governance-training.379055/) — שאילתה: \"university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024\"\n- **[S15]** [Copilot and enterprise AI in universities: a reading list](https://markcarrigan.net/2026/10/04/copilot-and-enterprise-ai-in-universities-a-reading-list/) — שאילתה: \"university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024\"\n- **[S16]** [1 Making the case for Artificial Intelligence (AI) in Transforming Public](https://wwps.microsoft.com/wp-content/uploads/2025/02/Making-the-case-for-AI-in-Public-Services-ROI-evaluation.pdf) — שאילתה: \"university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024\"\n- **[S17]** [Microsoft Copilot generative AI tools help employees save time, improve workflows](https://it.vt.edu/resources/annual-report/2025/featured-highlights/copilot.html) — שאילתה: \"university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024\"\n- **[S18]** [AI Unveiled: Top Takeaways from the UNO Learning Lab](https://www.dualmedia.com/ai-insights-opportunities-uno/) — שאילתה: \"university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024\"\n- **[S19]** [Can ChatGPT Ease Digital Fatigue? Short-Cycle Content Curation for University Instructors](https://www.mdpi.com/2227-7102/15/9/1223) — שאילתה: \"university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024\"\n- **[S20]** [NBER WORKING PAPER SERIES THE RAPID ADOPTION OF GENERATIVE AI Alexander Bick](https://www.nber.org/system/files/working_papers/w32966/w32966.pdf) — שאילתה: \"university generative AI pilot faculty staff time savings teaching assistant administrative workload results 2024\"\n- **[S21]** [EU AI Act Education Rules for Schools and Universities](https://vdf.ai/blog/eu-ai-act-education/) — שאילתה: \"EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance\"\n- **[S22]** [Education and vocational training](https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training) — שאילתה: \"EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance\"\n- **[S23]** [The EU AI Act forces universities to classify, document, and provide human oversight for AI used in admissions, proctoring, and student support, institutions without this capacity face material compliance risk - AI For Global Education](https://aiforglobaleducation.org/knowledge/the-eu-ai-act-forces-universities-to-classify-document-and-provide-human-oversight-for-ai-used-in-admissions-proctoring-and-student-support-institutions-without-this-capacity-face-material-compliance-risk) — שאילתה: \"EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance\"\n- **[S24]** [The EU AI Act and assessment: December 2027 is not a ...](https://uniwise.eu/resources/blog/the-eu-ai-act-and-assessment-december-2027-is-not-a-snooze-button) — שאילתה: \"EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance\"\n- **[S25]** [Testing the applicability of a governance checklist for high-risk AI-based learning outcome assessment in Italian universities under the EU AI act annex III](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12738910/) — שאילתה: \"EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance\"\n- **[S26]** [Guidance for generative AI in education and research - UCL Discovery](https://discovery.ucl.ac.uk/id/eprint/10176438/) — שאילתה: \"EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance\"\n- **[S27]** [Guidance for generative AI in education and research The Global Education 2030](https://unesco.org.uk/site/assets/files/10375/guidance_for_generative_ai_in_education_and_research.pdf) — שאילתה: \"EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance\"\n- **[S28]** [Using Generative Artificial Intelligence Creatively in the Classroom and Research: Examples and Lessons Learned](https://arxiv.org/pdf/2409.05176) — שאילתה: \"EU AI Act higher education high-risk assessment admissions UNESCO guidance universities privacy academic integrity over-reliance\"\n- **[S29]** [GenAI Educational Pricing: Student vs Teacher vs Institution Models](https://www.getmonetizely.com/articles/genai-educational-pricing-student-vs-teacher-vs-institution-models) — שאילתה: \"cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024\"\n- **[S30]** [AI Tutoring Platform (Institutional Licensing, K-12 & Higher Ed): Build or Buy? — B4 Index — Ben Roberts](https://www.benroberts.ai/directory/ai-tutoring-platform-institutional-licensing-k-12-higher-ed/) — שאילתה: \"cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024\"\n- **[S31]** [AI Total Cost of Ownership in Education](https://www.padiso.co/blog/ai-total-cost-of-ownership-education/) — שאילתה: \"cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024\"\n- **[S32]** [Future-ready campuses: Unlocking the power of AI in higher education](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/education/documents/ey-harnessing-ai-in-higher-education-opportunities-and-the-road-ahead-v1.pdf) — שאילתה: \"cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024\"\n- **[S33]** [AI Tools Available for EWU Accounts AI in Higher Education EDUCAUSE AI](https://inside.ewu.edu/instructional-technology/wp-content/uploads/sites/355/2025/10/Boot-Camp-2025-Staff-AI-at-EWU.pdf) — שאילתה: \"cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024\"\n- **[S34]** [How Much Universities Spend on AI Detection Tools: 2026 Cost Study](https://joshwp.com/how-much-universities-spend-on-ai-detection-tools/) — שאילתה: \"cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024\"\n- **[S35]** [AI Ready University (3): How Hyper-Personalized Learning Is Reshaping the Student Experience](https://bppe.consulting/blog/ai-ready-university-3-how-hyper-personalized-learning-is-reshaping-the-student-experience) — שאילתה: \"cost of AI tools for universities licensing per student LMS integration implementation EDUCAUSE 2024\"\n- **[S36]** [The Effects of Course-integrated AI Tutoring on Student Performance and Engagement: A Randomized University Trial  by Jing Liu, Tracy Sweet, Marty Haoyuan Chen, Jonathan Engelberg, Megan Masters, Martyn Clark, Axel Persaud, Alia Lancaster, Jeffrey Hollingsworth, Jennifer King Rice :: SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7546479) — שאילתה: \"AI tutor randomized controlled trial university students grades exam performance 2024 2025\"\n- **[S37]** [WZB Berlin Social Science Center Research Area Markets and Choice Research Unit](https://bibliothek.wzb.eu/pdf/2025/ii25-203.pdf) — שאילתה: \"AI tutor randomized controlled trial university students grades exam performance 2024 2025\"\n- **[S38]** [42 instructors designed their own AI tools. Exam scores rose. The study can't tell you why.](https://betterbydsgn.substack.com/p/42-instructors-designed-their-own) — שאילתה: \"AI tutor randomized controlled trial university students grades exam performance 2024 2025\"\n\n## שאלות להמשך\n- מה הרגולציה המקומית לגבי AI ופרטיות סטודנטים, ואיך היא משתלבת עם ה-AI Act?\n- האם פורסם מאמר מלא ומבוקר של הניסוי ב-19 האוניברסיטאות?\n- אילו כלי חונכות מציעים מצב 'רמזים בלבד' ושילוב ב-LMS הקיים?\n- כיצד לבנות מערך יומן זמן אמין למדידת חיסכון בזמן הסגל?\n- מה ההשפעה של AI על סטודנטים דור ראשון ואוכלוסיות מוחלשות במחקרים נוספים?",
+      "follow_up_questions": [
+        "מה הרגולציה המקומית לגבי AI ופרטיות סטודנטים, ואיך היא משתלבת עם ה-AI Act?",
+        "האם פורסם מאמר מלא ומבוקר של הניסוי ב-19 האוניברסיטאות?",
+        "אילו כלי חונכות מציעים מצב 'רמזים בלבד' ושילוב ב-LMS הקיים?",
+        "כיצד לבנות מערך יומן זמן אמין למדידת חיסכון בזמן הסגל?",
+        "מה ההשפעה של AI על סטודנטים דור ראשון ואוכלוסיות מוחלשות במחקרים נוספים?"
+      ],
+      "findings_md": "### תקציר מנהלים\nהממצאים אינם מצדיקים פריסה רחבה, אבל גם אינם מצדיקים לוותר על ניסוי. ההשפעה על ציונים תלויה בעיצוב הכלי. ההשפעה על התמדה לא הוכחה במחקר בלתי תלוי. החיסכון בזמן צוות קיים אך צנוע, ומבוסס בעיקר על דיווח עצמי. הרגולציה האירופית מסווגת כלים להערכה ולקבלה כמערכות בסיכון גבוה.\n\n### 1. ציונים: הראיות סותרות\n- **מרילנד (RCT גדול):** הניסוי כלל 2,379 סטודנטים לתואר ראשון ו-30 מרצים בכמה תחומי דעת [S36]. בין קבוצות של אותו קורס, גישה לחונך AI הורידה את הציון הסופי ב-0.37 SD ואת ההשתתפות ב-LMS ב-0.90 SD [S36]. על פני כל הקורסים הירידה הייתה 0.29 SD, והפגיעה המשוערת הייתה גדולה יותר אצל סטודנטים דור ראשון [S36]. לפי החוקרים, ייתכן שהחונך דחק פעילויות למידה אחרות.\n- **WZB/IZA:** בניסוי עם 334 סטודנטים שהתכוננו למבחן עם תמריץ, הגישה לחונך העלתה את הביצועים ב-0.23 SD [S37]. גישה בלתי מוגבלת לאורך כל 25 דקות הלמידה הניבה 0.34 SD, ואילו גישה מוגבלת לא הניבה רווח מובהק [S37]. מדובר בהתערבות קצרה מאוד.\n- **19 אוניברסיטאות:** ניסוי שנרשם מראש כלל 55 קורסי STEM יישומיים ו-7,200 רישומים לאורך שלושה סמסטרים [S38]. בקורסים שבהם המרצים בנו את כלי ה-AI בעצמם, הציונים במבחנים ללא AI היו גבוהים יותר [S38]. המידע מגיע מסיכום משני של טיוטת מחקר (preprint), והכותרת עצמה מציינת שהמחקר אינו מסביר את הסיבה.\n- **עיצוב הכלי:** אותו מקור מזכיר מחקר בתיכון (מחוץ להיקף הדוח, ומובא רק כראיה עקיפה). שם, חונך בסגנון ChatGPT רגיל הוביל לציון נמוך ב-17% במבחן בחומר סגור, ואילו גרסה שנתנה רמזים במקום תשובות לא גרמה נזק [S38].\n\n### 2. התמדה ונשירה: אין ראיה בלתי תלויה לשיפור\n- ניסוי RCT בן ארבע שנים של צ'אטבוט מסרונים ב-CSUN מצא שיפור בהשלמת משימות מנהליות תלויות-זמן, אך לא נמצאה השפעה על הישגים לימודיים או על התמדה [S8][S9]. החוקרים מסיקים שפנייה מסוג זה כנראה אינה מספיקה לבדה [S9].\n- סקר בקרב 387 סטודנטים לא מצא קשר ישיר בין שימוש ב-AI לבין כוונת עזיבה [S10]. סטודנטים שחשו תמיכה חברתית מצד ה-AI נטו דווקא להצלחה ולהתמדה נמוכות יותר [S11].\n- הספק EdSights מדווח על שיפור בהתמדה של 4% באוניברסיטת Bethel, 13.5% ב-Aquinas College ו-14% ב-Franklin Pierce, וכן על החזרת 52 סטודנטים ללימודים ב-Nicholls State [S12]. הנתונים לקוחים מחומרי הספק עצמו, ושיטת המדידה לא פורטה. ספק אחר מצטט את Georgia State, שם מסרים ספציפיים לקורס נקשרו לציוני B ומעלה ולפחות נשירה מהקורס [S13].\n\n### 3. זמן סגל וצוות\n- **Ohio University:** כ-130 משתמשים השתמשו ב-Copilot בין מאי 2024 למאי 2025. רבים דיווחו על חיסכון טיפוסי של 1–3 שעות בשבוע, אך אצל אחרים ההשפעה הייתה פחות עקבית. הדוח הזהיר שרישוי רחב בלי בחירה ממוקדת של משתמשים עלול להניב ROI נמוך [S14].\n- **Manchester:** החיסכון היומי המדווח נע בין 15 דקות ליותר משלוש שעות [S15]. מסמך של Microsoft טוען לירידה של 98% במשימות מנהליות בפגישות ולחיסכון של 48% בעלויות [S16].\n- **Virginia Tech:** 80% מהמשתתפים היו מרוצים ו-92% ימליצו על הכלי לעמית [S17]. עם זאת, הזמן שהושקע באימות הזיות היה החיסרון שצוין בתדירות הגבוהה ביותר [S15].\n- **UNO:** 95% מהסגל והצוות דיווחו על חיסכון שבועי, ו-20% דיווחו על חמש שעות ומעלה [S18]. ב-Illinois דווחה ירידה פי חמישה (כ-150 שעות) בזמן מתן משוב [S19].\n- **NTNU:** Copilot הזה ונטה לאשר כל טענה של המשתמש [S15].\n- **השוואה לאומית:** סקר NBER מצא חיסכון ממוצע של 5.4% משעות העבודה בקרב משתמשים ב-AI גנרטיבי [S20].\n\n### 4. עלויות ויישום\n- **רישוי לסטודנט לשנה:** 15–25$ לפלטפורמות מקיפות [S29], 40–80$ לפי ניתוח אחר, לעומת פחות מ-2$ בעלויות API [S30], ו-5–50$ לפלטפורמות חונכות [S31].\n- **כלי פנימי:** CS50 Duck של הרווארד עלה כ-1.50$ לסטודנט לשנה, עם 211,000 משתמשים [S32].\n- **רישוי למשתמש:** Copilot עולה 360$ ו-Gemini Education עולה 240$ למשתמש לשנה [S33]. שדרוג לזיהוי AI עולה כ-3.19$ לסטודנט [S34].\n- **עלויות יישום:** הרישיון הוא כ-30% בלבד מהעלות הכוללת. הדרכת סגל עולה 5,000–25,000$, שילוב ב-LMS עולה 2,000–15,000$, ועמידה בדרישות פרטיות עולה 3,000–20,000$ [S35]. חיבור למערכות SIS, LMS וזהות עולה לעיתים פי 2–5 מהרישיון [S31].\n\n### 5. סיכונים ורגולציה\n- **EU AI Act:** כלים לקבלה ולשיבוץ, להערכת תוצרי למידה ולפיקוח על מבחנים מסווגים בסיכון גבוה (נספח III, סעיף 3) [S21]. צ'אטבוט לקבלה שאינו מקבל החלטות ואינו נותן המלצות אישיות אינו נכלל בקטגוריה זו [S22]. במערכות בסיכון גבוה נדרשים תיעוד טכני, פיקוח אנושי, הודעות שקיפות וראיות לביקורת [S23], וכן הערכת השפעה על זכויות יסוד (FRIA) לפני ההפעלה [S24].\n- **מועד התחולה:** המקורות חלוקים. חלקם מציינים אוגוסט 2026. לפי UNIwise, הסכם זמני מ-7 במאי 2026 דחה את המועד ל-2 בדצמבר 2027 [S24]. המקורות החדשים יותר מצביעים על 2027.\n- **מוכנות המוסדות:** רק ל-23% מהמוסדות יש מדיניות שימוש ב-AI, ו-48% מדווחים על היעדר הנחיות מתאימות [S25].\n- **UNESCO (2023):** היעדר רגולציה מותיר את פרטיות המשתמשים ללא הגנה [S26]. UNESCO ממליצה לחייב הגנת פרטיות [S27], לקיים זיהוי אנושי קפדני של הפרות יושרה אקדמית [S27], ולתקף מערכות מבחינה אתית ופדגוגית [S26].\n- **כלי זיהוי AI:** הכלים מציגים שיעור גבוה של חיוביים שגויים, ויש להשתמש בהם בזהירות, אם בכלל [S28].\n\n### 6. מסגרות החלטה\n- **Tambellini:** חמישה צעדים להחלטה אם לאמץ, להרחיב, לחדש, לעצב מחדש או לבטל. המסגרת כוללת השוואה לחלופה סבירה ללא AI, שערי סיכון ומידול עלויות לאורך מחזור החיים [S1].\n- **NashTech:** לכל פרויקט נדרשים קו בסיס, מדד הצלחה, בעלים ומסלול להרחבה [S2].\n- **LearningMate:** פיילוט ממוקד בשלב אחד במסע הסטודנט או בתהליך עבודה אחד [S3].\n- **EDUCAUSE:** כלים ליעילות ארגונית נמדדים במדדי יעילות, וכלים להוראה נמדדים בתוצאות למידה. הצלחה באחד אינה מעידה על הצלחה באחר [S4].\n- **Jisc:** הפיילוט של Jisc מדד איכות משוב, זמן החזרת משוב ועומס על הסגל [S5], אך לא פורסמו נתונים מספריים.",
+      "conclusions_md": "### המלצה להנהלה (הערכת הכותב)\nמומלץ לאשר פיילוט ממוקד ומבוקר של שני סמסטרים, ולא פריסה רחבה. הפיילוט יתבסס על שני מסלולים נפרדים, משום שכל אחד מהם נמדד אחרת [S4]:\n1. **חונך לימודי בקורסים נבחרים:** חונך שנותן רמזים ולא תשובות, ונבנה או מותאם בשיתוף המרצים. הגישה נובעת מהפער בין תוצאות מרילנד לבין הניסוי ב-19 אוניברסיטאות [S36][S38].\n2. **עוזר לסגל ולמינהל:** קבוצת משתמשים נבחרת, ולא רישוי גורף [S14].\n\nמומלץ להימנע בשלב זה משימוש ב-AI להערכה מסכמת, לקבלה או לפיקוח על מבחנים, ומהסתמכות על כלי זיהוי AI לצורכי משמעת [S21][S28].\n\n### מסגרת החלטה מעשית\n**קו בסיס:** ציוני הקורסים ושיעורי הנשירה בשנתיים הקודמות. בנוסף, יומן זמן של הצוות במשך 2–4 שבועות לפני ההפעלה, כדי שלא להסתמך על דיווח עצמי בדיעבד.\n\n**קבוצת השוואה:** הקצאה אקראית ברמת קבוצת הלימוד (section) או ברמת הסטודנט, כולל זרוע ללא AI [S1]. כדאי לשקול זרוע שלישית: כלי כללי לעומת כלי \"רמזים בלבד\".\n\n**מדדי KPI:**\n- **ציונים:** ציון בבחינה ללא AI (ההבדל בין הקבוצות ב-SD), עם ניתוח נפרד לסטודנטים דור ראשון. יעד מינימלי: ללא פגיעה מובהקת. יעד הרחבה: רווח חיובי.\n- **התמדה:** מעבר לסמסטר הבא והשלמת קורס. בפרק זמן קצר אין לצפות להשפעה, ולכן זהו מדד מעקב ולא תנאי להרחבה [S8]. כמדד ביניים, אפשר למדוד השלמה בזמן של משימות מנהליות [S8].\n- **זמן צוות:** שעות שנחסכו לפי יומן זמן, בניכוי זמן האימות. מדד משלים: שיעור השגיאות וההזיות שהתגלו [S15].\n- **מעורבות:** פעילות ב-LMS, כדי לזהות דחיקה של פעילויות למידה אחרות [S36].\n- **עלות:** עלות כוללת לסטודנט או למשתמש, כולל שילוב והדרכה [S31][S35].\n\n**שערי סיכון לפני ההפעלה:** הערכת פרטיות והגנת מידע [S26], מדיניות שימוש, סיווג לפי ה-AI Act ופיקוח אנושי [S23], בדיקה פדגוגית ואתית [S26], ובחינת התאמה לרגולציה המקומית.\n\n**קריטריוני עצירה:** ירידה מובהקת בציונים בקבוצה כלשהי, ובמיוחד אצל סטודנטים דור ראשון; אירוע פרטיות; או שיעור הזיות גבוה מסף שייקבע מראש.\n\n**קריטריוני הרחבה:** אין פגיעה בציונים ויש רווח בקורסי היעד; החיסכון בזמן שנמדד ביומן גבוה מעלויות היישום; והשערים הרגולטוריים מתוחזקים.",
+      "limitations_md": "### מגבלות הראיות\n- **מעט ניסויים מבוקרים, ותוצאות סותרות:** ניסוי WZB היה קצר (25 דקות). מחקר 19 האוניברסיטאות מוכר רק מסיכום משני של טיוטת מחקר [S38]. מחקר \"רמזים במקום תשובות\" נערך בתיכון.\n- **טענות ספקים:** נתוני ההתמדה של 4–14% [S12] וחלק מנתוני החיסכון [S16] מגיעים מספקים, ללא שיטת מדידה ידועה.\n- **דיווח עצמי:** נתוני זמן הצוות מבוססים ברובם על דיווח עצמי או על דיווחי המוסדות עצמם [S14][S18].\n- **נתוני עלות:** רובם מבלוגים של יועצים, ולא נמצאו נתוני עלות ישירים של EDUCAUSE מ-2024.\n- **רגולציה:** קיימת אי-ודאות לגבי מועד התחולה של ה-AI Act (2026 או 2027).\n- **פערי כיסוי:** הממצאים כמעט אינם עוסקים בהסתמכות-יתר של סטודנטים על AI. מסגרות ההחלטה אינן מציעות יעדי KPI מספריים להתמדה, ומסגרת APIM טרם נבדקה בשטח [S6].\n\n### מגבלות היקף\nהמחקר נערך בעיקר על מקורות באנגלית מארה\"ב ומאירופה. הוא אינו כולל רגולציה מקומית, ולא נבחר ספק.",
+      "assumptions": [
+        "תוכנית v2 אושרה על ידך: ראיות מדידות לחונכי AI בהשכלה גבוהה: ציונים והתמדה, פיילוטים באוניברסיטאות וחיסכון בזמן סגל וצוות מנהלי, עלויות ודרישות יישום באוניברסיטאות, סיכונים, אתיקה ורגולציה בהשכלה גבוהה, מסגרת החלטה ומדדי הצלחה לפיילוט.",
+        "המוסד טרם בחר ספק או כלי ספציפי, ולכן המחקר כולל כלים מסחריים ופתרונות פתוחים כאחד.",
+        "'סוכני AI' כולל גם צ'אטבוטים מבוססי מודלי שפה גדולים ולא רק סוכנים אוטונומיים במובן הצר.",
+        "ההנהלה מעוניינת בהמלצה מאוזנת ולא בעמדה מוקדמת בעד או נגד.",
+        "'השכלה גבוהה' כוללת אוניברסיטאות ומכללות אקדמיות, ברמות תואר ראשון ומתקדם.",
+        "למרות ההיקף הבינלאומי, ייתכן שתידרש בהמשך התאמה לרגולציה המקומית של המוסד (למשל בישראל).",
+        "לא נבחר ספק או כלי מסוים.",
+        "צ'אטבוטים מבוססי LLM נכללים בהגדרה של סוכני AI.",
+        "ייתכן שיידרש להתאים את הממצאים לרגולציה ולדיני הפרטיות המקומיים.",
+        "ההיקף הוא השכלה גבוהה בלבד, ומחקר התיכון מובא רק כראיה עקיפה לעיצוב הכלי.",
+        "המוסד מסוגל לבצע הקצאה אקראית ולאסוף נתוני LMS ומידע מנהלי."
+      ],
+      "information_gaps": [
+        "מה ההשפעה ארוכת הטווח של חונכי AI על נשירה בתואר מלא?",
+        "אילו מאפייני עיצוב מסבירים את הרווחים בניסוי ב-19 האוניברסיטאות?",
+        "מהו החיסכון בזמן צוות כאשר הוא נמדד באופן אובייקטיבי ולא בדיווח עצמי?",
+        "מהם נתוני עלות כוללת מאומתים ממוסדות שאינם ספקים?",
+        "מהם הסטטוס הסופי ומועד התחולה של הדחייה ב-Digital Omnibus?",
+        "מהם יעדי KPI מקובלים להתמדה בפיילוטים של AI?"
+      ],
+      "cited_source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S37",
+        "S38"
+      ],
+      "unknown_source_ids": [],
+      "removed_urls": [],
+      "language": "he"
+    }
+  ],
+  "decisions": [
+    {
+      "action": "ask_user",
+      "reason": "The request is broad; goal, audience and scope would change the searches.",
+      "at": "2026-12-09T10:42:02+00:00"
+    },
+    {
+      "action": "plan_research",
+      "reason": "Checkpoint A answered; creating the first plan.",
+      "at": "2026-12-09T10:42:27+00:00"
+    },
+    {
+      "action": "ask_user",
+      "reason": "Plan v1 created; need user approval before searching.",
+      "at": "2026-12-09T10:42:30+00:00"
+    },
+    {
+      "action": "plan_research",
+      "reason": "User requested scope change at checkpoint B; updating plan.",
+      "at": "2026-12-09T10:42:58+00:00"
+    },
+    {
+      "action": "ask_user",
+      "reason": "Plan v2 created; need approval before searching.",
+      "at": "2026-12-09T10:43:07+00:00"
+    },
+    {
+      "action": "approve_plan",
+      "reason": "plan v2 approved by the user",
+      "at": "2026-12-09T10:43:07+00:00"
+    },
+    {
+      "action": "search_web",
+      "reason": "Plan v2 approved, running its 6 queries.",
+      "at": "2026-12-09T10:43:22+00:00"
+    },
+    {
+      "action": "write_report",
+      "reason": "All 5 approved topics have ok results with real sources. Writing the report now.",
+      "at": "2026-12-09T10:44:48+00:00"
+    }
+  ],
+  "counters": {
+    "search_queries": 6,
+    "retries": 0,
+    "clarify_rounds": 3,
+    "manager_turns": 8,
+    "agent_runs": 3
+  },
+  "final_message": "הדוח מוכן. ההמלצה היא לאשר פיילוט ממוקד, מבוקר ומוגבל בזמן של סוכני AI בהשכלה גבוהה, ולא לפרוס אותם בכל המוסד.\n\nהממצאים העיקריים:\n- **ציונים:** הראיות סותרות. בניסוי מבוקר גדול באוניברסיטת מרילנד הציונים ירדו בעקבות השימוש בחונך AI, והירידה הייתה גדולה יותר אצל סטודנטים דור ראשון. ניסויים אחרים מצאו שיפור. נראה שהגורם המכריע הוא עיצוב הכלי, למשל אם הוא נותן רמזים במקום תשובות.\n- **התמדה:** לא מצאתי ראיה בלתי תלויה לכך שהכלים משפרים התמדה או מפחיתים נשירה. טענות הספקים לשיפור של 4–14% לא אומתו.\n- **זמן צוות:** פיילוטים באוניברסיטאות מדווחים על חיסכון של 1–3 שעות בשבוע לאיש סגל. רוב הנתונים מבוססים על דיווח עצמי או מגיעים מהספקים, ובדיקת התשובות השגויות של הכלי גוזלת חלק מהזמן שנחסך.\n- **עלויות:** לפי המקורות, עלות היישום (הכשרת סגל, חיבור למערכות המוסד, הגנת פרטיות) גבוהה מעלות הרישוי עצמו. רוב נתוני המחירים מגיעים מבלוגים של ספקים ויועצים, לא ממחקרים בדוקים.\n\nהדוח כולל גם את הסיכונים והרגולציה, ובהם חוק ה-AI של האיחוד האירופי (EU AI Act) והנחיות UNESCO. המקורות חלוקים לגבי מועד התחולה של הכללים על מערכות בסיכון גבוה (אוגוסט 2026 או דצמבר 2027). המקורות החדשים יותר מצביעים על 2027.\n\nבסוף הדוח יש מסגרת החלטה לפיילוט: קו בסיס, קבוצת השוואה, מדדי הצלחה לציונים, להתמדה ולזמן צוות, ותנאים להרחבה או לעצירה.\n\nהדוח מניח שעדיין לא נבחר ספק. הרגולציה בישראל לא נבדקה, ולפני ההחלטה כדאי לבדוק אותה בנפרד."
+}

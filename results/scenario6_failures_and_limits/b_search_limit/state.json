@@ -1,0 +1,246 @@
+{
+  "research_id": "res_dbb6ffe9",
+  "conversation_id": "conv_e360f3fa",
+  "status": "done",
+  "end_code": "report_ready",
+  "end_note": "The report is ready.\nCompleted: plan: v1 (approved) · searches: 3 run, 3 with results, 6 sources · clarification rounds: 1 · manager turns: 5, inner agent runs: 2 · report: v1 written",
+  "language": "en",
+  "created_at": "2026-12-09T10:46:07+00:00",
+  "original_request": "Compare three note-taking apps for university students: Notion, OneNote and Obsidian. Criteria: price, offline use and collaboration. Audience: first-year students. Data from 2024-2026.",
+  "updated_request": "Compare Notion, Microsoft OneNote and Obsidian as note-taking apps for first-year university students on three criteria: price (including student/education discounts and free tiers), offline use, and collaboration (sharing, real-time co-editing). Use data from 2024-2026.",
+  "clarifications": [
+    {
+      "question_id": "Q1",
+      "checkpoint": "B",
+      "questions": [
+        "Should the plan add or drop anything?"
+      ],
+      "answer": "(approve)",
+      "action": "approve",
+      "answered_at": "2026-12-09T10:46:24+00:00"
+    }
+  ],
+  "plans": [
+    {
+      "version": 1,
+      "created_at": "2026-12-09T10:46:21+00:00",
+      "approved": true,
+      "research_question": "How do Notion, Microsoft OneNote and Obsidian compare for first-year university students on price (including student/education discounts and free tiers), offline use, and collaboration (sharing and real-time co-editing), based on 2024-2026 information?",
+      "topics": [
+        "Price, free tiers and student/education discounts",
+        "Offline use",
+        "Collaboration: sharing and real-time co-editing",
+        "Student-focused comparisons and reviews"
+      ],
+      "searches": [
+        {
+          "reason": "Establish Notion's current plans, the free Education Plus offer for students with a .edu or university email, and any 2024-2026 pricing changes (e.g., AI add-on bundling).",
+          "query": "Notion pricing 2025 free plan Education Plus student plan university email",
+          "topic": "Price, free tiers and student/education discounts"
+        },
+        {
+          "reason": "Confirm OneNote is free and how Microsoft 365 Education (free for many students) and personal plans affect storage and features. Also confirm Obsidian's free personal use, the price of Sync and Publish, and any education discounts. All figures should be from 2024-2026.",
+          "query": "OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount",
+          "topic": "Price, free tiers and student/education discounts"
+        },
+        {
+          "reason": "Find out how Notion's offline mode works since its 2025 launch, what limits it has, and how OneNote syncs offline on Windows, Mac and mobile.",
+          "query": "Notion offline mode 2025 limitations vs OneNote offline sync",
+          "topic": "Offline use"
+        },
+        {
+          "reason": "Check Obsidian's local-first offline model, and get details on how Obsidian handles collaboration: shared vaults via Sync, the lack of native real-time co-editing, and plugins such as Relay or Multiplayer.",
+          "query": "Obsidian local-first offline shared vault collaboration real-time co-editing 2025",
+          "topic": "Offline use"
+        },
+        {
+          "reason": "Compare sharing permissions, real-time co-editing, comments and guest access in Notion and in OneNote shared notebooks, with a focus on student group projects.",
+          "query": "Notion vs OneNote real-time collaboration sharing comments group projects 2025",
+          "topic": "Collaboration: sharing and real-time co-editing"
+        },
+        {
+          "reason": "Find recent reviews or comparisons of all three apps written for university or college students, to put the findings in context for first-year students.",
+          "query": "Notion vs OneNote vs Obsidian for university students 2025 comparison",
+          "topic": "Student-focused comparisons and reviews"
+        }
+      ],
+      "assumptions": [
+        "Price comparisons use list prices in USD, noting regional variation where relevant.",
+        "University-provided Microsoft 365 Education licenses are assumed to be commonly but not universally available to students.",
+        "Collaboration focuses on native features. Third-party plugins for Obsidian are noted but flagged as unofficial.",
+        "Official vendor pages from 2024-2026 are treated as primary sources, with reviews used for practical context."
+      ],
+      "scope_note": "Only Notion, OneNote and Obsidian are covered, and only on price, offline use and collaboration for first-year university students using 2024-2026 data; other apps and other criteria (such as AI features, handwriting/stylus support, templates and privacy) are deliberately left out except where they directly affect price, offline use or collaboration."
+    }
+  ],
+  "approved_plan_version": 1,
+  "query_results": [
+    {
+      "query": "Notion pricing 2025 free plan Education Plus student plan university email",
+      "status": "ok",
+      "summary": "[MOCK] Simulated finding 1 for 'Notion pricing 2025 free plan Education Plus student plan university email'. [S1][MOCK] Simulated finding 2 for 'Notion pricing 2025 free plan Education Plus student plan university email'. [S2]",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": true
+    },
+    {
+      "query": "OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount",
+      "status": "ok",
+      "summary": "[MOCK] Simulated finding 1 for 'OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount'. [S3][MOCK] Simulated finding 2 for 'OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount'. [S4]",
+      "source_ids": [
+        "S3",
+        "S4"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": true
+    },
+    {
+      "query": "Notion offline mode 2025 limitations vs OneNote offline sync",
+      "status": "ok",
+      "summary": "[MOCK] Simulated finding 1 for 'Notion offline mode 2025 limitations vs OneNote offline sync'. [S5][MOCK] Simulated finding 2 for 'Notion offline mode 2025 limitations vs OneNote offline sync'. [S6]",
+      "source_ids": [
+        "S5",
+        "S6"
+      ],
+      "attempts": 1,
+      "error": null,
+      "mock": true
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "[MOCK] Source 1 for Notion pricing 2025 free plan Education Plus student plan university email",
+      "url": "https://mock.invalid/notion-pricing-2025-free-plan-education-/1",
+      "query": "Notion pricing 2025 free plan Education Plus student plan university email",
+      "mock": true
+    },
+    {
+      "source_id": "S2",
+      "title": "[MOCK] Source 2 for Notion pricing 2025 free plan Education Plus student plan university email",
+      "url": "https://mock.invalid/notion-pricing-2025-free-plan-education-/2",
+      "query": "Notion pricing 2025 free plan Education Plus student plan university email",
+      "mock": true
+    },
+    {
+      "source_id": "S3",
+      "title": "[MOCK] Source 1 for OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount",
+      "url": "https://mock.invalid/onenote-free-microsoft-365-education-stu/1",
+      "query": "OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount",
+      "mock": true
+    },
+    {
+      "source_id": "S4",
+      "title": "[MOCK] Source 2 for OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount",
+      "url": "https://mock.invalid/onenote-free-microsoft-365-education-stu/2",
+      "query": "OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount",
+      "mock": true
+    },
+    {
+      "source_id": "S5",
+      "title": "[MOCK] Source 1 for Notion offline mode 2025 limitations vs OneNote offline sync",
+      "url": "https://mock.invalid/notion-offline-mode-2025-limitations-vs-/1",
+      "query": "Notion offline mode 2025 limitations vs OneNote offline sync",
+      "mock": true
+    },
+    {
+      "source_id": "S6",
+      "title": "[MOCK] Source 2 for Notion offline mode 2025 limitations vs OneNote offline sync",
+      "url": "https://mock.invalid/notion-offline-mode-2025-limitations-vs-/2",
+      "query": "Notion offline mode 2025 limitations vs OneNote offline sync",
+      "mock": true
+    }
+  ],
+  "pending": null,
+  "reports": [
+    {
+      "short_summary": "The research was meant to compare Notion, Microsoft OneNote and Obsidian for first-year students on price, offline use and collaboration. All six retrieved sources were simulated (mock) results with no real content, and the search limit was reached before the Obsidian offline/collaboration, Notion vs OneNote collaboration and student-review queries could run. No price, offline or collaboration claim can be verified from this research, so every cell in the comparison table is marked unverified and readers should check the official vendor pages.",
+      "markdown_report": "# How do Notion, Microsoft OneNote and Obsidian compare for first-year university students on price (including student/education discounts and free tiers), offline use, and collaboration (sharing and real-time co-editing), based on 2024-2026 information?\n\n## Summary\nThe research was meant to compare Notion, Microsoft OneNote and Obsidian for first-year students on price, offline use and collaboration. All six retrieved sources were simulated (mock) results with no real content, and the search limit was reached before the Obsidian offline/collaboration, Notion vs OneNote collaboration and student-review queries could run. No price, offline or collaboration claim can be verified from this research, so every cell in the comparison table is marked unverified and readers should check the official vendor pages.\n\n## Findings\n### What the research actually returned\n\nThree search queries ran. Each returned two sources, and every source is labelled as a **simulated (mock) result**. None of them contains real product information such as prices, plan names, feature limits or dates.\n\n- **Notion pricing (free plan, education/student plans, university email):** two mock sources were returned [S1][S2]. Their text only repeats the search query. It gives no plan names, prices or eligibility rules.\n- **OneNote through Microsoft 365 Education, and Obsidian Sync pricing or education discounts:** two mock sources were returned [S3][S4]. They also only repeat the query. They give no confirmed prices or discount terms.\n- **Notion offline mode limits compared with OneNote offline sync:** two mock sources were returned [S5][S6]. Again, there is no real description of how offline use works in either app.\n\nThese queries were planned but **never ran**, because the search limit was reached:\n\n- Obsidian offline use and collaboration\n- Notion vs OneNote collaboration (sharing and real-time co-editing)\n- Student-focused reviews\n\n### Comparison table (evidence status)\n\nAll prices would be in USD and may differ by region. Because no real data was retrieved, **no figures are shown**.\n\n| Criterion | Notion | Microsoft OneNote | Obsidian |\n|---|---|---|---|\n| Free tier | Unverified: query ran, mock result only [S1][S2] | Unverified: query ran, mock result only [S3][S4] | Unverified: query ran, mock result only [S3][S4] |\n| Student / education discount | Unverified: mock result only [S1][S2] | Unverified: often included in university Microsoft 365 Education (user assumption, not sourced) [S3][S4] | Unverified: mock result only [S3][S4] |\n| Paid add-ons (e.g., sync) | Unverified [S1][S2] | Unverified [S3][S4] | Unverified: Obsidian Sync price not confirmed [S3][S4] |\n| Offline use | Unverified: mock result only [S5][S6] | Unverified: mock result only [S5][S6] | **No evidence:** query never ran |\n| Sharing | **No evidence:** query never ran | **No evidence:** query never ran | **No evidence:** query never ran (plugins would be unofficial) |\n| Real-time co-editing | **No evidence:** query never ran | **No evidence:** query never ran | **No evidence:** query never ran (plugins would be unofficial) |\n\n\"Unverified\" means a source on the topic was retrieved but it was a mock and contains no usable facts. \"No evidence\" means no search on that topic was performed.\n\n## Conclusions\n### What this means for a first-year student\n\nThis research **cannot answer the question with confidence**. All retrieved material was mock data [S1]–[S6]. Collaboration and Obsidian offline use were not searched at all. Any recommendation on which app is cheapest, works best offline or is best for group work would be a guess, so this report does not make one.\n\n### A practical way to decide (my assessment, not sourced)\n\n1. **Check what your university already gives you.** Many universities provide Microsoft 365 Education accounts, and OneNote is part of Microsoft 365. Log in with your university email at Microsoft's site to see whether you have it. Do not assume you do, because not every university provides it.\n2. **Check Notion's official pricing page with your university email.** Find out whether a student or education plan applies to you and what the free plan includes. Plans and eligibility can change.\n3. **Check Obsidian's official pricing page.** The app and any paid add-ons, such as Sync, may be priced separately. Look for any education discount.\n4. **Test offline use yourself.** Turn off Wi-Fi, then open, edit and create notes in each app. Reconnect and check that the changes sync correctly. This quick test tells you more than any comparison article.\n5. **Test collaboration with a classmate.** Share a page or notebook and try editing at the same time. For Obsidian, any co-editing through community plugins is **unofficial** and may be less reliable.\n6. **Note your region.** Prices shown in USD may differ in your country, including taxes and local currency.\n\n### Bottom line\n\nTreat the comparison table as a **checklist of things to verify**, not as an answer. A follow-up research round with real (non-mock) sources is needed before drawing comparative conclusions.\n\n## Limitations\n### Evidence limits\n\n- **All sources are simulated (mock) results.** [S1]–[S6] contain no real vendor, review or news content. No price, plan, discount or feature claim could be confirmed.\n- **The search limit was reached early.** Queries on Obsidian offline use and collaboration, Notion vs OneNote collaboration, and student-focused reviews never ran. The collaboration criterion has **no** evidence for any app, and Obsidian's offline behaviour has **no** evidence.\n- **The date range (2024–2026) cannot be confirmed.** The mock sources have no publication dates.\n- **No regional pricing data.** USD figures were requested, but none were retrieved, and regional variation could not be described.\n\n### Scope limits\n\n- The research covered only three apps and three criteria. It did not cover ease of use, handwriting/stylus support, storage limits, privacy or AI features.\n- Obsidian plugins are treated as unofficial and were not assessed.\n- Whether a given university provides Microsoft 365 Education varies. This report treats that as an assumption, not a sourced fact.\n\nReaders should check all figures and features on the official Notion, Microsoft and Obsidian websites before deciding.\n\n- The search ran in MOCK mode: the sources are labelled placeholders, not real web pages.\n\n## Assumptions\n- Plan v1 approved by you: Price, free tiers and student/education discounts, Offline use, Collaboration: sharing and real-time co-editing, Student-focused comparisons and reviews.\n- Price comparisons use list prices in USD, noting regional variation where relevant.\n- University-provided Microsoft 365 Education licenses are assumed to be commonly but not universally available to students.\n- Collaboration focuses on native features. Third-party plugins for Obsidian are noted but flagged as unofficial.\n- Official vendor pages from 2024-2026 are treated as primary sources, with reviews used for practical context.\n- Microsoft 365 Education (which includes OneNote) is often, but not always, provided free by universities to students.\n- Obsidian community plugins are unofficial and are not counted as built-in features.\n- Prices, if found, would be reported in USD and may vary by region and tax.\n- Only information dated 2024-2026 would be relevant; the mock sources could not be dated.\n- The reader is a first-year university student with a university email address.\n\n## Information gaps\n- What Notion's free plan includes in 2024-2026, and whether a student/education plan is available with a university email.\n- Whether OneNote is fully free for students outside a university Microsoft 365 Education licence.\n- The current price of Obsidian Sync and any other paid add-ons, and whether an education discount exists.\n- How Notion's offline mode works and what its limits are.\n- How OneNote's offline editing and later sync behave.\n- How Obsidian works offline (no search was run).\n- Sharing and real-time co-editing capabilities of all three apps (no search was run).\n- What student-focused reviews from 2024-2026 say about these apps (no search was run).\n- How prices differ by region.\n\n## Sources\n- **[S1]** [[MOCK] Source 1 for Notion pricing 2025 free plan Education Plus student plan university email](https://mock.invalid/notion-pricing-2025-free-plan-education-/1) — MOCK — query: \"Notion pricing 2025 free plan Education Plus student plan university email\"\n- **[S2]** [[MOCK] Source 2 for Notion pricing 2025 free plan Education Plus student plan university email](https://mock.invalid/notion-pricing-2025-free-plan-education-/2) — MOCK — query: \"Notion pricing 2025 free plan Education Plus student plan university email\"\n- **[S3]** [[MOCK] Source 1 for OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount](https://mock.invalid/onenote-free-microsoft-365-education-stu/1) — MOCK — query: \"OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount\"\n- **[S4]** [[MOCK] Source 2 for OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount](https://mock.invalid/onenote-free-microsoft-365-education-stu/2) — MOCK — query: \"OneNote free Microsoft 365 Education students 2025 vs Obsidian Sync price education discount\"\n- **[S5]** [[MOCK] Source 1 for Notion offline mode 2025 limitations vs OneNote offline sync](https://mock.invalid/notion-offline-mode-2025-limitations-vs-/1) — MOCK — query: \"Notion offline mode 2025 limitations vs OneNote offline sync\"\n- **[S6]** [[MOCK] Source 2 for Notion offline mode 2025 limitations vs OneNote offline sync](https://mock.invalid/notion-offline-mode-2025-limitations-vs-/2) — MOCK — query: \"Notion offline mode 2025 limitations vs OneNote offline sync\"\n\n## Follow-up questions\n- Re-run the pricing queries for Notion, OneNote/Microsoft 365 and Obsidian against official vendor pages, with real (non-mock) sources dated 2024-2026.\n- How does real-time co-editing compare between Notion and OneNote for group assignments?\n- What are Obsidian's official options for offline use and for sharing notes with classmates?\n- Which student-focused reviews from 2024-2026 compare these apps for note-taking in lectures?\n- How do these apps compare on handwriting and tablet/stylus support for students?\n- How do prices and student discounts vary by country (e.g., UK, EU, India) compared with USD prices?",
+      "follow_up_questions": [
+        "Re-run the pricing queries for Notion, OneNote/Microsoft 365 and Obsidian against official vendor pages, with real (non-mock) sources dated 2024-2026.",
+        "How does real-time co-editing compare between Notion and OneNote for group assignments?",
+        "What are Obsidian's official options for offline use and for sharing notes with classmates?",
+        "Which student-focused reviews from 2024-2026 compare these apps for note-taking in lectures?",
+        "How do these apps compare on handwriting and tablet/stylus support for students?",
+        "How do prices and student discounts vary by country (e.g., UK, EU, India) compared with USD prices?"
+      ],
+      "findings_md": "### What the research actually returned\n\nThree search queries ran. Each returned two sources, and every source is labelled as a **simulated (mock) result**. None of them contains real product information such as prices, plan names, feature limits or dates.\n\n- **Notion pricing (free plan, education/student plans, university email):** two mock sources were returned [S1][S2]. Their text only repeats the search query. It gives no plan names, prices or eligibility rules.\n- **OneNote through Microsoft 365 Education, and Obsidian Sync pricing or education discounts:** two mock sources were returned [S3][S4]. They also only repeat the query. They give no confirmed prices or discount terms.\n- **Notion offline mode limits compared with OneNote offline sync:** two mock sources were returned [S5][S6]. Again, there is no real description of how offline use works in either app.\n\nThese queries were planned but **never ran**, because the search limit was reached:\n\n- Obsidian offline use and collaboration\n- Notion vs OneNote collaboration (sharing and real-time co-editing)\n- Student-focused reviews\n\n### Comparison table (evidence status)\n\nAll prices would be in USD and may differ by region. Because no real data was retrieved, **no figures are shown**.\n\n| Criterion | Notion | Microsoft OneNote | Obsidian |\n|---|---|---|---|\n| Free tier | Unverified: query ran, mock result only [S1][S2] | Unverified: query ran, mock result only [S3][S4] | Unverified: query ran, mock result only [S3][S4] |\n| Student / education discount | Unverified: mock result only [S1][S2] | Unverified: often included in university Microsoft 365 Education (user assumption, not sourced) [S3][S4] | Unverified: mock result only [S3][S4] |\n| Paid add-ons (e.g., sync) | Unverified [S1][S2] | Unverified [S3][S4] | Unverified: Obsidian Sync price not confirmed [S3][S4] |\n| Offline use | Unverified: mock result only [S5][S6] | Unverified: mock result only [S5][S6] | **No evidence:** query never ran |\n| Sharing | **No evidence:** query never ran | **No evidence:** query never ran | **No evidence:** query never ran (plugins would be unofficial) |\n| Real-time co-editing | **No evidence:** query never ran | **No evidence:** query never ran | **No evidence:** query never ran (plugins would be unofficial) |\n\n\"Unverified\" means a source on the topic was retrieved but it was a mock and contains no usable facts. \"No evidence\" means no search on that topic was performed.",
+      "conclusions_md": "### What this means for a first-year student\n\nThis research **cannot answer the question with confidence**. All retrieved material was mock data [S1]–[S6]. Collaboration and Obsidian offline use were not searched at all. Any recommendation on which app is cheapest, works best offline or is best for group work would be a guess, so this report does not make one.\n\n### A practical way to decide (my assessment, not sourced)\n\n1. **Check what your university already gives you.** Many universities provide Microsoft 365 Education accounts, and OneNote is part of Microsoft 365. Log in with your university email at Microsoft's site to see whether you have it. Do not assume you do, because not every university provides it.\n2. **Check Notion's official pricing page with your university email.** Find out whether a student or education plan applies to you and what the free plan includes. Plans and eligibility can change.\n3. **Check Obsidian's official pricing page.** The app and any paid add-ons, such as Sync, may be priced separately. Look for any education discount.\n4. **Test offline use yourself.** Turn off Wi-Fi, then open, edit and create notes in each app. Reconnect and check that the changes sync correctly. This quick test tells you more than any comparison article.\n5. **Test collaboration with a classmate.** Share a page or notebook and try editing at the same time. For Obsidian, any co-editing through community plugins is **unofficial** and may be less reliable.\n6. **Note your region.** Prices shown in USD may differ in your country, including taxes and local currency.\n\n### Bottom line\n\nTreat the comparison table as a **checklist of things to verify**, not as an answer. A follow-up research round with real (non-mock) sources is needed before drawing comparative conclusions.",
+      "limitations_md": "### Evidence limits\n\n- **All sources are simulated (mock) results.** [S1]–[S6] contain no real vendor, review or news content. No price, plan, discount or feature claim could be confirmed.\n- **The search limit was reached early.** Queries on Obsidian offline use and collaboration, Notion vs OneNote collaboration, and student-focused reviews never ran. The collaboration criterion has **no** evidence for any app, and Obsidian's offline behaviour has **no** evidence.\n- **The date range (2024–2026) cannot be confirmed.** The mock sources have no publication dates.\n- **No regional pricing data.** USD figures were requested, but none were retrieved, and regional variation could not be described.\n\n### Scope limits\n\n- The research covered only three apps and three criteria. It did not cover ease of use, handwriting/stylus support, storage limits, privacy or AI features.\n- Obsidian plugins are treated as unofficial and were not assessed.\n- Whether a given university provides Microsoft 365 Education varies. This report treats that as an assumption, not a sourced fact.\n\nReaders should check all figures and features on the official Notion, Microsoft and Obsidian websites before deciding.\n\n- The search ran in MOCK mode: the sources are labelled placeholders, not real web pages.",
+      "assumptions": [
+        "Plan v1 approved by you: Price, free tiers and student/education discounts, Offline use, Collaboration: sharing and real-time co-editing, Student-focused comparisons and reviews.",
+        "Price comparisons use list prices in USD, noting regional variation where relevant.",
+        "University-provided Microsoft 365 Education licenses are assumed to be commonly but not universally available to students.",
+        "Collaboration focuses on native features. Third-party plugins for Obsidian are noted but flagged as unofficial.",
+        "Official vendor pages from 2024-2026 are treated as primary sources, with reviews used for practical context.",
+        "Microsoft 365 Education (which includes OneNote) is often, but not always, provided free by universities to students.",
+        "Obsidian community plugins are unofficial and are not counted as built-in features.",
+        "Prices, if found, would be reported in USD and may vary by region and tax.",
+        "Only information dated 2024-2026 would be relevant; the mock sources could not be dated.",
+        "The reader is a first-year university student with a university email address."
+      ],
+      "information_gaps": [
+        "What Notion's free plan includes in 2024-2026, and whether a student/education plan is available with a university email.",
+        "Whether OneNote is fully free for students outside a university Microsoft 365 Education licence.",
+        "The current price of Obsidian Sync and any other paid add-ons, and whether an education discount exists.",
+        "How Notion's offline mode works and what its limits are.",
+        "How OneNote's offline editing and later sync behave.",
+        "How Obsidian works offline (no search was run).",
+        "Sharing and real-time co-editing capabilities of all three apps (no search was run).",
+        "What student-focused reviews from 2024-2026 say about these apps (no search was run).",
+        "How prices differ by region."
+      ],
+      "cited_source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "unknown_source_ids": [],
+      "removed_urls": [],
+      "language": "en"
+    }
+  ],
+  "decisions": [
+    {
+      "action": "plan_research",
+      "reason": "Request is specific (apps, criteria, audience, time range given), planning directly.",
+      "at": "2026-12-09T10:46:21+00:00"
+    },
+    {
+      "action": "ask_user",
+      "reason": "Plan v1 created, needs user approval before searching.",
+      "at": "2026-12-09T10:46:24+00:00"
+    },
+    {
+      "action": "approve_plan",
+      "reason": "plan v1 approved by the user",
+      "at": "2026-12-09T10:46:24+00:00"
+    },
+    {
+      "action": "search_web",
+      "reason": "Plan v1 approved, running its 6 queries. Only 3 searches left; ran the first 3.",
+      "at": "2026-12-09T10:46:27+00:00"
+    },
+    {
+      "action": "write_report",
+      "reason": "Search limit reached after 3 of 6 queries, writing from existing findings and flagging gaps.",
+      "at": "2026-12-09T10:47:03+00:00"
+    }
+  ],
+  "counters": {
+    "search_queries": 3,
+    "retries": 0,
+    "clarify_rounds": 1,
+    "manager_turns": 5,
+    "agent_runs": 2
+  },
+  "final_message": "The report is ready, but it doesn't give you a usable comparison yet. All six sources the search returned were placeholder results with no real content. The search limit was also reached after only 3 of the 6 planned queries. The ones that never ran covered Obsidian's offline use and collaboration, Notion vs OneNote collaboration, and student reviews. Because of this, every cell in the price, offline and collaboration table is marked unverified.\n\nPlease check prices and features on the official Notion, Microsoft and Obsidian pages before relying on anything in the report. I can redo the research if more searches become available."
+}

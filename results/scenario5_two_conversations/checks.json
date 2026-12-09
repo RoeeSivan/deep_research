@@ -1,0 +1,47 @@
+{
+  "A_status_while_B_ran": "waiting",
+  "A_question_kept": true,
+  "A_counters_unchanged_while_B_ran": true,
+  "A_sources_while_B_ran": 0,
+  "B_status_when_A_resumed": "done",
+  "second_click_while_running": "busy",
+  "late_duplicate_click": "wrong_question",
+  "answers_recorded_for_the_question": 1,
+  "A_final_status": "done",
+  "A_path": [
+    "ask_user(A)",
+    "plan_research",
+    "ask_user(B)",
+    "approve_plan",
+    "search_web",
+    "write_report"
+  ],
+  "B_path": [
+    "ask_user(A)",
+    "plan_research",
+    "ask_user(B)",
+    "approve_plan",
+    "search_web",
+    "write_report"
+  ],
+  "A_language": "en",
+  "B_language": "he",
+  "sources_A": 12,
+  "sources_B": 12,
+  "shared_sources": 0,
+  "A_search_queries_contain_B_topic": false,
+  "A_counters": {
+    "search_queries": 6,
+    "retries": 0,
+    "clarify_rounds": 2,
+    "manager_turns": 6,
+    "agent_runs": 2
+  },
+  "B_counters": {
+    "search_queries": 6,
+    "retries": 0,
+    "clarify_rounds": 2,
+    "manager_turns": 6,
+    "agent_runs": 2
+  }
+}

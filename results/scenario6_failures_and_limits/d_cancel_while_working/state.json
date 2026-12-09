@@ -1,0 +1,27 @@
+{
+  "research_id": "res_4157214b",
+  "conversation_id": "conv_a990620f",
+  "status": "cancelled",
+  "end_code": "cancelled",
+  "end_note": "Cancelled by the user while the research was working.\nCompleted: plan: none · searches: 0 run, 0 with results, 0 sources · clarification rounds: 0 · manager turns: 1, inner agent runs: 0 · report: not written\nMissing: no research plan · the final report",
+  "language": "en",
+  "created_at": "2026-12-09T10:47:09+00:00",
+  "original_request": "Compare three note-taking apps for university students: Notion, OneNote and Obsidian. Criteria: price, offline use and collaboration. Audience: first-year students. Data from 2024-2026.",
+  "updated_request": "Compare three note-taking apps for university students: Notion, OneNote and Obsidian. Criteria: price, offline use and collaboration. Audience: first-year students. Data from 2024-2026.",
+  "clarifications": [],
+  "plans": [],
+  "approved_plan_version": null,
+  "query_results": [],
+  "sources": [],
+  "pending": null,
+  "reports": [],
+  "decisions": [],
+  "counters": {
+    "search_queries": 0,
+    "retries": 0,
+    "clarify_rounds": 0,
+    "manager_turns": 1,
+    "agent_runs": 0
+  },
+  "final_message": ""
+}
