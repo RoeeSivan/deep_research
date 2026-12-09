@@ -1,6 +1,7 @@
 """Build the submission PDFs from Markdown (report/REPORT.md and the evidence in results/).
 
-    python3 scripts/build_report.py
+    python3 scripts/build_report.py                      # report/*.pdf (in the public repo, no student id)
+    python3 scripts/build_report.py --student-id 123     # submission/*.pdf (git-ignored), id in the byline
 
 Needs `markdown` and `playwright` with Google Chrome (not project dependencies: this is a document tool).
 Outputs:
@@ -11,6 +12,7 @@ Outputs:
 
 from __future__ import annotations
 
+import argparse
 import re
 from pathlib import Path
 
@@ -96,8 +98,18 @@ def render(html: str, out: Path) -> int:
 
 
 def main() -> None:
-    explanation = md(read(REPORT / "REPORT.md"))
-    print("REPORT.pdf pages:", render(page(explanation), REPORT / "REPORT.pdf"))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--student-id", default="", help="add the id to the byline and write to submission/")
+    args = ap.parse_args()
+    out = REPORT
+    source = read(REPORT / "REPORT.md")
+    if args.student_id:  # the copies that are handed in; kept out of the public repository
+        out = ROOT / "submission"
+        out.mkdir(exist_ok=True)
+        assert "מגיש: רועי סיון" in source
+        source = source.replace("מגיש: רועי סיון", f"מגיש: רועי סיון, ת\"ז {args.student_id} (הגשה ביחיד)")
+    explanation = md(source)
+    print("REPORT.pdf pages:", render(page(explanation), out / "REPORT.pdf"))
 
     runs = [("run1_vague_request", "הרצה מלאה 1: בקשה כללית (תרחישים 1 ו-2), חיפוש אמיתי"),
             ("run2_detailed_request", "הרצה מלאה 2: בקשה מפורטת (תרחיש 4), חיפוש אמיתי"),
@@ -149,7 +161,7 @@ uv run python app.py                        # the UI, real web search
 uv run python scripts/run_scenarios.py      # acceptance scenarios + both full runs
 ```
 """)]
-    print("SUBMISSION.pdf pages:", render(page("\n".join(parts)), REPORT / "SUBMISSION.pdf"))
+    print("SUBMISSION.pdf pages:", render(page("\n".join(parts)), out / "SUBMISSION.pdf"))
 
 
 if __name__ == "__main__":

@@ -43,3 +43,6 @@ runs/
 
 # demo video (submitted separately, too large for the repo)
 video/
+
+# hand-in copies with the student id
+submission/
