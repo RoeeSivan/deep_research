@@ -2,8 +2,6 @@
 
 import json
 
-from agents.agent import StopAtTools
-
 from deep_research.manager import build_manager, run_segment
 from deep_research.schemas import (
     ClarificationRequest,
@@ -15,19 +13,21 @@ from deep_research.schemas import (
     WriteResult,
     validate_tool_output,
 )
+from deep_research.conversation import submit_answer
 from deep_research.state import ResearchSession
 from deep_research.tools import (
     ask_user_impl,
+    pause_on_pending_question,
     plan_research_impl,
     search_web_impl,
     write_report_impl,
 )
 
-from fakes import ScriptedModel, make_context, message, sample_draft, sample_plan, fake_settings, tool_call
+from fakes import ScriptedModel, approved, fake_settings, make_context, message, sample_draft, sample_plan, tool_call
 
 
 def qs(n: int) -> list[SearchRequest]:
-    return [SearchRequest(query=f"query {i}", reason="r") for i in range(1, n + 1)]
+    return [SearchRequest(query=f"query {i}", reason="r", topic="teaching") for i in range(1, n + 1)]
 
 
 QUESTION = {"text": "Schools or universities?", "options": ["Schools", "Universities"]}
@@ -59,7 +59,7 @@ async def test_plan_is_trimmed_to_the_batch_limit():
 
 
 async def test_search_web_returns_contract_and_counts_queries():
-    ctx = make_context(ResearchSession("r"))
+    ctx = make_context(approved(ResearchSession("r")))
     out = validate_tool_output(await search_web_impl(ctx, "run plan", qs(3)), SearchBatchResult)
     assert [r.status for r in out.results] == ["ok"] * 3
     assert len(out.new_sources) == 6 and out.searches_used == 3 and out.searches_remaining == 12
@@ -67,13 +67,13 @@ async def test_search_web_returns_contract_and_counts_queries():
 
 
 async def test_search_web_rejects_an_oversized_batch():
-    ctx = make_context(ResearchSession("r"))
+    ctx = make_context(approved(ResearchSession("r")))
     out = validate_tool_output(await search_web_impl(ctx, "r", qs(7)), ToolError)
     assert out.error == "batch_too_large" and ctx.session.counters.search_queries == 0
 
 
 async def test_search_budget_is_enforced():
-    ctx = make_context(ResearchSession("r"), max_search_queries=4)
+    ctx = make_context(approved(ResearchSession("r")), max_search_queries=4)
     first = validate_tool_output(await search_web_impl(ctx, "r", qs(3)), SearchBatchResult)
     partial = validate_tool_output(await search_web_impl(ctx, "r", qs(3)), SearchBatchResult)
     assert len(first.results) == 3 and len(partial.results) == 1 and partial.searches_remaining == 0
@@ -85,12 +85,12 @@ async def test_search_budget_is_enforced():
 
 
 async def test_write_report_needs_findings():
-    ctx = make_context(ResearchSession("r"))
+    ctx = make_context(approved(ResearchSession("r")))
     assert validate_tool_output(await write_report_impl(ctx, "r", "q", ""), ToolError).error == "no_findings"
 
 
 async def test_report_cites_only_registry_sources_and_flags_unknown_ids():
-    ctx = make_context(ResearchSession("r"), writer_steps=[message(sample_draft(["S1", "S2", "S99"]).model_dump_json())])
+    ctx = make_context(approved(ResearchSession("r")), writer_steps=[message(sample_draft(["S1", "S2", "S99"]).model_dump_json())])
     await search_web_impl(ctx, "r", qs(1))  # registers S1, S2
     out = validate_tool_output(await write_report_impl(ctx, "write", "Question?", "focus"), WriteResult)
     report = ctx.session.report
@@ -100,7 +100,7 @@ async def test_report_cites_only_registry_sources_and_flags_unknown_ids():
 
 
 async def test_hebrew_question_gets_hebrew_headings():
-    ctx = make_context(ResearchSession("r"), writer_steps=[message(sample_draft(["S1"]).model_dump_json())])
+    ctx = make_context(approved(ResearchSession("r")), writer_steps=[message(sample_draft(["S1"]).model_dump_json())])
     await search_web_impl(ctx, "r", qs(1))
     await write_report_impl(ctx, "write", "סוכני AI בהשכלה גבוהה", "")
     assert "## ממצאים" in ctx.session.report.markdown_report
@@ -126,7 +126,7 @@ async def test_ask_user_creates_a_pending_question_and_waits():
 def test_manager_has_the_four_tools_and_stops_at_ask_user():
     m = build_manager(fake_settings(), model=ScriptedModel([]))
     assert {t.name for t in m.tools} == {"plan_research", "search_web", "write_report", "ask_user"}
-    assert m.tool_use_behavior == StopAtTools(stop_at_tool_names=["ask_user"])
+    assert m.tool_use_behavior is pause_on_pending_question
     assert m.model_settings.parallel_tool_calls is False
 
 
@@ -141,8 +141,12 @@ async def test_manager_chooses_tools_pauses_at_ask_user_and_resumes_the_same_his
         # --- resume after the answer
         tool_call("plan_research", rationale="answer received", request="AI agents in universities",
                   clarifications=["universities"], constraints=[], change_request=""),
+        tool_call("ask_user", rationale="plan v1 needs approval",
+                  request={"checkpoint": "B", "context": "Plan v1", "questions": [{"text": "Approve?", "options": []}]}),
+        # --- resume after the approval
         tool_call("search_web", rationale="run plan",
-                  queries=[{"query": "q1", "reason": "r"}, {"query": "q2", "reason": "r"}]),
+                  queries=[{"query": "q1", "reason": "r", "topic": "teaching"},
+                           {"query": "q2", "reason": "r", "topic": "assessment"}]),
         tool_call("write_report", rationale="topics covered", research_question="AI agents in universities",
                   guidance="universities"),
         message("The report is ready."),
@@ -155,12 +159,17 @@ async def test_manager_chooses_tools_pauses_at_ask_user_and_resumes_the_same_his
     assert session.counters.manager_turns == 1 and session.counters.search_queries == 0  # nothing ran past the pause
     history_len = len(session.history)
 
-    second = await run_segment(manager, ctx, "[Answer to Q1 / checkpoint A] Universities")
-    assert second.final_output == "The report is ready."
-    assert session.status == "done" and session.report is not None
-    assert [d.action for d in session.decisions] == ["ask_user", "plan_research", "search_web", "write_report"]
-    assert session.counters.manager_turns == 5 and session.counters.search_queries == 2  # accumulated
+    second = await run_segment(manager, ctx, submit_answer(session, "Q1", "answer", "Universities"))
+    assert session.status == "waiting" and session.pending.question_id == "Q2"
     # the resumed run saw the earlier conversation (same manager history), plus the answer
     resumed_input = model.inputs[1]
     assert len(resumed_input) == history_len + 1
     assert json.dumps(resumed_input[-1]).find("Universities") > 0
+
+    third = await run_segment(manager, ctx, submit_answer(session, "Q2", "approve"))
+    assert third.final_output == "The report is ready."
+    assert session.status == "done" and session.report is not None
+    assert [d.action for d in session.decisions] == [
+        "ask_user", "plan_research", "ask_user", "approve_plan", "search_web", "write_report"]
+    assert session.counters.manager_turns == 6 and session.counters.search_queries == 2  # accumulated
+    assert session.counters.clarify_rounds == 2

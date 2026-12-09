@@ -19,7 +19,7 @@ from fakes import sample_plan
 
 
 def q(text: str) -> SearchRequest:
-    return SearchRequest(query=text, reason="test")
+    return SearchRequest(query=text, reason="test", topic="teaching")
 
 
 # ---------------------------------------------------------------- contracts

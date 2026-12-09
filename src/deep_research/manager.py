@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Any
 
 from agents import Agent, ModelSettings, RunContextWrapper, RunHooks, Runner, set_tracing_disabled
-from agents.agent import StopAtTools
 from agents.items import ModelResponse
 from agents.result import RunResult
 
@@ -13,7 +12,7 @@ from .config import Settings, load_settings, read_prompt
 from .lab_agents import build_planner, build_writer, litellm
 from .logbook import Logbook
 from .state import ResearchSession
-from .tools import MANAGER_TOOLS, STOP_TOOLS, ManagerContext, Services
+from .tools import MANAGER_TOOLS, ManagerContext, Services, pause_on_pending_question
 from .web_search import SearchBackend, make_backend
 
 # Traces would be exported to OpenAI, which needs an OpenAI key; our JSONL logbook replaces them.
@@ -29,8 +28,8 @@ def build_manager(settings: Settings, model: Any = None) -> Agent[ManagerContext
         instructions=read_prompt("manager.md"),
         model=model or litellm(settings.manager_model),
         tools=MANAGER_TOOLS,
-        # ask_user ends the run: control returns to the caller (UI / CLI) until the user answers.
-        tool_use_behavior=StopAtTools(stop_at_tool_names=STOP_TOOLS),
+        # An open ask_user question ends the run: control returns to the UI / CLI until the user answers.
+        tool_use_behavior=pause_on_pending_question,
         model_settings=ModelSettings(parallel_tool_calls=False, max_tokens=8000),
     )
 

@@ -53,11 +53,15 @@ class ScriptedModel(Model):
         raise NotImplementedError
 
 
+TOPICS = ["teaching", "assessment"]
+
+
 def sample_plan(n: int = 3) -> WebSearchPlan:
     return WebSearchPlan(
         research_question="AI agents in higher education: measurable outcomes",
-        topics=["teaching", "assessment"],
-        searches=[WebSearchItem(reason=f"reason {i}", query=f"query {i}") for i in range(1, n + 1)],
+        topics=list(TOPICS),
+        searches=[WebSearchItem(reason=f"reason {i}", query=f"query {i}", topic=TOPICS[i % 2])
+                  for i in range(1, n + 1)],
         assumptions=[],
         scope_note="Higher education only.",
     )
@@ -87,3 +91,10 @@ def make_context(session, *, planner_steps=None, writer_steps=None, backend=None
     services = Services(settings=settings, planner=planner, writer=writer,
                         search_backend=backend or MockSearchBackend(), logbook=Logbook(directory=None))
     return ManagerContext(session=session, services=services)
+
+
+def approved(session, plan: WebSearchPlan | None = None):
+    """Test shortcut: a session whose current plan the user already approved (see conversation.submit_answer)."""
+    session.add_plan(plan or sample_plan())
+    session.approved_plan_version = session.current_plan.version
+    return session

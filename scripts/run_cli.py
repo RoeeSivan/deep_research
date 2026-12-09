@@ -1,8 +1,11 @@
-"""Run one research from the terminal (Part 1 check; the Gradio UI comes in Part 3).
+"""Run one research from the terminal (the Gradio UI comes in Part 3).
 
-    uv run python scripts/run_cli.py "your request" [--answer "first answer" --answer "second" ...] [--mock]
+    uv run python scripts/run_cli.py "your request" [--answer "first answer" --answer "/approve" ...] [--mock]
 
-Each pause (ask_user) takes the next --answer, or asks on stdin when none are left.
+Each pause (ask_user) takes the next --answer, or asks on stdin when none are left. An answer is free text, or:
+    /approve [note]   approve the plan shown at checkpoint B
+    /assume [note]    continue with explicit assumptions instead of answering (A, C)
+    /cancel           cancel the research
 """
 
 from __future__ import annotations
@@ -16,18 +19,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from deep_research.config import LOGS_DIR, load_settings  # noqa: E402
+from deep_research.conversation import AnswerError, allowed_actions, format_pending, submit_answer  # noqa: E402
 from deep_research.manager import build_manager, build_services, run_segment  # noqa: E402
 from deep_research.state import ResearchSession  # noqa: E402
 from deep_research.tools import ManagerContext  # noqa: E402
 from deep_research.web_search import MockSearchBackend  # noqa: E402
 
 
-def show_pending(session: ResearchSession) -> None:
-    p = session.pending
-    print(f"\n=== WAITING  {p.question_id} / checkpoint {p.checkpoint}" + (f" / plan v{p.plan_version}" if p.plan_version else ""))
-    print(p.context)
-    for i, q in enumerate(p.questions, 1):
-        print(f"  {i}. {q.text}" + (f"  options: {q.options}" if q.options else ""))
+def parse(raw: str) -> tuple[str, str]:
+    """'/approve looks good' -> ('approve', 'looks good'); free text -> ('answer', text)."""
+    for action in ("approve", "assume", "cancel"):
+        if raw.strip().startswith("/" + action):
+            return action, raw.strip()[len(action) + 1:].strip()
+    return "answer", raw
 
 
 async def main() -> None:
@@ -52,13 +56,19 @@ async def main() -> None:
             print("  ·", line)
         if session.status != "waiting":
             break
-        show_pending(session)
-        answer = answers.pop(0) if answers else input("\nYour answer> ")
-        print(f"ANSWER: {answer}")
-        p = session.pending
-        session.clarifications[-1].answer = answer  # Part 3 moves this into the service
-        session.pending = None
-        message = f"[Answer to {p.question_id} / checkpoint {p.checkpoint}] {answer}"
+        print("\n=== WAITING  " + format_pending(session))
+        print("actions: " + ", ".join("free text" if a == "answer" else "/" + a for a in allowed_actions(session)))
+        while True:
+            raw = answers.pop(0) if answers else input("\nYour answer> ")
+            print(f"ANSWER: {raw}")
+            action, text = parse(raw)
+            try:
+                message = submit_answer(session, session.pending.question_id, action, text, services.logbook)
+                break
+            except AnswerError as e:
+                print(f"  refused ({e.code}): {e}")
+        if message is None:  # cancelled
+            break
 
     print(f"\n=== {session.status.upper()}")
     print("Decisions:")

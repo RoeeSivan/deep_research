@@ -1,7 +1,8 @@
 """Per-research state the tools read and write.
 
 Part 1 keeps what the tools need: plans, findings, the source registry, the pending question, the report,
-the decision log and the counters. Part 3 adds the conversation store, locking and the status lifecycle.
+the decision log and the counters. Part 2 adds the plan approval (per version) and the answer's action.
+Part 3 adds the conversation store, locking and the status lifecycle.
 """
 
 from __future__ import annotations
@@ -48,6 +49,7 @@ class Clarification:
     checkpoint: str
     questions: list[str]
     answer: str | None = None  # filled when the user answers
+    action: str | None = None  # answer / approve / assume / cancel (conversation.submit_answer)
     answered_at: str | None = None
 
 
@@ -69,7 +71,7 @@ class ResearchSession:
     updated_request: str = ""
     clarifications: list[Clarification] = field(default_factory=list)
     plans: list[PlanRecord] = field(default_factory=list)
-    approved_plan_version: int | None = None
+    approved_plan_version: int | None = None  # set only by conversation.submit_answer (the user's approval)
     query_results: list[QueryResult] = field(default_factory=list)
     sources: dict[str, SourceRef] = field(default_factory=dict)  # source_id -> source
     pending: PendingQuestion | None = None
@@ -86,6 +88,12 @@ class ResearchSession:
     @property
     def current_plan(self) -> PlanRecord | None:
         return self.plans[-1] if self.plans else None
+
+    @property
+    def plan_approved(self) -> bool:
+        """True only if the user approved the current plan version. A new version needs a new approval."""
+        plan = self.current_plan
+        return plan is not None and self.approved_plan_version == plan.version
 
     def add_plan(self, plan: WebSearchPlan) -> PlanRecord:
         record = PlanRecord(version=len(self.plans) + 1, plan=plan)

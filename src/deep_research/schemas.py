@@ -15,10 +15,11 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class WebSearchItem(BaseModel):
-    """Lab model, unchanged."""
+    """Lab model plus `topic`, which ties every query to an approved scope area (brief §2, checkpoint B)."""
 
     reason: str = Field(description="Your reasoning for why this search is important to the query.")
     query: str = Field(description="The search term to use for the web search.")
+    topic: str = Field(description="The topic from `topics` (copied verbatim) that this search covers.")
 
 
 class WebSearchPlan(BaseModel):
@@ -79,6 +80,10 @@ class SearchRequest(BaseModel):
 
     query: str = Field(description="The web search query.")
     reason: str = Field(description="Why this query is needed now.")
+    topic: str = Field(
+        description="The approved plan topic this query belongs to, copied verbatim. A query for a topic outside "
+        "the approved plan is a scope change and is refused."
+    )
 
 
 # ---------------------------------------------------------------- clarification

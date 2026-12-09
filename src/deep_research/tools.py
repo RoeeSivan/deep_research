@@ -10,6 +10,14 @@ the specialist, validates input, stores results in the session and logs the call
 | search_web    | Search Agent per query| a batch of queries the manager chose         | SearchBatchResult  |
 | write_report  | Writer Agent          | updated question + guidance (findings from state) | WriteResult   |
 | ask_user      | (no agent: pauses)    | ClarificationRequest (1-3 questions)         | PendingQuestion    |
+
+Rules the code enforces whatever the manager decides (brief §2):
+- search_web runs only on a plan version the user approved (conversation.submit_answer sets the approval),
+  and only for topics of that plan. A new plan version needs a new approval; a new query inside an approved
+  topic does not.
+- ask_user checks that the checkpoint fits the stage: A before any plan, B on an unapproved plan,
+  C after findings. A refused ask_user returns an error and does not pause.
+- While a question is pending, search_web and write_report refuse to run.
 """
 
 from __future__ import annotations
@@ -19,7 +27,8 @@ import json
 import re
 from dataclasses import dataclass, field
 
-from agents import Agent, RunContextWrapper, Runner, function_tool
+from agents import Agent, FunctionToolResult, RunContextWrapper, Runner, function_tool
+from agents.agent import ToolsToFinalOutputResult
 from pydantic import BaseModel
 
 from .config import Settings
@@ -68,6 +77,18 @@ def _error(ctx: ManagerContext, tool: str, error: str, detail: str) -> str:
     return _out(payload)
 
 
+def _waiting_error(ctx: ManagerContext, tool: str) -> str | None:
+    pending = ctx.session.pending
+    if pending is None:
+        return None
+    return _error(ctx, tool, "waiting_for_user",
+                  f"Question {pending.question_id} is waiting for the user's answer. Nothing runs until they answer.")
+
+
+def _norm(topic: str) -> str:
+    return " ".join(topic.casefold().split())
+
+
 def _log_call(ctx: ManagerContext, tool: str, rationale: str, args: dict, output: str) -> None:
     ctx.session.log_decision(tool, rationale)
     ctx.services.logbook.write(
@@ -88,6 +109,10 @@ async def plan_research_impl(
     parts = [f"Research request: {session.updated_request}"]
     if clarifications:
         parts.append("Clarifications from the user:\n" + "\n".join(f"- {c}" for c in clarifications))
+    answered = [c for c in session.clarifications if c.answer and c.action in ("answer", "assume")]
+    if answered:  # from the state, so the planner sees every answer even if the manager left one out
+        parts.append("The user's answers so far:\n" + "\n".join(
+            f"- {c.question_id} ({' / '.join(c.questions)}): {c.answer}" for c in answered))
     if constraints:
         parts.append("Constraints:\n" + "\n".join(f"- {c}" for c in constraints))
     if previous is not None:
@@ -102,10 +127,18 @@ async def plan_research_impl(
     )
     plan: WebSearchPlan = result.final_output
     limit = services.settings.limits.max_queries_per_batch
-    note = "Plan created. It must be approved by the user before any search."
+    note = (f"Plan created. It must be approved by the user (ask_user, checkpoint B) before any search."
+            if previous is None else
+            f"Plan v{previous.version + 1} replaces v{previous.version}. A new version needs a new user approval "
+            "(ask_user, checkpoint B) before any further search.")
     if len(plan.searches) > limit:
         plan.searches = plan.searches[:limit]
         note += f" Trimmed to {limit} queries."
+    known = {_norm(t) for t in plan.topics}
+    for item in plan.searches:  # keep every query inside a listed topic, so the user approves the real scope
+        if _norm(item.topic) not in known:
+            plan.topics.append(item.topic)
+            known.add(_norm(item.topic))
     record = session.add_plan(plan)
     out = _out(PlanResult(plan_version=record.version, plan=plan, approved=False, note=note))
     _log_call(ctx, "plan_research", rationale,
@@ -121,8 +154,25 @@ async def plan_research_impl(
 async def search_web_impl(ctx: ManagerContext, rationale: str, queries: list[SearchRequest]) -> str:
     session, services = ctx.session, ctx.services
     limits = services.settings.limits
+    if (waiting := _waiting_error(ctx, "search_web")) is not None:
+        return waiting
+    plan = session.current_plan
+    if plan is None:
+        return _error(ctx, "search_web", "no_plan",
+                      "There is no plan yet. Call plan_research, then get the plan approved (ask_user, checkpoint B).")
+    if not session.plan_approved:
+        return _error(ctx, "search_web", "plan_not_approved",
+                      f"Plan v{plan.version} has not been approved by the user. Present it with ask_user "
+                      "(checkpoint B) and wait. Only the user can approve a plan.")
     if not queries:
         return _error(ctx, "search_web", "invalid_input", "Give at least one query.")
+    allowed = {_norm(t): t for t in plan.plan.topics}
+    outside = sorted({q.topic for q in queries if _norm(q.topic) not in allowed})
+    if outside:
+        return _error(ctx, "search_web", "outside_approved_scope",
+                      f"Topics not in the approved plan v{plan.version}: {outside}. Approved topics: "
+                      f"{list(allowed.values())}. A new query inside an approved topic is fine. A new topic is a "
+                      "scope change: call plan_research and get the new version approved.")
     if len(queries) > limits.max_queries_per_batch:
         return _error(ctx, "search_web", "batch_too_large",
                       f"At most {limits.max_queries_per_batch} queries per batch; got {len(queries)}.")
@@ -224,6 +274,8 @@ def build_report(session: ResearchSession, question: str, draft: ReportDraft) ->
 
 async def write_report_impl(ctx: ManagerContext, rationale: str, research_question: str, guidance: str) -> str:
     session, services = ctx.session, ctx.services
+    if (waiting := _waiting_error(ctx, "write_report")) is not None:
+        return waiting
     if not any(r.status == "ok" for r in session.query_results):
         return _error(ctx, "write_report", "no_findings",
                       "No successful search results yet. Search first, or explain to the user why nothing was found.")
@@ -248,9 +300,30 @@ async def write_report_impl(ctx: ManagerContext, rationale: str, research_questi
 # ------------------------------------------------------------------ ask_user
 
 
+def _checkpoint_error(session: ResearchSession, checkpoint: str) -> str | None:
+    """Each checkpoint has its place in the research; the code refuses a question asked at the wrong stage."""
+    plan = session.current_plan
+    if checkpoint == "A" and plan is not None:
+        return ("Checkpoint A is for missing details before the first plan. A plan exists: use B to get it "
+                "approved, or C for a direction question after findings.")
+    if checkpoint == "B":
+        if plan is None:
+            return "Checkpoint B presents a plan for approval, and there is no plan yet. Call plan_research first."
+        if session.plan_approved:
+            return f"Plan v{plan.version} is already approved by the user. Do not ask again: search."
+    if checkpoint == "C" and not session.query_results:
+        return "Checkpoint C comes after initial findings, and nothing was searched yet."
+    return None
+
+
 async def ask_user_impl(ctx: ManagerContext, rationale: str, request: ClarificationRequest) -> str:
     session = ctx.session
     plan = session.current_plan
+    if (waiting := _waiting_error(ctx, "ask_user")) is not None:
+        return waiting
+    stage_error = _checkpoint_error(session, request.checkpoint)
+    if stage_error is not None:
+        return _error(ctx, "ask_user", "wrong_checkpoint", stage_error)
     question_id = f"Q{len(session.clarifications) + 1}"
     pending = PendingQuestion(
         question_id=question_id, research_id=session.research_id, checkpoint=request.checkpoint,
@@ -296,7 +369,8 @@ async def search_web(ctx: RunContextWrapper[ManagerContext], rationale: str, que
 
     Args:
         rationale: One short operational reason for this batch.
-        queries: The queries to run now (1 to 6), each with the reason it is needed.
+        queries: The queries to run now (1 to 6), each with the reason it is needed and the approved plan
+            topic it belongs to. Runs only on a plan version the user approved.
     """
     return await search_web_impl(ctx.context, rationale, queries)
 
@@ -319,7 +393,9 @@ async def write_report(
 @function_tool
 async def ask_user(ctx: RunContextWrapper[ManagerContext], rationale: str, request: ClarificationRequest) -> str:
     """Ask the real user 1-3 focused questions and pause the research until they answer.
-    Must be the only tool call in its turn.
+    Must be the only tool call in its turn. Checkpoint A: before the first plan. B: present the current plan
+    for approval (the plan itself is shown to the user from the state). C: after findings, only on a real
+    choice of direction. Never use it to ask which of two conflicting facts is true.
 
     Args:
         rationale: One short operational reason for asking now.
@@ -329,7 +405,22 @@ async def ask_user(ctx: RunContextWrapper[ManagerContext], rationale: str, reque
 
 
 MANAGER_TOOLS = [plan_research, search_web, write_report, ask_user]
-STOP_TOOLS = ["ask_user"]
+PAUSE_TOOL = "ask_user"
+
+
+def pause_on_pending_question(
+    ctx: RunContextWrapper[ManagerContext], results: list[FunctionToolResult]
+) -> ToolsToFinalOutputResult:
+    """The manager's tool_use_behavior (brief §3): end the run when ask_user opened a question.
+
+    Like StopAtTools(["ask_user"]), the question becomes the run's final output and control returns to the
+    UI. The difference: a refused ask_user (wrong checkpoint, see above) does not pause, the manager gets
+    the error and decides again.
+    """
+    for result in results:
+        if result.tool.name == PAUSE_TOOL and ctx.context.session.pending is not None:
+            return ToolsToFinalOutputResult(is_final_output=True, final_output=result.output)
+    return ToolsToFinalOutputResult(is_final_output=False)
 
 
 def tool_output_json(raw: str) -> dict:
