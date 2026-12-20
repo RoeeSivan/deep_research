@@ -8,7 +8,7 @@ waits, and resumes the same research from the same point.
 - Explanation document (Hebrew, 4 pages): [`report/REPORT.pdf`](report/REPORT.pdf)
 - Full submission document (explanation + scenario table, transcripts, both reports, tool-call log):
   [`report/SUBMISSION.pdf`](report/SUBMISSION.pdf)
-- Demo video (2:40, real search): submitted as a separate file, `hw2_demo.mp4`
+- Demo video (2:40, real search, Hebrew narration over the captions): submitted inside the hand-in ZIP, `hw2_demo_narrated.mp4`
 - Evidence per scenario: [`results/`](results/) · summary table: [`results/scenarios.md`](results/scenarios.md)
 
 ## Install
